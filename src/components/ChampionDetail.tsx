@@ -11,6 +11,8 @@ import {
   X,
   TrendingUp,
   ShieldCheck,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react'
 import type {
   AugmentInfo,
@@ -21,11 +23,15 @@ import type {
   Rarity,
 } from '../types'
 import {
-  evaluateAugmentFit,
   getChampionDisplayName,
   getPlaystylesForChampion,
 } from '../data/playstyles'
 import { searchAugments } from '../utils/search'
+import {
+  rankAugmentsForPlaystyle,
+  type AugmentTier,
+  type RankedAugment,
+} from '../utils/rankAugments'
 
 interface Props {
   champion: Champion
@@ -50,21 +56,58 @@ const BADGE_STYLE: Record<PlaystyleBadge, string> = {
   黑科技: 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/35',
 }
 
-const RARITY_LABEL: Record<Rarity, { title: string; dot: string; card: string }> = {
+const RARITY_CFG: Record<
+  Rarity,
+  { short: string; label: string; dot: string; card: string; activeTab: string; bar: string }
+> = {
   prismatic: {
-    title: '棱彩必拿',
+    short: '彩',
+    label: '棱彩',
     dot: 'bg-fuchsia-400',
     card: 'prismatic-ring text-fuchsia-100',
+    activeTab:
+      'bg-gradient-to-r from-sky-400/90 via-fuchsia-400/90 to-pink-400/90 text-zinc-950 shadow-md shadow-fuchsia-500/20',
+    bar: 'prismatic-bar',
   },
   gold: {
-    title: '黄金优选',
+    short: '金',
+    label: '黄金',
     dot: 'bg-amber-400',
     card: 'gold-ring text-amber-100',
+    activeTab:
+      'bg-gradient-to-r from-[#F4CA64] to-[#C89B3C] text-zinc-950 shadow-md shadow-amber-500/20',
+    bar: 'gold-bar',
   },
   silver: {
-    title: '白银强力',
+    short: '银',
+    label: '白银',
     dot: 'bg-zinc-300',
     card: 'silver-ring text-zinc-100',
+    activeTab: 'bg-gradient-to-r from-zinc-200 to-slate-400 text-zinc-950 shadow-md',
+    bar: 'silver-bar',
+  },
+}
+
+const TIER_BADGE: Record<AugmentTier, { label: string; cls: string }> = {
+  T0: {
+    label: 'T0',
+    cls: 'bg-gradient-to-r from-[#F4CA64] to-[#D97706] text-zinc-950 font-extrabold',
+  },
+  T1: {
+    label: 'T1',
+    cls: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-bold',
+  },
+  T2: {
+    label: 'T2',
+    cls: 'bg-sky-500/15 text-sky-300 border border-sky-400/25 font-semibold',
+  },
+  T3: {
+    label: 'T3',
+    cls: 'bg-white/[0.06] text-zinc-400 font-medium',
+  },
+  avoid: {
+    label: '避坑',
+    cls: 'bg-rose-500/20 text-rose-300 border border-rose-400/35 font-bold',
   },
 }
 
@@ -83,17 +126,14 @@ export function ChampionDetail({
     [champion, dataset]
   )
   const [activeIdx, setActiveIdx] = useState(0)
+  const [selectedRarity, setSelectedRarity] = useState<Rarity>('prismatic')
+  const [rarityFilter, setRarityFilter] = useState('')
+  const [showAllInRarity, setShowAllInRarity] = useState(false)
   const [pickQuery, setPickQuery] = useState('')
   const [editingNote, setEditingNote] = useState(false)
   const [noteDraft, setNoteDraft] = useState(customNote)
 
   const activeStyle = playstyles[activeIdx] || playstyles[0]
-
-  const augmentByName = useMemo(() => {
-    const map = new Map<string, AugmentInfo>()
-    Object.values(dataset.augments).forEach((a) => map.set(a.name, a))
-    return map
-  }, [dataset.augments])
 
   const itemByName = useMemo(() => {
     const map = new Map<string, ItemInfo>()
@@ -103,21 +143,52 @@ export function ChampionDetail({
 
   const allAugmentList = useMemo(() => Object.values(dataset.augments), [dataset.augments])
 
+  // Compute full priority rankings for ALL 3 rarities for the active playstyle!
+  const rankedByRarity = useMemo(() => {
+    return {
+      prismatic: rankAugmentsForPlaystyle(allAugmentList, champion, activeStyle, 'prismatic'),
+      gold: rankAugmentsForPlaystyle(allAugmentList, champion, activeStyle, 'gold'),
+      silver: rankAugmentsForPlaystyle(allAugmentList, champion, activeStyle, 'silver'),
+    }
+  }, [allAugmentList, champion, activeStyle])
+
+  // Fast map from augment id -> RankedAugment for top 3-pick search bar
+  const rankedById = useMemo(() => {
+    const map = new Map<number, RankedAugment>()
+    for (const r of ['prismatic', 'gold', 'silver'] as Rarity[]) {
+      for (const entry of rankedByRarity[r]) {
+        map.set(entry.augment.id, entry)
+      }
+    }
+    return map
+  }, [rankedByRarity])
+
+  // Top sticky 3-pick quick search (across all rarities, ordered by priority score)
   const quickPickResults = useMemo(() => {
     if (!pickQuery.trim()) return []
-    return searchAugments(allAugmentList, pickQuery)
+    const matched = searchAugments(allAugmentList, pickQuery)
+    return matched
+      .map((aug) => rankedById.get(aug.id))
+      .filter((x): x is RankedAugment => Boolean(x))
+      .sort((a, b) => b.score - a.score)
       .slice(0, 8)
-      .map((aug) => ({
-        aug,
-        fit: evaluateAugmentFit(aug.name, aug.rarity, champion, playstyles),
-      }))
-      .sort((a, b) => {
-        const rank = { must: 2, good: 1, neutral: 0 }
-        return rank[b.fit.level] - rank[a.fit.level]
-      })
-  }, [pickQuery, allAugmentList, champion, playstyles])
+  }, [pickQuery, allAugmentList, rankedById])
 
-  const reliableHexAugs = champion.topAugments.filter((a) => a.games >= 50)
+  // Filtered list inside the active 彩 / 金 / 银 tab (preserves original priority rank #!)
+  const activeRarityList = rankedByRarity[selectedRarity]
+  const displayedRarityList = useMemo(() => {
+    if (!rarityFilter.trim()) {
+      return showAllInRarity ? activeRarityList : activeRarityList.slice(0, 18)
+    }
+    const matchedIds = new Set(
+      searchAugments(
+        activeRarityList.map((r) => r.augment),
+        rarityFilter
+      ).map((a) => a.id)
+    )
+    return activeRarityList.filter((r) => matchedIds.has(r.augment.id))
+  }, [activeRarityList, rarityFilter, showAllInRarity])
+
   const reliableHexItems = champion.topItems.filter((it) => it.games >= 200)
   const displayAlias = getChampionDisplayName(champion)
 
@@ -218,7 +289,7 @@ export function ChampionDetail({
               type="text"
               value={pickQuery}
               onChange={(e) => setPickQuery(e.target.value)}
-              placeholder="三选一速查：输海克斯名或首字母，秒看适不适合"
+              placeholder="三选一秒查：输海克斯名或首字母，直出本英雄排名"
               className="w-full rounded-2xl border border-white/[0.09] bg-black/45 py-2.5 pl-9 pr-8 text-xs text-zinc-100 placeholder-zinc-500 backdrop-blur-md focus:border-[#E6C57A]/60 focus:outline-none"
             />
             {pickQuery && (
@@ -233,41 +304,39 @@ export function ChampionDetail({
 
           {quickPickResults.length > 0 && (
             <div className="mt-2 space-y-1.5">
-              {quickPickResults.map(({ aug, fit }) => (
-                <button
-                  key={aug.id}
-                  onClick={() => onInspectAugment(aug)}
-                  className="flex w-full items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-[#11141E]/95 p-2 text-left active:bg-white/[0.08]"
-                >
-                  <img
-                    src={aug.icon}
-                    alt={aug.name}
-                    className={`h-8 w-8 shrink-0 rounded-lg p-0.5 ${RARITY_LABEL[aug.rarity].card}`}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <span className="truncate text-xs font-semibold text-white">
-                        {aug.name}
-                      </span>
-                      <span
-                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                          fit.level === 'must'
-                            ? 'bg-emerald-500/20 text-emerald-300'
-                            : fit.level === 'good'
-                            ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-white/[0.07] text-zinc-400'
-                        }`}
-                      >
-                        {fit.level === 'must' ? '🔥 ' : ''}
-                        {fit.label}
-                      </span>
+              {quickPickResults.map((item) => {
+                const rCfg = RARITY_CFG[item.augment.rarity]
+                const tCfg = TIER_BADGE[item.tier]
+                return (
+                  <button
+                    key={item.augment.id}
+                    onClick={() => onInspectAugment(item.augment)}
+                    className="flex w-full items-center gap-2.5 rounded-2xl border border-white/[0.08] bg-[#11141E]/95 p-2 text-left active:bg-white/[0.08]"
+                  >
+                    <img
+                      src={item.augment.icon}
+                      alt={item.augment.name}
+                      className={`h-8 w-8 shrink-0 rounded-lg p-0.5 ${rCfg.card}`}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] ${tCfg.cls}`}>
+                          {tCfg.label}
+                        </span>
+                        <span className="truncate text-xs font-semibold text-white">
+                          {item.augment.name}
+                        </span>
+                        <span className="shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-zinc-300 tabular-nums">
+                          {rCfg.label} #{item.rank}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 truncate text-[11px] text-zinc-400">
+                        {item.reason} · {item.augment.desc || '点击查看详情'}
+                      </p>
                     </div>
-                    <p className="mt-0.5 truncate text-[11px] text-zinc-400">
-                      {aug.desc || '点击查看详细效果'}
-                    </p>
-                  </div>
-                </button>
-              ))}
+                  </button>
+                )
+              })}
             </div>
           )}
         </div>
@@ -315,9 +384,8 @@ export function ChampionDetail({
             </div>
           )}
 
-          {/* Main Playstyle Card */}
+          {/* Core Build Card (Items + Trigger + Tip) */}
           <div className="glass-card space-y-4 rounded-3xl p-4">
-            {/* Title + Trigger Signal */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -366,7 +434,7 @@ export function ChampionDetail({
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-xs font-semibold text-zinc-300">核心出装一图流</span>
-                <span className="text-[10px] text-zinc-500">按顺序参考</span>
+                <span className="text-[10px] text-zinc-500">商店均可直接购买</span>
               </div>
               <div className="grid grid-cols-6 gap-1.5">
                 {activeStyle.items.slice(0, 6).map((itemName, idx) => {
@@ -404,52 +472,6 @@ export function ChampionDetail({
               </div>
             </div>
 
-            {/* Recommended Augments by Rarity */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-zinc-300">
-                  推荐海克斯
-                </span>
-                <span className="text-[10px] text-zinc-500">轻点图标看详细效果</span>
-              </div>
-
-              {(['prismatic', 'gold', 'silver'] as Rarity[]).map((rarity) => {
-                const names = activeStyle.augments[rarity]
-                if (!names || names.length === 0) return null
-                const cfg = RARITY_LABEL[rarity]
-                return (
-                  <div key={rarity}>
-                    <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
-                      <span className={`h-1.5 w-1.5 rounded-full ${cfg.dot}`} />
-                      <span>{cfg.title}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {names.map((name) => {
-                        const aug = augmentByName.get(name)
-                        return (
-                          <button
-                            key={name}
-                            onClick={() => aug && onInspectAugment(aug)}
-                            className={`flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition active:scale-95 ${cfg.card}`}
-                          >
-                            {aug?.icon && (
-                              <img
-                                src={aug.icon}
-                                alt={name}
-                                className="h-5 w-5 shrink-0 object-contain"
-                                loading="lazy"
-                              />
-                            )}
-                            <span>{name}</span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-
             {/* Concise Play Tip */}
             <div className="flex items-start gap-2.5 rounded-2xl border border-white/[0.06] bg-black/30 p-3 text-xs leading-relaxed text-zinc-300">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[#E6C57A]" />
@@ -458,84 +480,220 @@ export function ChampionDetail({
           </div>
         </section>
 
-        {/* Live Patch 16.23 Hexdata Top Stats */}
-        {(reliableHexAugs.length > 0 || reliableHexItems.length > 0) && (
-          <section className="glass-card space-y-3 rounded-3xl p-4">
+        {/* FULL 彩 / 金 / 银 PRIORITY RANKING SECTION */}
+        <section className="glass-card space-y-3 rounded-3xl p-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="h-4 w-4 text-[#E6C57A]" />
+              <h2 className="text-sm font-bold text-white">海克斯优先级排行</h2>
+            </div>
+            <span className="text-[10px] text-zinc-400">按当前流派从上往下选</span>
+          </div>
+
+          {/* 彩 / 金 / 银 Segmented Tabs */}
+          <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/[0.07] bg-black/40 p-1">
+            {(['prismatic', 'gold', 'silver'] as Rarity[]).map((r) => {
+              const cfg = RARITY_CFG[r]
+              const active = selectedRarity === r
+              const count = rankedByRarity[r].length
+              return (
+                <button
+                  key={r}
+                  onClick={() => {
+                    setSelectedRarity(r)
+                    setRarityFilter('')
+                    setShowAllInRarity(false)
+                  }}
+                  className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition active:scale-95 ${
+                    active ? cfg.activeTab : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  {!active && <span className={`h-2 w-2 rounded-full ${cfg.dot}`} />}
+                  <span>{cfg.label}</span>
+                  <span
+                    className={`text-[10px] tabular-nums ${
+                      active ? 'opacity-75' : 'text-zinc-500'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Quick filter inside this rarity */}
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+            <input
+              type="text"
+              value={rarityFilter}
+              onChange={(e) => setRarityFilter(e.target.value)}
+              placeholder={`在全部 ${activeRarityList.length} 个${RARITY_CFG[selectedRarity].label}海克斯里快速筛查...`}
+              className="w-full rounded-xl border border-white/[0.07] bg-black/35 py-2 pl-8 pr-8 text-xs text-zinc-100 placeholder-zinc-500 focus:border-[#E6C57A]/50 focus:outline-none"
+            />
+            {rarityFilter && (
+              <button
+                onClick={() => setRarityFilter('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Priority-Ordered Augment Rows (Top = Highest Priority!) */}
+          <div className="space-y-1.5">
+            {displayedRarityList.map((item) => {
+              const rCfg = RARITY_CFG[item.augment.rarity]
+              const tCfg = TIER_BADGE[item.tier]
+              const displayWR = item.heroWinRate ?? item.augment.globalWinRate
+              const isHeroWR = item.heroWinRate !== undefined
+              return (
+                <button
+                  key={item.augment.id}
+                  onClick={() => onInspectAugment(item.augment)}
+                  className={`relative flex w-full items-center gap-2.5 overflow-hidden rounded-2xl border py-2 pl-3 pr-2.5 text-left transition active:scale-[0.985] active:bg-white/[0.07] ${
+                    item.tier === 'T0'
+                      ? 'border-[#E6C57A]/25 bg-[#E6C57A]/[0.05]'
+                      : item.tier === 'avoid'
+                      ? 'border-rose-500/20 bg-rose-500/[0.04] opacity-75'
+                      : 'border-white/[0.05] bg-black/30'
+                  }`}
+                >
+                  {/* Rank # */}
+                  <span
+                    className={`w-6 shrink-0 text-center text-xs font-bold tabular-nums ${
+                      item.rank <= 3
+                        ? 'text-[#E6C57A]'
+                        : item.tier === 'avoid'
+                        ? 'text-rose-400'
+                        : 'text-zinc-500'
+                    }`}
+                  >
+                    #{item.rank}
+                  </span>
+
+                  {/* Icon */}
+                  <div
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl p-0.5 ${rCfg.card}`}
+                  >
+                    {item.augment.icon && (
+                      <img
+                        src={item.augment.icon}
+                        alt={item.augment.name}
+                        className="h-full w-full object-contain"
+                        loading="lazy"
+                      />
+                    )}
+                  </div>
+
+                  {/* Name + Tier + Reason */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] leading-none ${tCfg.cls}`}>
+                        {tCfg.label}
+                      </span>
+                      <span className="truncate text-[13px] font-semibold text-zinc-100">
+                        {item.augment.name}
+                      </span>
+                    </div>
+                    <div className="mt-0.5 truncate text-[11px] text-zinc-400">
+                      {item.reason}
+                    </div>
+                  </div>
+
+                  {/* Right Metric: Hero WinRate or Global WinRate */}
+                  {displayWR != null && (
+                    <div className="shrink-0 text-right tabular-nums">
+                      <div
+                        className={`text-xs font-bold ${
+                          item.tier === 'avoid'
+                            ? 'text-rose-400'
+                            : displayWR >= 53
+                            ? 'text-emerald-400'
+                            : displayWR >= 50
+                            ? 'text-amber-300'
+                            : 'text-zinc-400'
+                        }`}
+                      >
+                        {displayWR.toFixed(1)}%
+                      </div>
+                      <div className="text-[9px] text-zinc-500">
+                        {isHeroWR ? '本英雄胜率' : '全服胜率'}
+                      </div>
+                    </div>
+                  )}
+                </button>
+              )
+            })}
+
+            {displayedRarityList.length === 0 && (
+              <div className="py-6 text-center text-xs text-zinc-500">
+                当前{RARITY_CFG[selectedRarity].label}池中未找到“{rarityFilter}”，试试切换其他品阶
+              </div>
+            )}
+          </div>
+
+          {/* Expand / Collapse all button */}
+          {!rarityFilter.trim() && activeRarityList.length > 18 && (
+            <button
+              onClick={() => setShowAllInRarity((prev) => !prev)}
+              className="flex w-full items-center justify-center gap-1 rounded-2xl border border-white/[0.08] bg-white/[0.03] py-2.5 text-xs font-medium text-zinc-300 active:bg-white/[0.07]"
+            >
+              {showAllInRarity ? (
+                <>
+                  <ChevronUp className="h-4 w-4 text-zinc-400" />
+                  <span>收起列表（保留前 18 项）</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDown className="h-4 w-4 text-[#E6C57A]" />
+                  <span>
+                    展开全部 {activeRarityList.length} 个{RARITY_CFG[selectedRarity].label}海克斯（含 T2/T3/避坑）
+                  </span>
+                </>
+              )}
+            </button>
+          )}
+        </section>
+
+        {/* Live Patch 16.23 Top Items (if cached) */}
+        {reliableHexItems.length > 0 && (
+          <section className="glass-card space-y-2.5 rounded-3xl p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-200">
                 <TrendingUp className="h-3.5 w-3.5 text-emerald-400" />
-                <span>Patch {dataset.meta.patch} 实测高胜率排行</span>
+                <span>Patch {dataset.meta.patch} 实测高胜率单件</span>
               </div>
-              <span className="text-[10px] text-zinc-500">大数据参考</span>
+              <span className="text-[10px] text-zinc-500">含海克斯联动装</span>
             </div>
-
-            {reliableHexAugs.length > 0 && (
-              <div className="space-y-1.5">
-                {reliableHexAugs.slice(0, 5).map((a) => {
-                  const full = dataset.augments[String(a.id)] || augmentByName.get(a.name)
-                  return (
-                    <button
-                      key={a.id}
-                      onClick={() => full && onInspectAugment(full)}
-                      className="flex w-full items-center gap-2.5 rounded-2xl border border-white/[0.05] bg-black/30 px-2.5 py-2 text-left active:bg-white/[0.06]"
-                    >
-                      {full?.icon && (
-                        <img
-                          src={full.icon}
-                          alt={a.name}
-                          className={`h-8 w-8 shrink-0 rounded-xl p-0.5 ${RARITY_LABEL[a.rarity].card}`}
-                          loading="lazy"
-                        />
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-xs font-semibold text-zinc-100">
-                          {a.name}
-                        </div>
-                        <div className="text-[10px] text-zinc-500 tabular-nums">
-                          {a.games.toLocaleString()} 场样本
-                        </div>
+            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              {reliableHexItems.slice(0, 6).map((it) => {
+                const meta = dataset.items[String(it.itemId)] || itemByName.get(it.name)
+                return (
+                  <div
+                    key={it.itemId}
+                    className="flex shrink-0 items-center gap-2 rounded-2xl border border-white/[0.06] bg-black/35 px-2.5 py-1.5"
+                  >
+                    {meta?.icon && (
+                      <img
+                        src={meta.icon}
+                        alt={it.name}
+                        className="h-7 w-7 rounded-lg border border-white/10"
+                        loading="lazy"
+                      />
+                    )}
+                    <div>
+                      <div className="text-[11px] font-medium text-zinc-200">{it.name}</div>
+                      <div className="text-[10px] font-semibold text-emerald-400 tabular-nums">
+                        {it.winRate}%
                       </div>
-                      <div className="text-right tabular-nums">
-                        <div className="text-xs font-bold text-emerald-400">{a.winRate}%</div>
-                        <div className="text-[10px] text-zinc-400">评分 {a.hexScore}</div>
-                      </div>
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-
-            {reliableHexItems.length > 0 && (
-              <div>
-                <div className="mb-1.5 text-[11px] font-medium text-zinc-400">热门高胜单件</div>
-                <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                  {reliableHexItems.slice(0, 6).map((it) => {
-                    const meta = dataset.items[String(it.itemId)] || itemByName.get(it.name)
-                    return (
-                      <div
-                        key={it.itemId}
-                        className="flex shrink-0 items-center gap-2 rounded-2xl border border-white/[0.06] bg-black/35 px-2.5 py-1.5"
-                      >
-                        {meta?.icon && (
-                          <img
-                            src={meta.icon}
-                            alt={it.name}
-                            className="h-7 w-7 rounded-lg border border-white/10"
-                            loading="lazy"
-                          />
-                        )}
-                        <div>
-                          <div className="text-[11px] font-medium text-zinc-200">{it.name}</div>
-                          <div className="text-[10px] font-semibold text-emerald-400 tabular-nums">
-                            {it.winRate}%
-                          </div>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            )}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </section>
         )}
 
