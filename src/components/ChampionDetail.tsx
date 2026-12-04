@@ -163,13 +163,22 @@ export function ChampionDetail({
     return map
   }, [rankedByRarity])
 
-  // Top sticky 3-pick quick search (across all rarities, ordered by priority score)
+  // Top sticky 3-pick quick search (across all rarities, showing rank or mismatch note)
   const quickPickResults = useMemo(() => {
     if (!pickQuery.trim()) return []
     const matched = searchAugments(allAugmentList, pickQuery)
     return matched
-      .map((aug) => rankedById.get(aug.id))
-      .filter((x): x is RankedAugment => Boolean(x))
+      .map((aug): RankedAugment => {
+        const hit = rankedById.get(aug.id)
+        if (hit) return hit
+        return {
+          augment: aug,
+          rank: 99,
+          score: -50,
+          tier: 'avoid',
+          reason: '不适配当前英雄/流派（或不可刷出）',
+        }
+      })
       .sort((a, b) => b.score - a.score)
       .slice(0, 8)
   }, [pickQuery, allAugmentList, rankedById])
@@ -327,7 +336,7 @@ export function ChampionDetail({
                           {item.augment.name}
                         </span>
                         <span className="shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-zinc-300 tabular-nums">
-                          {rCfg.label} #{item.rank}
+                          {item.rank <= 90 ? `${rCfg.label} #${item.rank}` : `${rCfg.label} · 跳过`}
                         </span>
                       </div>
                       <p className="mt-0.5 truncate text-[11px] text-zinc-400">
@@ -487,7 +496,7 @@ export function ChampionDetail({
               <Sparkles className="h-4 w-4 text-[#E6C57A]" />
               <h2 className="text-sm font-bold text-white">海克斯优先级排行</h2>
             </div>
-            <span className="text-[10px] text-zinc-400">按当前流派从上往下选</span>
+            <span className="text-[10px] text-zinc-400">已过滤不适配项 · 从上往下选</span>
           </div>
 
           {/* 彩 / 金 / 银 Segmented Tabs */}

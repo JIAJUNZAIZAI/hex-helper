@@ -282,6 +282,31 @@ def compute_tier(win_rate):
     return "T5"
 
 
+# Accurate Chinese descriptions for augments whose RST v5 neighbor strings were mismatched
+VERIFIED_DESC_OVERRIDES = {
+    "钢化你心": "任务：拥有【心之钢】并叠加足够层数。奖励：将心之钢的已有层数翻倍提升，大幅增加最大生命值与普攻爆发。",
+    "升级：中娅": "强化【中娅沙漏】：缩短主动凝滞冷却时间，凝滞期间可缓慢移动或在结束时获得额外护盾与移速。",
+    "升级：献祭": "强化日炎/璀璨回响等献祭类装备：每次用献祭灼烧命中敌方英雄都会为你提供金币并提升灼烧范围与伤害。",
+    "升级：收集者": "强化【收集者】：提升处决生命值阈值，且每次触发处决时额外获得高额金币并进一步提高处决线。",
+    "无限循环往复": "获得极高额技能急速（约 60+ 技能急速），大幅缩短所有基础与终极技能冷却时间。",
+    "终极循环往复": "专门为终极技能提供巨额技能急速，大幅缩短大招冷却时间。",
+    "会心防御": "你的暴击几率同时为你提供减伤几率，触发时大幅降低所受伤害，并获得额外暴击几率。",
+    "快中求稳": "你的攻速越高，获得的额外护盾/生存或输出收益越稳定，攻速与容错兼顾。",
+    "杀意翻涌": "参与击杀后大幅提升移动速度与伤害输出，强化连续收割能力。",
+    "加固护盾": "大幅提升自身获得的护盾值并延长护盾持续时间。",
+    "大师铸就": "强化你的装备与属性锻造收益，每次购买或锻造装备获得额外属性加成。",
+    "可靠武器": "大幅提升基础攻击力与普攻稳定性。",
+    "吵闹鬼": "施放技能或命中敌人时制造噪音冲击，干扰附近敌人并造成额外伤害。",
+    "面包和黄油": "你的 Q 技能获得 200 技能急速。",
+    "面包和果酱": "你的 W 技能获得 200 技能急速。",
+    "面包和奶酪": "你的 E 技能获得 200 技能急速。",
+    "珠光手镯": "指定技能可以触发暴击，并获得额外暴击几率。",
+    "邦！": "强化后的普攻或技能命中时，对目标及周围敌人引发范围爆炸造成额外伤害。",
+    "升级：米凯尔的祝福": "强化【米凯尔的祝福】，大幅缩短冷却并提升净化与群体治疗效果。",
+    "升级：风暴狂涌": "强化【风暴狂涌】，更容易触发雷电引爆并提升法术爆发伤害。",
+}
+
+
 def fetch_stringtable_descriptions(target_names: set) -> dict:
     """Extract official zh_CN descriptions for new ARAM Mayhem (Kiwi) augments from Riot RST v5 stringtable."""
     url = "https://raw.communitydragon.org/latest/game/zh_cn/data/menu/en_us/lol.stringtable"
@@ -485,6 +510,8 @@ def main():
         st_descs = fetch_stringtable_descriptions(missing_desc_names)
         desc_by_name.update(st_descs)
         print(f"  Extracted {len(st_descs)} new augment descriptions")
+
+    desc_by_name.update(VERIFIED_DESC_OVERRIDES)
 
     augments_map = {}
     augments_by_name = {}
