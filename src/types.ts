@@ -1,4 +1,11 @@
 export type Rarity = 'prismatic' | 'gold' | 'silver'
+export type ChampionTier = 'T1' | 'T2' | 'T3' | 'T4' | 'T5'
+
+export interface AugmentTopHero {
+  id: string
+  winRate: number
+  lift: number
+}
 
 export interface AugmentInfo {
   id: number
@@ -6,9 +13,10 @@ export interface AugmentInfo {
   rarity: Rarity
   icon: string
   desc: string
-  tags: string[]
-  globalScore?: number | null
-  globalWinRate?: number | null
+  descVerified: boolean
+  sampleWinRate: number | null
+  sampleGames: number
+  topHeroes: AugmentTopHero[]
 }
 
 export interface ItemInfo {
@@ -16,22 +24,20 @@ export interface ItemInfo {
   name: string
   icon: string
   price: number
-  categories: string[]
+  isBoot: boolean
+  category: string
 }
 
-export interface HeroStatAugment {
-  id: number
-  name: string
-  rarity: Rarity
-  hexScore: number
+export interface CoreBuildRoute {
+  items: number[]
   winRate: number
+  pickRate: number
   games: number
+  estimated?: boolean
 }
 
-export interface HeroStatItem {
-  itemId: number
-  name: string
-  hexScore: number
+export interface ItemStatEntry {
+  id: number
   winRate: number
   games: number
 }
@@ -43,62 +49,113 @@ export interface Champion {
   title: string
   aliases: string[]
   roles: string[]
-  info: {
-    attack: number
-    defense: number
-    magic: number
-  }
   partype: string
   avatar: string
-  winRate: number | null
-  pickRate: number | null
-  games: number | null
-  tier: string | null
+  winRate: number
+  pickRate: number
+  games: number
+  rank: number
+  tier: ChampionTier
+  coreBuilds: CoreBuildRoute[]
+  topBoots: ItemStatEntry[]
+  topItems: ItemStatEntry[]
+  aramhexUrl: string
   hexdataUrl: string
   opggUrl: string
-  aramkitUrl: string
-  buildTags: string[]
-  topAugments: HeroStatAugment[]
-  topItems: HeroStatItem[]
 }
 
-export interface MayhemDataset {
-  meta: {
-    ddragonVersion: string
-    patch: string
-    reportDate: string
-    buildId: string
-    syncedAt: string
-    creditText: string
-    creditUrl: string
-  }
+export interface DatasetMeta {
+  patch: string
+  seq: number | null
+  mode: string
+  modeLabel: string
+  windowStart: string
+  windowEnd: string
+  snapshotAt: string
+  validMatches: number
+  regionsCount: number
+  ddragonVersion: string
+  license: string
+  sourceName: string
+  sourceUrl: string
+}
+
+export interface MayhemIndexDataset {
+  meta: DatasetMeta
   champions: Champion[]
   augments: Record<string, AugmentInfo>
   items: Record<string, ItemInfo>
 }
 
+/** Compact tuple from hero-augments.json: [augId, games, rawWinRateX10, smoothedLiftX10, lowSampleFlag] */
+export type HeroAugmentTuple = [number, number, number, number, number]
+export type HeroAugmentsMap = Record<string, HeroAugmentTuple[]>
+
+export interface HeroAugmentStat {
+  augment: AugmentInfo
+  rank: number
+  games: number
+  winRate: number
+  lift: number
+  lowSample: boolean
+  tier: 'T0' | 'T1' | 'T2' | 'T3' | 'low'
+}
+
 export type PlaystyleBadge = 'AP' | 'AD' | '暴击' | '特效' | '穿甲' | '坦克' | '战士' | '辅助' | '黑科技'
 
-export interface PlaystyleGuide {
+export interface CuratedGuide {
   id: string
   label: string
-  /** 'standard' = works with any augments (safe default); 'combo' = pivot when hitting specific augments */
-  kind: 'standard' | 'combo'
   badge: PlaystyleBadge
-  /** Short 1-line trigger condition: when should you pivot to this build? */
   whenToPick: string
-  /** Skill priority e.g. 主E副Q */
   skillOrder?: string
-  /** Key trigger / must-pick augments grouped by rarity (exact Chinese names from CDragon) */
-  augments: {
-    prismatic: string[]
-    gold: string[]
-    silver: string[]
-  }
-  /** Core item build in order (exact Chinese names from CDragon) */
+  keyAugments: string[]
   items: string[]
-  /** One-liner play / pitfall tip */
   tip: string
-  /** Whether this playstyle is hand-curated vs auto-generated from archetype */
-  isCurated?: boolean
+}
+
+export function isValidIndexDataset(raw: unknown): raw is MayhemIndexDataset {
+  if (!raw || typeof raw !== 'object') return false
+  const obj = raw as Record<string, unknown>
+  return (
+    typeof obj.meta === 'object' &&
+    obj.meta !== null &&
+    Array.isArray(obj.champions) &&
+    typeof obj.augments === 'object' &&
+    obj.augments !== null &&
+    typeof obj.items === 'object' &&
+    obj.items !== null
+  )
+}
+
+export function safeReadStringArray(key: string): string[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '[]')
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter((x): x is string => typeof x === 'string')
+  } catch {
+    return []
+  }
+}
+
+export function safeReadStringRecord(key: string): Record<string, string> {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || '{}')
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {}
+    const out: Record<string, string> = {}
+    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof v === 'string') out[k] = v
+    }
+    return out
+  } catch {
+    return {}
+  }
+}
+
+export function safeWriteStorage(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    // Ignore quota / private browsing storage errors gracefully
+  }
 }

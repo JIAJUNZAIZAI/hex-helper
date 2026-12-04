@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
-import { Search, X, ArrowUpDown } from 'lucide-react'
+import { Search, X, ArrowUpDown, ChevronDown } from 'lucide-react'
 import type { AugmentInfo, Rarity } from '../types'
 import { searchAugments } from '../utils/search'
+import { formatGames } from '../utils/rankAugments'
 
 interface Props {
   augments: AugmentInfo[]
+  patch: string
   onSelectAugment: (aug: AugmentInfo) => void
 }
 
@@ -33,22 +35,30 @@ const RARITY_NAME: Record<Rarity, { label: string; text: string }> = {
   silver: { label: '白银', text: 'text-zinc-300' },
 }
 
-export function AugmentBrowser({ augments, onSelectAugment }: Props) {
+const PAGE_SIZE = 50
+
+export function AugmentBrowser({ augments, patch, onSelectAugment }: Props) {
   const [query, setQuery] = useState('')
   const [rarity, setRarity] = useState<'all' | Rarity>('all')
-  const [sortBy, setSortBy] = useState<'score' | 'winRate'>('score')
+  const [sortBy, setSortBy] = useState<'winRate' | 'games'>('winRate')
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
   const filtered = useMemo(() => {
     const byRarity =
       rarity === 'all' ? augments : augments.filter((a) => a.rarity === rarity)
-    const matched = searchAugments(byRarity, query)
-    return [...matched].sort((a, b) => {
-      if (sortBy === 'winRate') {
-        return (b.globalWinRate || 0) - (a.globalWinRate || 0)
+    if (query.trim()) {
+      return searchAugments(byRarity, query)
+    }
+    return [...byRarity].sort((a, b) => {
+      if (sortBy === 'games') {
+        return b.sampleGames - a.sampleGames
       }
-      return (b.globalScore || 0) - (a.globalScore || 0)
+      return (b.sampleWinRate ?? 0) - (a.sampleWinRate ?? 0)
     })
   }, [augments, rarity, query, sortBy])
+
+  const shown = query.trim() ? filtered : filtered.slice(0, visibleCount)
+  const hasMore = !query.trim() && shown.length < filtered.length
 
   return (
     <div className="space-y-3.5">
@@ -59,13 +69,14 @@ export function AugmentBrowser({ augments, onSelectAugment }: Props) {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={`搜当前版本 ${augments.length} 个现役海克斯（中文 / 首字母 / 效果）`}
+          placeholder={`搜 Patch ${patch} 全部 ${augments.length} 个现役海克斯`}
           className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.04] py-2.5 pl-10 pr-9 text-sm text-zinc-100 placeholder-zinc-500 backdrop-blur-md transition focus:border-amber-400/50 focus:bg-white/[0.06] focus:outline-none"
         />
         {query && (
           <button
             onClick={() => setQuery('')}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 active:text-zinc-200"
+            aria-label="清空搜索"
           >
             <X className="h-4 w-4" />
           </button>
@@ -80,7 +91,10 @@ export function AugmentBrowser({ augments, onSelectAugment }: Props) {
             return (
               <button
                 key={t.key}
-                onClick={() => setRarity(t.key)}
+                onClick={() => {
+                  setRarity(t.key)
+                  setVisibleCount(PAGE_SIZE)
+                }}
                 className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition active:scale-95 ${
                   active
                     ? 'bg-gradient-to-r from-[#E6C57A] to-[#C89B3C] text-zinc-950 shadow-sm shadow-amber-500/20'
@@ -95,32 +109,33 @@ export function AugmentBrowser({ augments, onSelectAugment }: Props) {
         </div>
 
         <button
-          onClick={() => setSortBy((prev) => (prev === 'score' ? 'winRate' : 'score'))}
+          onClick={() => setSortBy((prev) => (prev === 'winRate' ? 'games' : 'winRate'))}
           className="flex shrink-0 items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-medium text-zinc-300 active:scale-95"
         >
           <ArrowUpDown className="h-3 w-3 text-amber-300" />
-          <span>{sortBy === 'score' ? '强度' : '胜率'}</span>
+          <span>{sortBy === 'winRate' ? '样本胜率' : '选取场次'}</span>
         </button>
       </div>
 
       {/* Count Header */}
       <div className="flex items-center justify-between px-0.5 text-[11px] text-zinc-500">
-        <span>仅展示 Patch 16.23 现役海克斯（已过滤下架符文）</span>
-        <span className="tabular-nums">{filtered.length} 个</span>
+        <span>Patch {patch} 国服常规样本现役海克斯</span>
+        <span className="tabular-nums">
+          显示 {shown.length} / {filtered.length} 个
+        </span>
       </div>
 
       {/* Augment Cards */}
       <div className="space-y-2">
-        {filtered.slice(0, 90).map((aug) => {
+        {shown.map((aug) => {
           const rInfo = RARITY_NAME[aug.rarity]
-          const wr = aug.globalWinRate
+          const wr = aug.sampleWinRate
           return (
             <button
               key={aug.id}
               onClick={() => onSelectAugment(aug)}
               className="glass-card relative flex w-full items-center gap-3 overflow-hidden rounded-2xl py-2.5 pl-3.5 pr-3 text-left transition active:scale-[0.985] active:bg-white/[0.06]"
             >
-              {/* Rarity Side Glow Bar */}
               <span
                 className={`absolute top-2.5 bottom-2.5 left-0 w-[3px] rounded-r-full ${BAR[aug.rarity]}`}
               />
@@ -162,26 +177,29 @@ export function AugmentBrowser({ augments, onSelectAugment }: Props) {
                       >
                         {wr.toFixed(1)}%
                       </span>
-                      {aug.globalScore != null && (
-                        <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-zinc-400">
-                          {aug.globalScore.toFixed(0)}分
-                        </span>
-                      )}
+                      <span className="rounded-md bg-white/[0.06] px-1.5 py-0.5 text-[10px] text-zinc-400">
+                        {formatGames(aug.sampleGames)}
+                      </span>
                     </div>
                   )}
                 </div>
 
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">
-                  {aug.desc || '点击查看适配英雄'}
+                  {aug.desc || '效果文本待核实 · 点击查看适配英雄与胜率'}
                 </p>
               </div>
             </button>
           )
         })}
-        {filtered.length > 90 && (
-          <p className="py-3 text-center text-xs text-zinc-500">
-            仅展示前 90 条，输入关键词可秒搜定位
-          </p>
+
+        {hasMore && (
+          <button
+            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+            className="flex w-full items-center justify-center gap-1 rounded-2xl border border-white/[0.08] bg-white/[0.03] py-2.5 text-xs font-medium text-zinc-300 active:bg-white/[0.07]"
+          >
+            <ChevronDown className="h-4 w-4 text-[#E6C57A]" />
+            <span>继续加载更多（剩余 {filtered.length - shown.length} 个）</span>
+          </button>
         )}
       </div>
     </div>

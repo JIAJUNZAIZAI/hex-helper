@@ -1,12 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Search, Sparkles, Star, Swords, X, Layers } from 'lucide-react'
-import type { AugmentInfo, Champion, MayhemDataset } from './types'
-import { buildChampionIndex, searchChampions } from './utils/search'
 import {
-  CURATED_PLAYSTYLES,
-  getChampionDisplayName,
-  hasCuratedMultiBuild,
-} from './data/playstyles'
+  isValidIndexDataset,
+  safeReadStringArray,
+  safeReadStringRecord,
+  safeWriteStorage,
+  type AugmentInfo,
+  type Champion,
+  type HeroAugmentsMap,
+  type MayhemIndexDataset,
+} from './types'
+import { buildChampionIndex, searchChampions } from './utils/search'
+import { getChampionDisplayName, hasDualGuides } from './data/playstyles'
 import { ChampionDetail } from './components/ChampionDetail'
 import { AugmentBrowser } from './components/AugmentBrowser'
 import { AugmentDetailSheet } from './components/AugmentDetailSheet'
@@ -14,8 +19,8 @@ import { AugmentDetailSheet } from './components/AugmentDetailSheet'
 type TabKey = 'heroes' | 'augments' | 'favorites'
 type RoleFilter =
   | 'all'
-  | 'multi'
   | 'top'
+  | 'multi'
   | 'Marksman'
   | 'Mage'
   | 'Fighter'
@@ -24,9 +29,9 @@ type RoleFilter =
   | 'Support'
 
 const ROLE_FILTERS: Array<{ key: RoleFilter; label: string }> = [
-  { key: 'all', label: '全部' },
-  { key: 'multi', label: '多流派套路' },
+  { key: 'all', label: '全英雄排行' },
   { key: 'top', label: 'T1 版本答案' },
+  { key: 'multi', label: '多流派攻略' },
   { key: 'Marksman', label: '射手' },
   { key: 'Mage', label: '法师' },
   { key: 'Fighter', label: '战士' },
@@ -36,12 +41,12 @@ const ROLE_FILTERS: Array<{ key: RoleFilter; label: string }> = [
 ]
 
 const HOT_SHORTCUTS = [
+  { label: '格温', id: '887' },
   { label: '寒冰', id: '22' },
   { label: '女枪', id: '21' },
+  { label: '卢锡安', id: '236' },
+  { label: '卡特', id: '55' },
   { label: '卡莎', id: '145' },
-  { label: '女警', id: '51' },
-  { label: 'EZ', id: '81' },
-  { label: '石头人', id: '54' },
   { label: '亚索', id: '157' },
 ]
 
@@ -49,7 +54,8 @@ const FAV_KEY = 'hexhelper_favorites_v1'
 const NOTE_KEY = 'hexhelper_notes_v1'
 
 export default function App() {
-  const [dataset, setDataset] = useState<MayhemDataset | null>(null)
+  const [dataset, setDataset] = useState<MayhemIndexDataset | null>(null)
+  const [heroAugments, setHeroAugments] = useState<HeroAugmentsMap | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const [tab, setTab] = useState<TabKey>('heroes')
@@ -61,30 +67,34 @@ export default function App() {
   })
   const [inspectAugment, setInspectAugment] = useState<AugmentInfo | null>(null)
 
-  const [favorites, setFavorites] = useState<string[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(FAV_KEY) || '[]')
-    } catch {
-      return []
-    }
-  })
-
-  const [notes, setNotes] = useState<Record<string, string>>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}')
-    } catch {
-      return {}
-    }
-  })
+  const [favorites, setFavorites] = useState<string[]>(() => safeReadStringArray(FAV_KEY))
+  const [notes, setNotes] = useState<Record<string, string>>(() => safeReadStringRecord(NOTE_KEY))
 
   useEffect(() => {
-    fetch('./data/mayhem-data.json')
+    fetch('./data/mayhem-index.json')
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
-      .then((data: MayhemDataset) => setDataset(data))
+      .then((raw) => {
+        if (!isValidIndexDataset(raw)) {
+          throw new Error('数据格式校验未通过')
+        }
+        setDataset(raw)
+      })
       .catch((err) => setError(String(err)))
+
+    // Load full 25,129 real hero x augment records in parallel
+    fetch('./data/hero-augments.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((raw) => {
+        if (raw && typeof raw === 'object') {
+          setHeroAugments(raw as HeroAugmentsMap)
+        }
+      })
+      .catch(() => {
+        // Keep empty gracefully if offline
+      })
   }, [])
 
   useEffect(() => {
@@ -114,7 +124,7 @@ export default function App() {
       const next = prev.includes(heroId)
         ? prev.filter((id) => id !== heroId)
         : [heroId, ...prev]
-      localStorage.setItem(FAV_KEY, JSON.stringify(next))
+      safeWriteStorage(FAV_KEY, next)
       return next
     })
   }
@@ -124,7 +134,7 @@ export default function App() {
       const next = { ...prev }
       if (text) next[heroId] = text
       else delete next[heroId]
-      localStorage.setItem(NOTE_KEY, JSON.stringify(next))
+      safeWriteStorage(NOTE_KEY, next)
       return next
     })
   }
@@ -143,7 +153,7 @@ export default function App() {
   const allAugments = useMemo(() => {
     if (!dataset) return []
     return Object.values(dataset.augments).sort(
-      (a, b) => (b.globalScore || 0) - (a.globalScore || 0)
+      (a, b) => (b.sampleWinRate ?? 0) - (a.sampleWinRate ?? 0)
     )
   }, [dataset])
 
@@ -161,18 +171,11 @@ export default function App() {
 
     if (!query.trim()) {
       if (roleFilter === 'multi') {
-        list = list.filter((c) => hasCuratedMultiBuild(c.id))
+        list = list.filter((c) => hasDualGuides(c.id))
       } else if (roleFilter === 'top') {
-        list = list.filter((c) => (c.winRate ?? 0) >= 52.5 || c.tier === 'T1')
+        list = list.filter((c) => c.tier === 'T1')
       } else if (roleFilter !== 'all') {
         list = list.filter((c) => c.roles.includes(roleFilter))
-      } else {
-        list = [...list].sort((a, b) => {
-          const aCur = CURATED_PLAYSTYLES[a.id] ? 1 : 0
-          const bCur = CURATED_PLAYSTYLES[b.id] ? 1 : 0
-          if (aCur !== bCur) return bCur - aCur
-          return (b.winRate || 0) - (a.winRate || 0)
-        })
       }
     }
 
@@ -208,8 +211,11 @@ export default function App() {
     <div className="app-bg min-h-screen text-zinc-100">
       {selectedHero ? (
         <ChampionDetail
+          key={selectedHero.id}
           champion={selectedHero}
           dataset={dataset}
+          heroAugmentTuples={heroAugments?.[selectedHero.id]}
+          heroAugmentsLoading={heroAugments === null}
           isFavorite={favorites.includes(selectedHero.id)}
           customNote={notes[selectedHero.id] || ''}
           onToggleFavorite={() => toggleFavorite(selectedHero.id)}
@@ -219,7 +225,7 @@ export default function App() {
         />
       ) : (
         <div className="pb-28">
-          {/* Sleek Translucent Top Header */}
+          {/* Top Translucent Header */}
           <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#07080C]/85 backdrop-blur-xl">
             <div className="mx-auto max-w-lg px-4 pt-3.5 pb-3">
               <div className="flex items-center justify-between">
@@ -232,7 +238,7 @@ export default function App() {
                       家俊崽崽海斗助手
                     </h1>
                     <p className="text-[10px] tracking-wide text-zinc-400">
-                      海克斯大乱斗 · 流派 / 现役符文 / 出装
+                      国服 {(dataset.meta.validMatches / 10000).toFixed(0)} 万场实测 · 海克斯 & 核心三件套
                     </p>
                   </div>
                 </div>
@@ -249,20 +255,20 @@ export default function App() {
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="搜英雄 / 外号 / 拼音首字母（寒冰、nq、js、vn）"
+                      placeholder="搜英雄 / 外号 / 全拼 / 首字母（格温、gewen、nq、hb）"
                       className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.045] py-2.5 pl-10 pr-9 text-sm text-white placeholder-zinc-500 transition focus:border-[#E6C57A]/55 focus:bg-white/[0.06] focus:outline-none"
                     />
                     {query && (
                       <button
                         onClick={() => setQuery('')}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500"
+                        aria-label="清空"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     )}
                   </div>
 
-                  {/* Hot Quick Jump Chips */}
                   {!query && (
                     <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                       <span className="shrink-0 text-[10px] font-medium text-zinc-500">热门</span>
@@ -295,6 +301,7 @@ export default function App() {
             {tab === 'augments' ? (
               <AugmentBrowser
                 augments={allAugments}
+                patch={dataset.meta.patch}
                 onSelectAugment={setInspectAugment}
               />
             ) : (
@@ -332,14 +339,12 @@ export default function App() {
                   </div>
                 ) : displayedChampions.length === 0 ? (
                   <div className="mt-20 text-center text-sm text-zinc-400">
-                    没找到“{query}”，试试外号或首字母（如 hb、nq、ks、ys）
+                    没找到“{query}”，试试外号、全拼或首字母（如 gewen、nq、hb）
                   </div>
                 ) : (
-                  /* Full-Bleed Portrait Hero Grid */
                   <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
                     {displayedChampions.map((champ) => {
-                      const isMulti = hasCuratedMultiBuild(champ.id)
-                      const isCurated = Boolean(CURATED_PLAYSTYLES[champ.id])
+                      const isMulti = hasDualGuides(champ.id)
                       const displayLabel = getChampionDisplayName(champ)
                       const wr = champ.winRate
                       return (
@@ -350,48 +355,39 @@ export default function App() {
                         >
                           <img
                             src={champ.avatar}
-                            alt={champ.name}
+                            alt={champ.title}
                             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                             loading="lazy"
                           />
 
-                          {/* Smooth Bottom Vignette Scrim */}
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent" />
 
-                          {/* Top Left Minimal Badge */}
-                          {isMulti ? (
+                          {champ.tier === 'T1' ? (
+                            <span className="absolute top-1.5 left-1.5 rounded-md bg-gradient-to-r from-[#E6C57A] to-[#C89B3C] px-1.5 py-0.5 text-[9px] font-extrabold text-zinc-950 shadow">
+                              T1
+                            </span>
+                          ) : isMulti ? (
                             <span className="absolute top-1.5 left-1.5 flex items-center gap-0.5 rounded-md bg-gradient-to-r from-fuchsia-600/90 to-violet-600/90 px-1.5 py-0.5 text-[9px] font-bold text-white shadow backdrop-blur-xs">
                               <Layers className="h-2.5 w-2.5" />
                               多流派
                             </span>
-                          ) : isCurated ? (
-                            <span className="absolute top-1.5 left-1.5 rounded-md bg-[#E6C57A]/95 px-1.5 py-0.5 text-[9px] font-bold text-zinc-950 shadow">
-                              精选
-                            </span>
-                          ) : champ.tier === 'T1' ? (
-                            <span className="absolute top-1.5 left-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-bold text-[#E6C57A] backdrop-blur-xs">
-                              T1
-                            </span>
                           ) : null}
 
-                          {/* Bottom Overlay Name + WinRate */}
                           <div className="absolute inset-x-1.5 bottom-1.5 flex items-end justify-between gap-0.5">
                             <span className="truncate text-[11px] font-bold leading-none text-white drop-shadow">
                               {displayLabel}
                             </span>
-                            {wr !== null && (
-                              <span
-                                className={`shrink-0 text-[9px] font-bold leading-none tabular-nums ${
-                                  wr >= 52
-                                    ? 'text-emerald-400'
-                                    : wr >= 49
-                                    ? 'text-amber-300'
-                                    : 'text-zinc-300'
-                                }`}
-                              >
-                                {wr.toFixed(0)}%
-                              </span>
-                            )}
+                            <span
+                              className={`shrink-0 text-[9px] font-bold leading-none tabular-nums ${
+                                wr >= 52
+                                  ? 'text-emerald-400'
+                                  : wr >= 49
+                                  ? 'text-amber-300'
+                                  : 'text-zinc-300'
+                              }`}
+                            >
+                              {wr.toFixed(0)}%
+                            </span>
                           </div>
                         </button>
                       )
@@ -399,9 +395,23 @@ export default function App() {
                   </div>
                 )}
 
-                <footer className="mt-8 pt-2 text-center text-[10px] leading-relaxed text-zinc-600">
+                <footer className="mt-8 space-y-1 pt-2 text-center text-[10px] leading-relaxed text-zinc-500">
                   <div>
-                    家俊崽崽海斗助手 · {dataset.meta.creditText} · Patch {dataset.meta.patch}
+                    家俊崽崽海斗助手 · 数据来源：
+                    <a
+                      href={dataset.meta.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-zinc-400 underline"
+                    >
+                      AramHex 国服数据
+                    </a>
+                    （{dataset.meta.license}）
+                  </div>
+                  <div>
+                    Patch {dataset.meta.patch} {dataset.meta.modeLabel} ·{' '}
+                    {(dataset.meta.validMatches / 10000).toFixed(0)} 万场有效对局 · 截至{' '}
+                    {dataset.meta.snapshotAt.slice(0, 10)}
                   </div>
                 </footer>
               </>
@@ -451,7 +461,7 @@ export default function App() {
 
       <AugmentDetailSheet
         augment={inspectAugment}
-        champions={dataset.champions}
+        championsById={champById}
         onClose={() => setInspectAugment(null)}
         onSelectChampion={openHero}
       />

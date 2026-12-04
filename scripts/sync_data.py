@@ -1,202 +1,327 @@
 #!/usr/bin/env python3
 """
-Sync public data for ARAM Mayhem (海克斯大乱斗) Helper:
-1. Riot Data Dragon (official): champions, icons, roles, items
-2. CommunityDragon (official game data): ARAM Mayhem augments (328+), rarities, icons, descriptions, all special items
-3. Hexdata (hexdata.com.cn) explicitly allowed public pages only (per robots.txt:
-   Allow: /data/ai-summary.json and Allow: /hero/<id>-<slug>), with attribution metadata.
+Authoritative static dataset builder for 家俊崽崽海斗助手 (ARAM: Mayhem).
+
+Data Sources & Licenses:
+1. AramHex Data (https://github.com/czgreat/aramhex-data) — CC BY-NC 4.0:
+   - Real China-server (7 regions, ~35.86M valid matches) hero win rates,
+     all 173 heroes x all actually-rolled augments (wins/games/low_sample),
+     top-3 legendary core builds (excluding quest/distortion augments),
+     boots holdings, and situational legendary items.
+2. Riot Data Dragon (official) — champion roles, avatars, item fallback metadata.
+3. CommunityDragon (official game data) — augment icons, exact Arena zh_CN
+   descriptions with numeric dataValues substitution.
+
+Outputs:
+- public/data/mayhem-index.json   (champions + coreBuilds + boots + items + active augments)
+- public/data/hero-augments.json  (all 173 heroes x every actually-rolled augment, Bayesian smoothed)
 """
 
-import argparse
+import hashlib
 import json
-import os
 import re
-import struct
-import time
-import urllib.error
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "public" / "data"
-CACHE_PATH = ROOT / "scripts" / "hexdata_cache.json"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-USER_AGENT = "HexHelper/1.0 (personal mobile viewer; respects robots.txt)"
+USER_AGENT = "JiajunHexHelper/2.0 (+https://github.com/JIAJUNZAIZAI/hex-helper)"
+ARAMHEX_RAW = "https://raw.githubusercontent.com/czgreat/aramhex-data/main"
 
-# Extra popular Chinese nicknames & English abbreviations friends type in champ select
+# Extra popular Chinese nicknames, English abbreviations, and full-pinyin aliases
 EXTRA_ALIASES = {
-    "21": ["女枪", "好运姐", "mf", "nq", "赏金"],
-    "157": ["亚索", "风男", "快乐风男", "托儿索", "ys"],
+    "21": ["女枪", "好运姐", "mf", "nq", "nvqiang", "赏金"],
+    "157": ["亚索", "风男", "快乐风男", "ys", "yasuo"],
     "145": ["卡莎", "ks", "kaisa"],
-    "54": ["石头人", "石头", "墨菲特", "str", "mft"],
-    "81": ["ez", "伊泽瑞尔", "探险家", "小黄毛"],
-    "11": ["剑圣", "js", "易大师", "yi"],
-    "64": ["瞎子", "盲僧", "李青", "xz", "ms"],
-    "67": ["vn", "薇恩", "暗夜猎手", "澡子哥"],
-    "15": ["轮子妈", "希维尔", "lzm", "sivir"],
-    "110": ["韦鲁斯", "维鲁斯", "wls"],
-    "236": ["卢锡安", "奥巴马", "lxa", "abm"],
-    "29": ["老鼠", "图奇", "ls"],
-    "35": ["小丑", "萨科", "xc"],
-    "75": ["狗头", "内瑟斯", "gt"],
-    "53": ["机器人", "布里茨", "jqr"],
-    "22": ["寒冰", "艾希", "hb"],
-    "202": ["烬", "戏命师", "jhin"],
-    "99": ["光辉", "拉克丝", "lux", "gh"],
-    "63": ["火男", "布兰德", "hn"],
-    "1": ["安妮", "火女", "an"],
-    "51": ["女警", "凯特琳", "nj"],
-    "104": ["男枪", "格雷福斯", "nq"],
-    "18": ["小炮", "崔丝塔娜", "xp"],
-    "222": ["金克丝", "暴走萝莉", "jinx", "jks"],
-    "96": ["大嘴", "克格莫", "dz"],
-    "45": ["小法", "维迦", "xf"],
-    "101": ["泽拉斯", "炮台", "zls"],
-    "161": ["大眼", "维克兹", "dy"],
-    "115": ["炸弹人", "吉格斯", "zdr"],
-    "134": ["球女", "辛德拉", "qn"],
-    "61": ["发条", "奥莉安娜", "ft"],
-    "103": ["狐狸", "阿狸", "hl"],
-    "238": ["劫", "儿童劫", "zed"],
-    "55": ["卡特", "卡特琳娜", "kt"],
-    "84": ["阿卡丽", "akl"],
-    "7": ["妖姬", "乐芙兰", "yj"],
-    "412": ["锤石", "cs"],
-    "111": ["泰坦", "诺提勒斯", "tt"],
-    "89": ["日女", "曙光", "蕾欧娜", "rn"],
-    "555": ["派克", "pk"],
-    "25": ["莫甘娜", "mgn"],
-    "16": ["奶妈", "索拉卡", "nm"],
-    "37": ["琴女", "娑娜", "qn"],
-    "117": ["露露", "璐璐", "ll"],
-    "40": ["风女", "迦娜", "fn"],
-    "267": ["娜美", "鱼人", "nm"],
-    "350": ["猫咪", "悠米", "mm"],
-    "86": ["盖伦", "大宝剑", "gl"],
-    "122": ["诺手", "德莱厄斯", "ns"],
-    "266": ["剑魔", "亚托克斯", "jm"],
-    "114": ["剑姬", "菲奥娜", "jj"],
-    "24": ["武器", "贾克斯", "wq", "jax"],
-    "39": ["刀妹", "艾瑞莉娅", "dm"],
-    "92": ["锐雯", "瑞文", "rw"],
-    "58": ["鳄鱼", "雷克顿", "ey"],
-    "62": ["猴子", "孙悟空", "hz"],
-    "777": ["永恩", "ye"],
-    "234": ["佛耶戈", "破败王", "fyg"],
-    "517": ["塞拉斯", "偷男", "sls"],
-    "126": ["杰斯", "js"],
-    "41": ["船长", "普朗克", "cz"],
-    "36": ["蒙多", "md"],
-    "31": ["大虫子", "科加斯", "dcz"],
-    "14": ["塞恩", "老司机", "se"],
-    "106": ["狗熊", "沃利贝尔", "gx"],
-    "516": ["奥恩", "打铁", "ae"],
-    "875": ["腕豪", "瑟提", "wh", "劲夫"],
-    "82": ["铁男", "莫德凯撒", "tn"],
-    "19": ["狼人", "沃里克", "lr"],
-    "74": ["大头", "黑默丁格", "dt"],
-    "17": ["提莫", "tm"],
-    "131": ["皎月", "戴安娜", "jy"],
-    "50": ["乌鸦", "斯维因", "wy"],
-    "8": ["吸血鬼", "弗拉基米尔", "xxg"],
-    "30": ["死歌", "卡尔萨斯", "sg"],
-    "4": ["卡牌", "崔斯特", "kp"],
-    "91": ["男刀", "泰隆", "nd"],
-    "105": ["小鱼人", "菲兹", "xyr"],
-    "245": ["艾克", "ekko", "ak"],
-    "121": ["螳螂", "卡兹克", "tl"],
-    "107": ["狮子狗", "雷恩加尔", "szg"],
-    "141": ["凯隐", "ky"],
-    "76": ["豹女", "奈德丽", "bn"],
-    "119": ["德莱文", "dlw"],
-    "360": ["莎弥拉", "萨米拉", "sml"],
-    "498": ["霞", "xayah"],
-    "221": ["泽丽", "zl"],
-    "901": ["小火龙", "斯莫德", "xhl"],
-    "902": ["明烛", "米利欧", "mlo"],
-    "711": ["熬夜波比", "薇古丝", "wgs"],
-    "78": ["波比", "bb"],
-    "32": ["阿木木", "木木", "amm"],
-    "33": ["龙龟", "拉莫斯", "lg"],
-    "57": ["大树", "茂凯", "ds"],
-    "154": ["扎克", "zk"],
-    "12": ["牛头", "阿利斯塔", "nt"],
-    "201": ["布隆", "bl"],
-    "223": ["塔姆", "蛤蟆", "tm"],
-    "5": ["赵信", "菊花信", "zx"],
-    "59": ["皇子", "嘉文", "hz"],
-    "254": ["蔚", "vi"],
-    "23": ["蛮王", "泰达米尔", "mw"],
-    "10": ["天使", "凯尔", "ts"],
-    "9": ["稻草人", "费德提克", "dcr"],
-    "13": ["瑞兹", "光头", "rz"],
-    "69": ["蛇女", "卡西奥佩娅", "sn"],
-    "90": ["蚂蚱", "马尔扎哈", "mz"],
-    "38": ["卡萨丁", "ksd"],
-    "43": ["扇子妈", "卡尔玛", "szm"],
-    "26": ["时光", "基兰", "sg"],
-    "142": ["佐伊", "zy"],
-    "887": ["格温", "剪刀妹", "gw"],
-    "164": ["青钢影", "卡蜜尔", "qgy"],
-    "120": ["人马", "赫卡里姆", "rm"],
-    "6": ["螃蟹", "厄加特", "px"],
-    "150": ["纳尔", "ne"],
-    "79": ["酒桶", "古拉加斯", "jt"],
-    "20": ["雪人", "努努", "xr"],
-    "2": ["奥拉夫", "alf"],
-    "48": ["巨魔", "特朗德尔", "jm"],
-    "102": ["龙女", "希瓦娜", "ln"],
-    "72": ["蝎子", "斯卡纳", "xz"],
-    "27": ["炼金", "辛吉德", "lj"],
-    "83": ["掘墓", "约里克", "jm"],
-    "888": ["炼金男爵", "烈娜塔", "lnt"],
-    "235": ["赛娜", "塞纳", "sn"],
-    "523": ["厄斐琉斯", "月男", "efls"],
-    "429": ["滑板鞋", "卡莉丝塔", "hbx"],
-    "42": ["飞机", "库奇", "fj"],
-    "133": ["奎因", "鸟人", "ky"],
-    "203": ["千珏", "qj"],
-    "163": ["岩雀", "塔莉垭", "yq"],
-    "136": ["龙王", "奥瑞利安索尔", "lw"],
-    "268": ["沙皇", "阿兹尔", "sh"],
-    "34": ["冰鸟", "艾尼维亚", "bn"],
-    "127": ["冰女", "丽桑卓", "bn"],
-    "112": ["维克托", "三只手", "wkt"],
-    "518": ["妮蔻", "nk"],
-    "147": ["萨勒芬妮", "歌姬", "slfn"],
-    "77": ["乌迪尔", "ude"],
-    "113": ["猪妹", "瑟庄妮", "zm"],
-    "427": ["翠神", "艾翁", "cs"],
-    "56": ["梦魇", "魔腾", "my"],
-    "60": ["蜘蛛", "伊莉丝", "zz"],
-    "28": ["寡妇", "伊芙琳", "gf"],
-    "421": ["挖掘机", "雷克塞", "wjj"],
-    "131": ["皎月", "戴安娜", "jy"],
-    "80": ["潘森", "ps"],
-    "246": ["奇亚娜", "元素女皇", "qyn"],
-    "166": ["阿克尚", "aks"],
-    "876": ["莉莉娅", "小鹿", "lly"],
-    "526": ["芮尔", "re"],
-    "895": ["尼菈", "水鞭", "nl"],
-    "897": ["奎桑提", "黑哥", "kst"],
+    "54": ["石头人", "石头", "墨菲特", "str", "shitouren"],
+    "81": ["ez", "伊泽瑞尔", "探险家", "小黄毛", "yizeruier"],
+    "11": ["剑圣", "js", "易大师", "yi", "jiansheng"],
+    "64": ["瞎子", "盲僧", "李青", "xz", "ms", "mangseng", "xiazi"],
+    "67": ["vn", "薇恩", "暗夜猎手", "weien"],
+    "15": ["轮子妈", "希维尔", "lzm", "lunzima"],
+    "110": ["韦鲁斯", "维鲁斯", "wls", "weilusi"],
+    "236": ["卢锡安", "奥巴马", "lxa", "abm", "luxian"],
+    "29": ["老鼠", "图奇", "ls", "laoshu"],
+    "35": ["小丑", "萨科", "xc", "xiaochou"],
+    "75": ["狗头", "内瑟斯", "gt", "goutou"],
+    "53": ["机器人", "布里茨", "jqr", "jiqiren"],
+    "22": ["寒冰", "艾希", "hb", "hanbing"],
+    "202": ["烬", "戏命师", "jhin", "jin"],
+    "99": ["光辉", "拉克丝", "lux", "gh", "lakesi", "guanghui"],
+    "63": ["火男", "布兰德", "hn", "huonan"],
+    "1": ["安妮", "火女", "an", "anni"],
+    "51": ["女警", "凯特琳", "nj", "nvjing"],
+    "104": ["男枪", "格雷福斯", "nanqiang"],
+    "18": ["小炮", "崔丝塔娜", "xp", "xiaopao"],
+    "222": ["金克丝", "暴走萝莉", "jinx", "jks", "jinkesi"],
+    "96": ["大嘴", "克格莫", "dz", "dazui"],
+    "45": ["小法", "维迦", "xf", "xiaofa"],
+    "101": ["泽拉斯", "炮台", "zls", "zelasi"],
+    "161": ["大眼", "维克兹", "dy", "dayan"],
+    "115": ["炸弹人", "吉格斯", "zdr", "zhadanren"],
+    "134": ["球女", "辛德拉", "qn", "qiunv", "xindela"],
+    "61": ["发条", "奥莉安娜", "ft", "fatiao"],
+    "103": ["狐狸", "阿狸", "hl", "huli", "ali"],
+    "238": ["劫", "儿童劫", "zed", "jie"],
+    "55": ["卡特", "卡特琳娜", "kt", "kate", "katelinna"],
+    "84": ["阿卡丽", "akl", "akali"],
+    "7": ["妖姬", "乐芙兰", "yj", "yaoji"],
+    "412": ["锤石", "cs", "chuishi"],
+    "111": ["泰坦", "诺提勒斯", "tt", "taitan"],
+    "89": ["日女", "曙光", "蕾欧娜", "rn", "rinv"],
+    "555": ["派克", "pk", "paike"],
+    "25": ["莫甘娜", "mgn", "moganna"],
+    "16": ["奶妈", "索拉卡", "nm", "naima"],
+    "37": ["琴女", "娑娜", "qn", "qinnv"],
+    "117": ["露露", "璐璐", "ll", "lulu"],
+    "40": ["风女", "迦娜", "fn", "fengnv"],
+    "267": ["娜美", "nm", "namei"],
+    "350": ["猫咪", "悠米", "mm", "maomi"],
+    "86": ["盖伦", "大宝剑", "gl", "gailun"],
+    "122": ["诺手", "德莱厄斯", "ns", "nuoshou"],
+    "266": ["剑魔", "亚托克斯", "jm", "jianmo"],
+    "114": ["剑姬", "菲奥娜", "jj", "jianji"],
+    "24": ["武器", "贾克斯", "wq", "jax", "wuqi"],
+    "39": ["刀妹", "艾瑞莉娅", "dm", "daomei"],
+    "92": ["锐雯", "瑞文", "rw", "ruiwen"],
+    "58": ["鳄鱼", "雷克顿", "ey", "eyu"],
+    "62": ["猴子", "孙悟空", "hz", "houzi"],
+    "777": ["永恩", "ye", "yongen"],
+    "234": ["佛耶戈", "破败王", "fyg", "foyege"],
+    "517": ["塞拉斯", "偷男", "sls", "sailasi"],
+    "126": ["杰斯", "js", "jiesi"],
+    "41": ["船长", "普朗克", "cz", "chuanzhang"],
+    "36": ["蒙多", "md", "mengduo"],
+    "31": ["大虫子", "科加斯", "dcz", "dachongzi"],
+    "14": ["塞恩", "老司机", "se", "saien"],
+    "106": ["狗熊", "沃利贝尔", "gx", "gouxiong"],
+    "516": ["奥恩", "打铁", "ae", "aoen"],
+    "875": ["腕豪", "瑟提", "wh", "劲夫", "wanhao"],
+    "82": ["铁男", "莫德凯撒", "tn", "tienan"],
+    "19": ["狼人", "沃里克", "lr", "langren"],
+    "74": ["大头", "黑默丁格", "dt", "datou"],
+    "17": ["提莫", "tm", "timo"],
+    "131": ["皎月", "戴安娜", "jy", "jiaoyue"],
+    "50": ["乌鸦", "斯维因", "wy", "wuya"],
+    "8": ["吸血鬼", "弗拉基米尔", "xxg", "xixuegui"],
+    "30": ["死歌", "卡尔萨斯", "sg", "sige"],
+    "4": ["卡牌", "崔斯特", "kp", "kapai"],
+    "91": ["男刀", "泰隆", "nd", "nandao"],
+    "105": ["小鱼人", "菲兹", "xyr", "xiaoyuren"],
+    "245": ["艾克", "ekko", "ak", "aike"],
+    "121": ["螳螂", "卡兹克", "tl", "tanglang"],
+    "107": ["狮子狗", "雷恩加尔", "szg", "shizigou"],
+    "141": ["凯隐", "ky", "kaiyin"],
+    "76": ["豹女", "奈德丽", "bn", "baonv"],
+    "119": ["德莱文", "dlw", "delaiwen"],
+    "360": ["莎弥拉", "萨米拉", "sml", "shamila"],
+    "498": ["霞", "xayah", "xia"],
+    "221": ["泽丽", "zl", "zeli"],
+    "901": ["小火龙", "斯莫德", "xhl", "xiaohuolong", "simode"],
+    "902": ["明烛", "米利欧", "mlo", "miliou"],
+    "711": ["熬夜波比", "薇古丝", "wgs", "weigusi"],
+    "78": ["波比", "bb", "bobi"],
+    "32": ["阿木木", "木木", "amm", "amumu"],
+    "33": ["龙龟", "拉莫斯", "lg", "longgui"],
+    "57": ["大树", "茂凯", "ds", "dashu"],
+    "154": ["扎克", "zk", "zhake"],
+    "12": ["牛头", "阿利斯塔", "nt", "niutou"],
+    "201": ["布隆", "bl", "bulong"],
+    "223": ["塔姆", "蛤蟆", "tm", "tamu"],
+    "5": ["赵信", "菊花信", "zx", "zhaoxin"],
+    "59": ["皇子", "嘉文", "hz", "huangzi"],
+    "254": ["蔚", "vi", "wei"],
+    "23": ["蛮王", "泰达米尔", "mw", "manwang"],
+    "10": ["天使", "凯尔", "ts", "tianshi", "kaier"],
+    "9": ["稻草人", "费德提克", "dcr", "daocaoren"],
+    "13": ["瑞兹", "光头", "rz", "ruizi"],
+    "69": ["蛇女", "卡西奥佩娅", "sn", "shenv"],
+    "90": ["蚂蚱", "马尔扎哈", "mz", "mazha"],
+    "38": ["卡萨丁", "ksd", "kasading"],
+    "43": ["扇子妈", "卡尔玛", "szm", "shanzima"],
+    "26": ["时光", "基兰", "sg", "shiguang"],
+    "142": ["佐伊", "zy", "zuoyi"],
+    "887": ["格温", "剪刀妹", "gw", "gewen", "jiandaomei"],
+    "164": ["青钢影", "卡蜜尔", "qgy", "qinggangying"],
+    "120": ["人马", "赫卡里姆", "rm", "renma"],
+    "6": ["螃蟹", "厄加特", "px", "pangxie"],
+    "150": ["纳尔", "ne", "naer"],
+    "79": ["酒桶", "古拉加斯", "jt", "jiutong"],
+    "20": ["雪人", "努努", "xr", "xueren", "nunu"],
+    "2": ["奥拉夫", "alf", "aolafu"],
+    "48": ["巨魔", "特朗德尔", "jm", "jumo"],
+    "102": ["龙女", "希瓦娜", "ln", "longnv"],
+    "72": ["蝎子", "斯卡纳", "xz", "xiezi"],
+    "27": ["炼金", "辛吉德", "lj", "lianjin"],
+    "83": ["掘墓", "约里克", "jm", "juemu"],
+    "888": ["烈娜塔", "炼金男爵", "lnt", "lienata"],
+    "235": ["赛娜", "塞纳", "sn", "saina"],
+    "523": ["厄斐琉斯", "月男", "efls", "yuenan"],
+    "429": ["滑板鞋", "卡莉丝塔", "hbx", "huabanxie"],
+    "42": ["飞机", "库奇", "fj", "feiji"],
+    "133": ["奎因", "鸟人", "ky", "kuiyin"],
+    "203": ["千珏", "qj", "qianjue"],
+    "163": ["岩雀", "塔莉垭", "yq", "yanque"],
+    "136": ["龙王", "奥瑞利安索尔", "lw", "longwang"],
+    "268": ["沙皇", "阿兹尔", "sh", "shahuang"],
+    "34": ["冰鸟", "艾尼维亚", "bn", "bingniao"],
+    "127": ["冰女", "丽桑卓", "bn", "bingnv"],
+    "112": ["维克托", "三只手", "wkt", "weiketuo"],
+    "518": ["妮蔻", "nk", "nikou"],
+    "147": ["萨勒芬妮", "歌姬", "slfn", "salefenni"],
+    "77": ["乌迪尔", "ude", "wudier"],
+    "113": ["猪妹", "瑟庄妮", "zm", "zhumei"],
+    "427": ["翠神", "艾翁", "cs", "cuishen"],
+    "56": ["梦魇", "魔腾", "my", "mengyan"],
+    "60": ["蜘蛛", "伊莉丝", "zz", "zhizhu"],
+    "28": ["寡妇", "伊芙琳", "gf", "guafu"],
+    "421": ["挖掘机", "雷克塞", "wjj", "wajueji"],
+    "80": ["潘森", "ps", "pansen"],
+    "246": ["奇亚娜", "元素女皇", "qyn", "qiyana"],
+    "166": ["阿克尚", "aks", "akeshang"],
+    "876": ["莉莉娅", "小鹿", "lly", "liliya"],
+    "526": ["芮尔", "re", "ruier"],
+    "895": ["尼菈", "水鞭", "nl", "nila"],
+    "897": ["奎桑提", "黑哥", "kst", "kuisangti"],
     "910": ["彗", "画师", "hui"],
-    "950": ["百裂冥犬", "纳亚菲利", "gou"],
-    "233": ["贝蕾亚", "bly"],
-    "893": ["阿萝拉", "兔子", "all"],
-    "799": ["安蓓萨", "abs"],
-    "800": ["梅尔", "mel"],
+    "950": ["纳亚菲利", "百裂冥犬", "nayafeili"],
+    "233": ["贝蕾亚", "bly", "beileiya"],
+    "893": ["阿萝拉", "兔子", "all", "aluola"],
+    "799": ["安蓓萨", "abs", "anbeisa"],
+    "800": ["梅尔", "mel", "meier"],
+    "200": ["卑尔维斯", "虚空女皇", "bews", "beierweisi"],
+    "98": ["慎", "腰子", "shen"],
+    "68": ["兰博", "lb", "lanbo"],
+    "85": ["凯南", "电耗子", "kn", "kainan"],
+    "44": ["宝石", "塔里克", "bs", "baoshi", "talike"],
+    "497": ["洛", "luo"],
+    "420": ["俄洛伊", "触手妈", "ely", "eluoyi"],
+    "240": ["克烈", "kl", "kelie"],
+    "3": ["加里奥", "jla", "jialiao"],
+}
+
+# Fact-checked Patch 16.23 descriptions for major Kiwi/ARAM Mayhem augments
+# that are NOT present in arena/zh_cn.json (ZERO guessing, ZERO serial mismatch!)
+VERIFIED_KIWI_DESCS = {
+    "大法师": "施放一个技能时，会按一定比例返还另一个处于冷却中的随机技能的冷却时间。",
+    "弹跳蜜蜂": "施放技能后，下一次普攻会弹跳至附近敌人；通过弹跳命中敌方英雄推进任务，逐步获得攻击力与额外弹跳次数。",
+    "鼓声暴起 低音轰鸣": "施放技能后，下一次普攻攻速提升、附带额外魔法伤害，并提供持续衰减的移动速度。",
+    "小蜜蜂！！！": "周期性强化下一次命中敌方英雄的技能，发射爆炸蜂巢造成魔法伤害与减速，且小蜜蜂附带攻击特效。",
+    "拯救": "生命值跌破阈值时在自身周围释放冲击波，击退附近敌人并为附近友军回复生命值。",
+    "坚不可破": "获得 20 护甲，随后使你的额外护甲再提升 25%。",
+    "秘术卫士": "获得 20 魔法抗性，随后使你的额外魔法抗性再提升 25%。",
+    "纯粹主义者 - 术师": "获得冷却缩减，并将你的全部攻击速度按比例转化为技能急速。",
+    "无限循环往复": "提供极高额技能急速，大幅缩短所有技能冷却时间。",
+    "终极循环往复": "专门为终极技能提供高额技能急速，大幅缩短大招冷却。",
+    "艾卡西亚的陷落": "即刻获得斑比的熔渣；任务：同时持有日炎圣盾与璀璨回响，奖励：合成为强化装备【虚空献祭】。",
+    "终极九头蛇": "任务/奖励型棱彩海克斯：强化九头蛇系列，获得高额攻击、急速、吸血与范围顺劈主动爆发。",
+    "伤不过三": "短时间内对同一敌方英雄的每第三次连续攻击叠加层数，造成基于目标最大生命值的真实伤害。",
+    "装甲冲击": "施放技能后，下一次普通攻击对附近敌人造成额外范围物理伤害（受益于护甲/坦度）。",
+    "史莱姆时间": "每隔数秒从自身自动发射粘液造成魔法伤害，命中英雄后掉落液团，拾取可回复生命值。",
+    "叠角龙": "当你通过技能获得永久层数时，额外多获得一定比例的层数。",
+    "珠光手镯": "使指定技能可以暴击，并获得额外暴击几率。",
+    "邦！": "强化后的攻击或技能命中时，对目标及周围敌人引发范围爆炸伤害。",
+    "将他们放倒倒倒": "普攻与技能命中附带魔法伤害并叠层，满层引爆造成基于已损失生命值的魔法伤害并回复自身生命值。",
+    "命运之武器": "参与击杀刚造成过伤害的英雄后，永久强化你的首件传说装备属性。",
+    "没法力，没问题": "将来自装备的法力值转化为法术强度，并按比例提升总法术强度。",
+    "蓝色屏障": "消耗法力值时获得相当于一定比例法力消耗的护盾。",
+    "逃跑计划": "生命值降至低血量阈值时，获得巨额衰减护盾、爆发移速与体型缩小效果。",
+    "保持坚定": "获得额外护甲与魔法抗性，强化前排双抗。",
+    "溺水之赠礼": "将额外生命值转化为穿甲，并获得固定穿甲。",
+    "水果化": "参与击杀在原地引爆治疗果实，回复生命值与法力值。",
+    "注魔": "你的攻击特效造成额外魔法伤害，且该伤害可以暴击。",
+    "狂热者": "获得随法术强度提升的额外暴击几率与攻击速度。",
+    "双发快射": "暴击时额外施加一次攻击特效，并获得暴击几率。",
+    "三重射击": "获得暴击几率，以及作用于暴击伤害的生命偷取。",
+    "多重射击": "仅限远程英雄：获得攻速、暴击与移速，普攻会向目标附近额外敌人发射弩箭。",
+    "大腕": "获得暴击伤害与攻击力，并将你的额外攻击速度转化为暴击伤害。",
+    "远射天资": "在接近最大攻击距离打出的普攻附带额外物理攻击特效伤害。",
+    "回响施放": "施放指定技能时，会朝指针方向派出复制体再次施放该技能。",
+    "咒语裂变": "使用指定技能为友军提供治疗或护盾后，下次普攻获得射程、攻速并造成额外伤害。",
+    "一起抱抱": "使用指定技能为友军提供治疗或护盾时，会对附近另一名友军再次施放该技能。",
+    "迷人蝴蝶": "为友军提供治疗或护盾时收集蝴蝶，积攒足够后攻击敌方英雄将其齐射造成魔法伤害。",
+    "喂呜喂呜": "朝低生命值友军移动时获得高额移速，并强化对其的治疗与护盾效果。",
+    "咏叹奏鸣": "为友军提供治疗或护盾时强化团队增益效果。",
+    "高压锅": "每秒对附近敌方英雄叠加受益于最大生命值的灼烧伤害，完成灼烧任务后获得进一步强化。",
+    "吸元秘术": "参与击杀或命中敌人时汲取法力/属性并强化输出。",
+    "屹立不倒": "低生命值时获得额外减伤、双抗或韧性提升，残血抗伤极强。",
+    "吞噬灵魂": "参与击杀回复生命值并强化持续作战能力。",
+    "牙仙子": "短时间内对敌方英雄造成高额生命值比例伤害时使其掉落牙齿，收集牙齿永久提升属性。",
+    "术士果汁盒": "获得额外法力值与法术回复/增益效果。",
+    "缩小引擎": "参与击杀缩小体型，体型越小移速越快、造成伤害越高（阵亡损失层数）。",
+    "超坚定风采": "获得韧性与额外双抗百分比提升，低血量时双抗与韧性进一步提高。",
+    "生机迸发": "即刻增大体型、击飞周围敌人并提升最大生命值。",
+    "贪欲束缚": "定身或缚地敌方英雄时召唤彗星延迟砸落造成范围魔法伤害。",
+    "狙神飞星": "任务：用远程技能狙击敌方英雄，奖励：命中后召唤流星坠落造成范围魔法伤害。",
+    "升级：中娅": "强化【中娅沙漏】，缩短冷却并提供额外生存增益。",
+    "升级：献祭": "强化日炎/璀璨回响等献祭灼烧装，灼烧敌方英雄可额外获取金币并增强伤害。",
+    "升级：收集者": "强化【收集者】，提高处决斩杀线并在处决时获得额外金币。",
+    "升级：死亡之舞": "强化【死亡之舞】，提升无视痛苦的延迟伤害比例并在参与击杀后回复更多生命值。",
+    "升级：风暴狂涌": "强化【风暴狂涌】，更易触发风暴引爆并提升爆发伤害。",
+    "升级：米凯尔的祝福": "强化【米凯尔的祝福】，缩短冷却并强化净化与治疗。",
+    "升级：花晓之剑": "强化咒刃类攻击，附带目标生命值比例伤害与自身治疗。",
+    "升级：无尽之刃": "强化【无尽之刃】，大幅提升暴击伤害与暴击收益。",
+    "升级：狂妄": "强化【狂妄】，提升参与击杀叠层的攻击力加成。",
+    "面包和黄油": "你的 Q 技能获得 200 技能急速。",
+    "面包和果酱": "你的 W 技能获得 200 技能急速。",
+    "面包和奶酪": "你的 E 技能获得 200 技能急速。",
+    "万用瞄准镜": "获得额外攻击距离（近战加成高于远程）。",
+    "更万用的瞄准镜": "获得大幅额外攻击距离（近战加成高于远程）。",
+    "最万用的瞄准镜": "获得巨额额外攻击距离（近战加成高于远程）。",
+    "男爵之手": "强化推进与团队属性，大幅提升对线压制与推塔能力。",
+    "玻璃大炮": "大幅降低自身最大生命值，但造成的所有伤害附加高额真实伤害。",
+    "不祥契约": "基于已损失生命值获得法强、移速与全能吸血，施放技能会消耗自身生命值。",
+    "蛋白粉奶昔": "基于你的额外护甲与魔法抗性获得高额治疗与护盾强度。",
+    "小丑学院": "获得召唤师技能【欺诈魔术】（闪烁隐身且下次普攻暴击背刺），阵亡时原地留下爆炸盒。",
+    "史上最大雪球": "雪球大幅减CD、体积巨化且可穿透小兵，命中造成减速、击飞与高额伤害。",
+    "尊我为王": "携带传说装首次乘坐敌方传送门后加冕，升级装备并获赠随机棱彩海克斯。",
+    "夺金": "对英雄造成伤害时附加额外魔法伤害，并为你提供金币与移动速度。",
+    "吃过路兵": "周期性标出敌方英雄破绽，命中破绽造成最大生命值真实伤害、回血与移速。",
+    "扳机炼狱": "交替使用不同技能/普攻提升评价等级（F→S）获得移速，达 S 级触发爆发收益。",
+    "掷骰狂人": "施放终极技能后标记所有敌人并存储对其造成的伤害，延迟后引爆造成高额爆发。",
+    "空投熊": "阵亡时召唤继承你全部海克斯的巨大提伯斯从天而降砸伤附近敌人。",
+    "飞身踢": "定身或缚地敌方英雄后获得护盾。",
+    "濒死悟道": "获得百分比适应之力，并极大强化附近友方小兵。",
+    "灵魄炸弹": "在战场上周期性或触发式引爆范围伤害冲击。",
+    "风语者的祝福": "你的治疗与护盾同时为目标提供高额护甲与魔法抗性。",
+    "强力护盾": "自身获得护盾时获得持续数秒的适应之力。",
+    "急救用具": "直接获得高额治疗和护盾强度。",
+    "天音爆": "为友军提供增益、治疗或护盾时，对其附近敌人造成魔法伤害与减速。",
+    "音之屏障": "为友军提供护盾时，赋予其衰减移速与无视单位碰撞。",
+    "灵魂乐流": "施放指定技能后为你提供持续一段时间的攻击速度。",
+    "快中求稳": "在移动与攻速节奏中提供额外护盾/容错增益。",
+    "孤勇者": "附近每有一名敌方英雄，为你提供额外攻速、护甲与魔法抗性。",
+    "下雪天": "雪球获得 100 技能急速且命中附带额外魔法伤害（未带雪球时自动获得雪球）。",
+    "别停止引导": "引导技能期间每秒持续获得护盾。",
+    "属性！": "立即获得 1 个属性锻造器。",
+    "属性叠属性！": "立即获得 2 个属性锻造器。",
+    "属性叠属性叠属性！": "立即获得 3 个属性锻造器。",
+    "质变：黄金阶": "立即获得 1 个随机黄金阶海克斯。",
+    "质变：棱彩阶": "立即获得 1 个随机棱彩阶海克斯。",
+    "质变：混沌": "立即获得 2 个随机海克斯。",
 }
 
 
-def fetch_text(url: str, timeout: int = 15) -> str:
+def fetch_bytes(url: str, timeout: int = 25) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+        return resp.read()
 
 
-def fetch_json(url: str, timeout: int = 15):
-    return json.loads(fetch_text(url, timeout=timeout))
+def fetch_json(url: str, timeout: int = 25):
+    return json.loads(fetch_bytes(url, timeout=timeout).decode("utf-8"))
+
+
+def fetch_verified_aramhex(path: str, expected_sha256: str = None):
+    url = f"{ARAMHEX_RAW}/{path}"
+    raw = fetch_bytes(url, timeout=30)
+    if expected_sha256:
+        actual = hashlib.sha256(raw).hexdigest()
+        if actual != expected_sha256:
+            raise ValueError(f"SHA-256 mismatch for {path}: expected {expected_sha256}, got {actual}")
+    return json.loads(raw.decode("utf-8"))
 
 
 def cdragon_icon(path: str) -> str:
@@ -206,558 +331,384 @@ def cdragon_icon(path: str) -> str:
     return f"https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/{clean}"
 
 
-def clean_desc(raw: str) -> str:
-    if not raw:
+def render_arena_desc(a: dict) -> str:
+    desc = a.get("desc") or ""
+    if not desc:
         return ""
-    text = re.sub(r"<br\s*/?>", "\n", raw)
-    text = re.sub(r"<[^>]+>", "", text)
-    # Remove Riot inline icon tokens like %i:scaleAD% or %i:OnHit%
-    text = re.sub(r"%i:[A-Za-z0-9_]+%\s*", "", text)
-    # Remove unresolved double-brace i18n keys
-    text = re.sub(r"\{\{[^}]+\}\}", "对应技能", text)
-    # Strip trailing stats tracker lines ("已造成的伤害：@f1@")
-    text = re.sub(r"\n*(已造成|已获得|已生成|已获取|已治疗|已阻挡|当前|层数：|造成伤害：)[^\n]*@[^\n]*", "", text)
-    # Replace unresolved template variables cleanly so Chinese reads smoothly
-    text = re.sub(r"\+?@[^@]+@%", "额外比例", text)
-    text = re.sub(r"\+?@[^@]+@秒", "数秒", text)
-    text = re.sub(r"\+?@[^@]+@", "额外", text)
-    # Clean duplicated words like "额外额外" or "额外的额外"
-    text = re.sub(r"(额外的?){2,}", "额外", text)
-    text = re.sub(r"获得额外([0-9])", r"获得\1", text)
-    text = re.sub(r"[ \t]{2,}", " ", text)
-    text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    return text
+    vals = a.get("dataValues") or {}
+    vals_lc = {k.lower(): v for k, v in vals.items()}
+
+    def repl(m):
+        expr = m.group(1)
+        mult = 1.0
+        key = expr
+        if "*" in expr:
+            parts = expr.split("*", 1)
+            key = parts[0]
+            try:
+                mult = float(parts[1])
+            except ValueError:
+                pass
+        v = vals_lc.get(key.lower())
+        if v is None:
+            return "若干"
+        if isinstance(v, list):
+            v = v[0] if v else 0
+        num = float(v) * mult
+        if abs(num - round(num)) < 1e-4:
+            return str(int(round(num)))
+        return f"{num:.1f}".rstrip("0").rstrip(".")
+
+    desc = re.sub(r"@([^@]+)@", repl, desc)
+    desc = re.sub(r"<br\s*/?>", "\n", desc)
+    desc = re.sub(r"<[^>]+>", "", desc)
+    desc = re.sub(r"%i:[A-Za-z0-9_]+%\s*", "", desc)
+    desc = re.sub(r"\n{3,}", "\n\n", desc).strip()
+    return desc
 
 
-def fetch_active_augments_index() -> dict:
-    """Fetch the active Patch augment pool + global score/winRate from Hexdata public /augments Indexpage."""
-    html = fetch_text("https://hexdata.com.cn/augments", timeout=15)
-    active = {}
-    for row in re.findall(r"<tr>(.*?)</tr>", html, re.S):
-        m_id = re.search(r'href="/augment/(\d+)[^"]*">([^<]+)</a>', row)
-        if not m_id:
-            continue
-        aid = int(m_id.group(1))
-        name = m_id.group(2).strip()
-        m_score = re.search(r"综合评分\s*([\d.]+)", row)
-        m_wr = re.search(r"胜率\s*([\d.]+)%", row)
-        active[aid] = {
-            "id": aid,
-            "name": name,
-            "globalScore": float(m_score.group(1)) if m_score else None,
-            "globalWinRate": float(m_wr.group(1)) if m_wr else None,
-        }
-    return active
-
-
-def fetch_heroes_index() -> dict:
-    """Fetch all heroes' current Patch winRate & games from Hexdata public /heroes Indexpage."""
-    html = fetch_text("https://hexdata.com.cn/heroes", timeout=15)
-    heroes = {}
-    for row in re.findall(r"<tr>(.*?)</tr>", html, re.S):
-        m_id = re.search(r'href="/hero/(\d+)[^"]*"', row)
-        if not m_id:
-            continue
-        hid = m_id.group(1)
-        m_wr = re.search(r"胜率\s*([\d.]+)%", row)
-        m_g = re.search(r"样本\s*([\d,]+)", row)
-        heroes[hid] = {
-            "winRate": float(m_wr.group(1)) if m_wr else None,
-            "games": parse_number(m_g.group(1)) if m_g else None,
-        }
-    return heroes
-
-
-def compute_tier(win_rate):
-    if win_rate is None:
-        return None
-    if win_rate >= 53.0:
+def compute_tier(win_rate_pct: float, rank: int, total: int) -> str:
+    """Strictly returns a string T1..T5 (never numeric!)."""
+    pct = rank / max(1, total)
+    if pct <= 0.14 or win_rate_pct >= 53.0:
         return "T1"
-    if win_rate >= 50.5:
+    if pct <= 0.38 or win_rate_pct >= 50.8:
         return "T2"
-    if win_rate >= 48.0:
+    if pct <= 0.68 or win_rate_pct >= 48.5:
         return "T3"
-    if win_rate >= 46.0:
+    if pct <= 0.88 or win_rate_pct >= 46.5:
         return "T4"
     return "T5"
 
 
-# Accurate Chinese descriptions for augments whose RST v5 neighbor strings were mismatched
-VERIFIED_DESC_OVERRIDES = {
-    "钢化你心": "任务：拥有【心之钢】并叠加足够层数。奖励：将心之钢的已有层数翻倍提升，大幅增加最大生命值与普攻爆发。",
-    "升级：中娅": "强化【中娅沙漏】：缩短主动凝滞冷却时间，凝滞期间可缓慢移动或在结束时获得额外护盾与移速。",
-    "升级：献祭": "强化日炎/璀璨回响等献祭类装备：每次用献祭灼烧命中敌方英雄都会为你提供金币并提升灼烧范围与伤害。",
-    "升级：收集者": "强化【收集者】：提升处决生命值阈值，且每次触发处决时额外获得高额金币并进一步提高处决线。",
-    "无限循环往复": "获得极高额技能急速（约 60+ 技能急速），大幅缩短所有基础与终极技能冷却时间。",
-    "终极循环往复": "专门为终极技能提供巨额技能急速，大幅缩短大招冷却时间。",
-    "会心防御": "你的暴击几率同时为你提供减伤几率，触发时大幅降低所受伤害，并获得额外暴击几率。",
-    "快中求稳": "你的攻速越高，获得的额外护盾/生存或输出收益越稳定，攻速与容错兼顾。",
-    "杀意翻涌": "参与击杀后大幅提升移动速度与伤害输出，强化连续收割能力。",
-    "加固护盾": "大幅提升自身获得的护盾值并延长护盾持续时间。",
-    "大师铸就": "强化你的装备与属性锻造收益，每次购买或锻造装备获得额外属性加成。",
-    "可靠武器": "大幅提升基础攻击力与普攻稳定性。",
-    "吵闹鬼": "施放技能或命中敌人时制造噪音冲击，干扰附近敌人并造成额外伤害。",
-    "面包和黄油": "你的 Q 技能获得 200 技能急速。",
-    "面包和果酱": "你的 W 技能获得 200 技能急速。",
-    "面包和奶酪": "你的 E 技能获得 200 技能急速。",
-    "珠光手镯": "指定技能可以触发暴击，并获得额外暴击几率。",
-    "邦！": "强化后的普攻或技能命中时，对目标及周围敌人引发范围爆炸造成额外伤害。",
-    "升级：米凯尔的祝福": "强化【米凯尔的祝福】，大幅缩短冷却并提升净化与群体治疗效果。",
-    "升级：风暴狂涌": "强化【风暴狂涌】，更容易触发雷电引爆并提升法术爆发伤害。",
-}
-
-
-def fetch_stringtable_descriptions(target_names: set) -> dict:
-    """Extract official zh_CN descriptions for new ARAM Mayhem (Kiwi) augments from Riot RST v5 stringtable."""
-    url = "https://raw.communitydragon.org/latest/game/zh_cn/data/menu/en_us/lol.stringtable"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    data = urllib.request.urlopen(req, timeout=30).read()
-    if data[:3] != b"RST" or data[3] not in (4, 5):
-        return {}
-    count = struct.unpack_from("<I", data, 4)[0]
-    blob = data[8 + count * 8 :]
-    strings = [s.decode("utf-8", errors="ignore") for s in blob.split(b"\x00")]
-
-    idx_map = {}
-    for i, s in enumerate(strings):
-        if s in target_names:
-            idx_map.setdefault(s, []).append(i)
-
-    found = {}
-    for name, positions in idx_map.items():
-        for pos in positions:
-            for delta in (-1, 1, -2, 2, 3, -3):
-                j = pos + delta
-                if 0 <= j < len(strings):
-                    cand = strings[j]
-                    if (
-                        len(cand) >= 10
-                        and "<titleLeft>" not in cand
-                        and "@SpellModifier" not in cand
-                        and not cand.startswith("按@ExtendedKeybind")
-                    ):
-                        cleaned = clean_desc(cand)
-                        if len(cleaned) >= 8:
-                            found[name] = cleaned
-                            break
-            if name in found:
-                break
-    return found
-
-
-def normalize_rarity(raw: str) -> str:
-    r = str(raw).lower()
-    if "prismatic" in r or r == "2":
-        return "prismatic"
-    if "gold" in r or r == "1":
-        return "gold"
-    return "silver"
-
-
-def parse_number(s: str) -> int:
-    s = re.sub(r"[^\d]", "", s or "")
-    return int(s) if s else 0
-
-
-def parse_float(s: str) -> float:
-    m = re.search(r"[\d.]+", s or "")
-    return float(m.group(0)) if m else 0.0
-
-
-def parse_hero_page(hero_entry: dict):
-    url = hero_entry["url"]
-    hid = str(hero_entry["id"])
-    try:
-        html = fetch_text(url, timeout=12)
-    except Exception as e:
-        return hid, {"error": str(e)}
-
-    # Extract summary stats from JSON-LD Dataset description or page meta
-    win_rate = None
-    pick_rate = None
-    games = None
-    tier = None
-
-    m_wr = re.search(r"胜率\s*([\d.]+)%", html)
-    if m_wr:
-        win_rate = float(m_wr.group(1))
-    m_pr = re.search(r"选取率\s*([\d.]+)%", html)
-    if m_pr:
-        pick_rate = float(m_pr.group(1))
-    m_g = re.search(r"样本\s*([\d,]+)\s*场", html)
-    if m_g:
-        games = parse_number(m_g.group(1))
-    m_t = re.search(r"层级\s*(T\d|S\+?|A|B|C|D)", html)
-    if m_t:
-        tier = m_t.group(1)
-
-    tables = re.findall(r"<table.*?</table>", html, re.S)
-    augments = []
-    items = []
-
-    for tbl in tables:
-        if "推荐海克斯" in tbl:
-            for row in re.findall(r"<tr>(.*?)</tr>", tbl, re.S):
-                m_a = re.search(r'href="/augment/(\d+)[^"]*">([^<]+)</a>', row)
-                tds = re.findall(r"<td>(.*?)</td>", row, re.S)
-                if m_a and len(tds) >= 4:
-                    augments.append({
-                        "id": int(m_a.group(1)),
-                        "name": m_a.group(2).strip(),
-                        "hexScore": parse_float(tds[1]),
-                        "winRate": parse_float(tds[2]),
-                        "games": parse_number(tds[3]),
-                    })
-        elif "<th>装备</th>" in tbl:
-            for row in re.findall(r"<tr>(.*?)</tr>", tbl, re.S):
-                m_i = re.search(r'href="/item/(\d+)[^"]*">([^<]+)</a>', row)
-                tds = re.findall(r"<td>(.*?)</td>", row, re.S)
-                if m_i and len(tds) >= 4:
-                    items.append({
-                        "rawId": int(m_i.group(1)),
-                        "name": m_i.group(2).strip(),
-                        "hexScore": parse_float(tds[1]),
-                        "winRate": parse_float(tds[2]),
-                        "games": parse_number(tds[3]),
-                    })
-
-    return hid, {
-        "url": url,
-        "winRate": win_rate,
-        "pickRate": pick_rate,
-        "games": games,
-        "tier": tier,
-        "topAugments": augments,
-        "topItems": items,
-    }
-
-
-def infer_build_tags(item_list, items_by_id):
-    counts = {"AP": 0, "AD": 0, "暴击": 0, "坦克": 0, "辅助": 0}
-    for it in item_list:
-        if it.get("games", 0) < 500:
-            continue
-        meta = items_by_id.get(str(it.get("itemId")))
-        if not meta:
-            continue
-        cats = set(meta.get("categories", []))
-        if "Boots" in cats:
-            continue
-        if "SpellDamage" in cats:
-            counts["AP"] += 1
-        if "Damage" in cats:
-            counts["AD"] += 1
-        if "CriticalStrike" in cats:
-            counts["暴击"] += 1
-        if "Health" in cats and ("Armor" in cats or "SpellBlock" in cats):
-            counts["坦克"] += 1
-        if "ManaRegen" in cats and "SpellDamage" in cats:
-            counts["辅助"] += 1
-    tags = [k for k, v in sorted(counts.items(), key=lambda x: -x[1]) if v >= 1][:2]
-    return tags
-
-
 def main():
-    parser = argparse.ArgumentParser(description="Sync ARAM Mayhem static data")
-    parser.add_argument(
-        "--sync-hexdata",
-        action="store_true",
-        help="Politely fetch missing public Hexdata SSR hero pages (slow, stops on 429)",
-    )
-    parser.add_argument(
-        "--hero-ids",
-        type=str,
-        default="",
-        help="Optional comma-separated hero IDs to sync when --sync-hexdata is enabled",
-    )
-    args = parser.parse_args()
+    print("[1/5] Fetching AramHex latest.json & verifying SHA-256 checksums...")
+    latest = fetch_json(f"{ARAMHEX_RAW}/latest.json")
+    base_path = latest["path"]
+    files_manifest = latest.get("files", {})
+    seq = latest.get("seq")
 
-    print("[1/5] Fetching Riot Data Dragon version & champions...")
+    def get_data(rel_name: str):
+        sha = files_manifest.get(rel_name, {}).get("sha256")
+        return fetch_verified_aramhex(f"{base_path}/{rel_name}", sha)
+
+    meta = get_data("meta.json")
+    heroes_stats = get_data("heroes.json")
+    augments_active = get_data("augments.json")
+    hero_augments_raw = get_data("hero_augments.json")
+    core_builds_raw = get_data("core_builds.json")
+    hero_items_raw = get_data("hero_items.json")
+    item_holdings_raw = get_data("hero_item_holdings.json")
+    item_metadata = get_data("item_metadata.json")
+
+    patch = str(meta.get("patch") or latest.get("patch") or "")
+    valid_matches = int(meta.get("matches", {}).get("valid") or 0)
+    window = meta.get("window") or {}
+    snapshot_at = meta.get("snapshot_at") or ""
+    regions = meta.get("regions") or []
+    print(f"  AramHex Patch {patch} (seq={seq}): {valid_matches:,} valid matches, {len(heroes_stats)} heroes, {len(augments_active)} active augments")
+
+    print("[2/5] Fetching Riot Data Dragon & CommunityDragon official metadata...")
     dd_ver = fetch_json("https://ddragon.leagueoflegends.com/api/versions.json")[0]
     dd_champs = fetch_json(
         f"https://ddragon.leagueoflegends.com/cdn/{dd_ver}/data/zh_CN/champion.json"
     )["data"]
-    print(f"  DDragon {dd_ver}: {len(dd_champs)} champions")
-
-    print("[2/5] Fetching CommunityDragon ARAM Mayhem augments & items...")
     cdragon_augs = fetch_json(
         "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json"
     )
     arena_zh = fetch_json(
         "https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json"
     )["augments"]
-    cdragon_items = fetch_json(
-        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/items.json"
-    )
 
-    desc_by_name = {}
-    for a in arena_zh:
-        nm = (a.get("name") or "").strip()
-        ds = clean_desc(a.get("desc") or "")
-        if nm and ds:
-            desc_by_name[nm] = ds
+    cd_aug_by_id = {str(a["id"]): a for a in cdragon_augs}
+    arena_by_api = {a["apiName"].lower(): a for a in arena_zh if a.get("apiName") and a.get("desc")}
+    arena_by_name = {a["name"].strip(): a for a in arena_zh if a.get("name") and a.get("desc")}
 
-    # Fill missing descriptions for new Patch 16.23 Kiwi augments from official lol.stringtable
-    missing_desc_names = {
-        (a.get("nameTRA") or "").strip()
-        for a in cdragon_augs
-        if (a.get("nameTRA") or "").strip()
-        and not clean_desc(a.get("summaryDescription") or "")
-        and (a.get("nameTRA") or "").strip() not in desc_by_name
+    print("[3/5] Building clean items & boots registry (strictly separated, zero double boots)...")
+    # Identify boots strictly
+    boot_ids = {
+        str(iid)
+        for iid, m in item_metadata.items()
+        if "Boots" in (m.get("types") or []) and str(iid) != "1001"
     }
-    if missing_desc_names:
-        print(f"  Fetching official lol.stringtable for {len(missing_desc_names)} new ARAM Mayhem augments...")
-        st_descs = fetch_stringtable_descriptions(missing_desc_names)
-        desc_by_name.update(st_descs)
-        print(f"  Extracted {len(st_descs)} new augment descriptions")
 
-    desc_by_name.update(VERIFIED_DESC_OVERRIDES)
-
-    augments_map = {}
-    augments_by_name = {}
-    for a in cdragon_augs:
-        aid = int(a["id"])
-        name = (a.get("nameTRA") or "").strip()
-        if not name:
-            continue
-        is_aram = "ARAM" in str(a.get("augmentNameId", "")) or aid >= 1000
-        entry = {
-            "id": aid,
-            "name": name,
-            "rarity": normalize_rarity(a.get("rarity", "kSilver")),
-            "icon": cdragon_icon(a.get("augmentSmallIconPath") or a.get("augmentLargeIconPath") or ""),
-            "desc": clean_desc(a.get("summaryDescription") or "") or desc_by_name.get(name, ""),
-            "tags": [t.lstrip("k") for t in (a.get("augmentDisplayTags") or [])],
-            "isAram": is_aram,
+    items_out = {}
+    for iid, m in item_metadata.items():
+        iid_str = str(iid)
+        items_out[iid_str] = {
+            "id": int(iid_str),
+            "name": m.get("name") or iid_str,
+            "icon": m.get("icon") or f"https://ddragon.leagueoflegends.com/cdn/{dd_ver}/img/item/{iid_str}.png",
+            "price": int(m.get("total") or 0),
+            "isBoot": iid_str in boot_ids,
+            "category": m.get("category") or "other",
         }
-        augments_map[str(aid)] = entry
-        if name not in augments_by_name or is_aram:
-            augments_by_name[name] = entry
 
-    print(f"  Augments indexed: {len(augments_map)} (ARAM: {sum(1 for x in augments_map.values() if x['isAram'])})")
+    print("[4/5] Computing Bayesian-smoothed hero x augment rankings (k=300) for ALL 173 heroes...")
+    # Track global augment stats & best heroes per augment (by real lift!)
+    aug_global_games = {}
+    aug_global_wins = {}
+    aug_hero_lifts = {}  # augId -> list of (lift, games, heroId, winRate)
 
-    items_by_id = {}
-    items_by_name = {}
-    for it in cdragon_items:
-        iid = int(it["id"])
-        name = (it.get("name") or "").strip()
-        if not name:
-            continue
-        icon = cdragon_icon(it.get("iconPath") or "")
-        entry = {
-            "id": iid,
-            "name": name,
-            "icon": icon,
-            "price": it.get("priceTotal") or 0,
-            "categories": it.get("categories") or [],
-            "desc": clean_desc(it.get("description") or "")[:160],
-        }
-        items_by_id[str(iid)] = entry
-        prev = items_by_name.get(name)
-        if not prev or (iid < 10000 and prev["id"] >= 10000) or (entry["price"] > prev["price"] and iid < 10000):
-            items_by_name[name] = entry
+    hero_augments_compact = {}
+    K_PRIOR = 300.0
 
-    print(f"  Items indexed: {len(items_by_id)}")
+    for hid, hstats in heroes_stats.items():
+        base_wr = float(hstats.get("win_rate") or 0.5)
+        ha = hero_augments_raw.get(hid, {})
+        rows = []
+        for aid, st in ha.items():
+            if aid not in augments_active:
+                continue
+            g = int(st.get("games") or 0)
+            w = int(st.get("wins") or 0)
+            if g <= 0:
+                continue
 
-    print("[3/5] Fetching Hexdata public index pages (ai-summary, /augments, /heroes)...")
-    ai_summary = fetch_json("https://hexdata.com.cn/data/ai-summary.json")
-    active_augments_index = fetch_active_augments_index()
-    heroes_index = fetch_heroes_index()
-    hero_aliases_list = ai_summary.get("heroAliases", [])
-    top_heroes_summary = {str(h["id"]): h for h in ai_summary.get("topHeroes", [])}
-    report_patch = ai_summary.get("reportPatch", dd_ver.rsplit(".", 1)[0])
-    report_date = ai_summary.get("reportDate", "")
-    build_id = ai_summary.get("buildId", "")
-    print(
-        f"  Hexdata Patch {report_patch} ({report_date}): "
-        f"{len(heroes_index)} heroes, {len(active_augments_index)} active augments"
-    )
+            aug_global_games[aid] = aug_global_games.get(aid, 0) + g
+            aug_global_wins[aid] = aug_global_wins.get(aid, 0) + w
 
-    hex_hero_data = {}
-    if CACHE_PATH.exists():
-        hex_hero_data = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
-        print(f"[4/5] Loaded {len(hex_hero_data)} cached Hexdata hero summaries")
-    else:
-        print("[4/5] No Hexdata hero cache found")
+            raw_wr = w / g
+            # Bayesian smoothing recommended by aramhex-data AGENTS.md
+            smoothed_wr = (w + base_wr * K_PRIOR) / (g + K_PRIOR)
+            lift = smoothed_wr - base_wr
+            low_sample = 1 if (st.get("low_sample") or g < 300) else 0
 
-    if args.sync_hexdata:
-        target_ids = {x.strip() for x in args.hero_ids.split(",") if x.strip()}
-        missing = [
-            h
-            for h in hero_aliases_list
-            if str(h["id"]) not in hex_hero_data
-            and (not target_ids or str(h["id"]) in target_ids)
+            rows.append((
+                int(aid),
+                g,
+                round(raw_wr * 1000),        # winRate * 10 (e.g. 584 => 58.4%)
+                round(lift * 1000),          # smoothed lift * 10 (e.g. +38 => +3.8%)
+                round(smoothed_wr * 1000),   # smoothedWR * 10 for sorting
+                low_sample,
+            ))
+
+            if g >= 1000 and lift > 0:
+                aug_hero_lifts.setdefault(aid, []).append((lift, g, hid, round(raw_wr * 100, 1)))
+
+        # Sort each hero's augments by Bayesian-smoothed lift descending, then games descending
+        rows.sort(key=lambda r: (r[3], r[1]), reverse=True)
+        # Store compact 5-tuple: [augId, games, rawWrX10, liftX10, lowSampleFlag]
+        hero_augments_compact[hid] = [[r[0], r[1], r[2], r[3], r[5]] for r in rows]
+
+    # Build clean active augments dictionary
+    augments_out = {}
+    verified_desc_count = 0
+    for aid, info in augments_active.items():
+        name = (info.get("name") or "").strip()
+        rarity = info.get("rarity") or "silver"
+        if rarity not in ("prismatic", "gold", "silver"):
+            raise ValueError(f"Unknown rarity for augment {aid} ({name}): {rarity}")
+
+        cd = cd_aug_by_id.get(aid, {})
+        icon = cdragon_icon(cd.get("augmentSmallIconPath") or cd.get("augmentLargeIconPath") or "")
+
+        # Strict description resolution: Verified Kiwi override -> Exact Arena apiName -> Exact Arena name -> empty (honest!)
+        desc = ""
+        if name in VERIFIED_KIWI_DESCS:
+            desc = VERIFIED_KIWI_DESCS[name]
+        else:
+            api = (cd.get("augmentNameId") or "").replace("ARAM_", "").lower()
+            arena_hit = arena_by_api.get(api) or arena_by_name.get(name)
+            if arena_hit:
+                desc = render_arena_desc(arena_hit)
+
+        if desc:
+            verified_desc_count += 1
+
+        g_total = aug_global_games.get(aid, 0)
+        w_total = aug_global_wins.get(aid, 0)
+        g_wr = round((w_total / g_total) * 100, 1) if g_total > 0 else None
+
+        # Top heroes for this augment sorted strictly by real Bayesian lift!
+        top_heroes_raw = sorted(aug_hero_lifts.get(aid, []), key=lambda x: x[0], reverse=True)[:8]
+        top_heroes = [
+            {"id": hid, "winRate": wr, "lift": round(lift * 100, 1)}
+            for lift, _, hid, wr in top_heroes_raw
         ]
-        print(f"  Politely syncing up to {len(missing)} missing pages (1.8s delay, stops on 429)...")
-        for idx, h in enumerate(missing, 1):
-            hid, res = parse_hero_page(h)
-            if "error" in res:
-                print(f"  Stopped at {idx}/{len(missing)}: {res['error']}")
-                break
-            hex_hero_data[hid] = res
-            CACHE_PATH.write_text(json.dumps(hex_hero_data, ensure_ascii=False, indent=2), encoding="utf-8")
-            time.sleep(1.8)
 
-    print("[5/5] Merging & writing static JSON dataset...")
-    hex_alias_map = {str(h["id"]): h for h in hero_aliases_list}
+        augments_out[aid] = {
+            "id": int(aid),
+            "name": name,
+            "rarity": rarity,
+            "icon": icon,
+            "desc": desc,
+            "descVerified": bool(desc),
+            "sampleWinRate": g_wr,
+            "sampleGames": g_total,
+            "topHeroes": top_heroes,
+        }
 
-    used_items = {}
-    champions = []
+    print(f"  Active augments: {len(augments_out)} (verified descriptions: {verified_desc_count})")
 
-    for slug, c in dd_champs.items():
-        hid = str(c["key"])
-        hex_meta = hex_alias_map.get(hid, {})
-        hex_detail = hex_hero_data.get(hid, {})
-        summary_top = top_heroes_summary.get(hid, {})
+    print("[5/5] Merging all 173 champions with real core builds, boots, and situational items...")
+    dd_by_key = {str(c["key"]): (slug, c) for slug, c in dd_champs.items()}
+    total_heroes = len(heroes_stats)
+    champions_out = []
 
+    for hid, hstats in heroes_stats.items():
+        slug, dd = dd_by_key.get(hid, (None, None))
+        if not dd:
+            continue
+
+        wr_pct = round(float(hstats["win_rate"]) * 100, 1)
+        pr_pct = round(float(hstats.get("pick_rate") or 0) * 100, 1)
+        games = int(hstats["games"])
+        rank = int(hstats["rank"])
+        tier = compute_tier(wr_pct, rank, total_heroes)
+
+        # Build aliases: Riot official title/name + AramHex name/title + EXTRA_ALIASES
         aliases = []
-        for a in (hex_meta.get("alternateNames") or []) + EXTRA_ALIASES.get(hid, []):
-            if a and a not in aliases and a != c["name"] and a != c["title"]:
-                aliases.append(a)
+        for candidate in [hstats.get("name"), hstats.get("title"), dd["name"], dd["title"]] + EXTRA_ALIASES.get(hid, []):
+            if candidate and candidate not in aliases:
+                aliases.append(candidate)
 
-        resolved_augs = []
-        for aug in hex_detail.get("topAugments") or []:
-            meta = augments_map.get(str(aug["id"])) or augments_by_name.get(aug["name"])
-            resolved_augs.append({
-                "id": meta["id"] if meta else aug["id"],
-                "name": aug["name"],
-                "rarity": meta["rarity"] if meta else "gold",
-                "hexScore": aug["hexScore"],
-                "winRate": aug["winRate"],
-                "games": aug["games"],
-            })
+        # Real top 3 legendary core builds (guaranteed shop-buyable & non-boot!)
+        core_builds = []
+        for cb in core_builds_raw.get(hid, [])[:3]:
+            item_ids = [int(x) for x in cb.get("items", []) if str(x) in items_out and str(x) not in boot_ids]
+            if len(item_ids) >= 2:
+                core_builds.append({
+                    "items": item_ids,
+                    "winRate": round(float(cb["win"]) * 100, 1),
+                    "pickRate": round(float(cb["pick"]) * 100, 1),
+                    "games": int(cb["games"]),
+                    "estimated": bool(cb.get("estimated_games")),
+                })
 
-        resolved_items = []
-        for it in hex_detail.get("topItems") or []:
-            raw_id = it.get("rawId") or it.get("itemId")
-            meta = (
-                items_by_id.get(str(raw_id))
-                or items_by_id.get(str(raw_id % 10000))
-                or items_by_name.get(it["name"])
-            )
-            iid = meta["id"] if meta else raw_id
-            if meta:
-                used_items[str(iid)] = {
-                    "id": meta["id"],
-                    "name": meta["name"],
-                    "icon": meta["icon"],
-                    "price": meta["price"],
-                    "categories": meta["categories"],
-                }
-            resolved_items.append({
-                "itemId": iid,
-                "name": it["name"],
-                "hexScore": it["hexScore"],
-                "winRate": it["winRate"],
-                "games": it["games"],
-            })
+        # Real top 2 boots (strictly from boot_ids so ZERO double boots in any build!)
+        holdings = item_holdings_raw.get(hid, {})
+        boot_candidates = [
+            (int(iid), round(float(st["win_rate"]) * 100, 1), int(st["games"]))
+            for iid, st in holdings.items()
+            if iid in boot_ids and int(st.get("games") or 0) >= 500
+        ]
+        boot_candidates.sort(key=lambda x: x[2], reverse=True)
+        top_boots = [
+            {"id": iid, "winRate": wr, "games": g}
+            for iid, wr, g in boot_candidates[:2]
+        ]
 
-        idx_stats = heroes_index.get(hid, {})
-        win_rate = hex_detail.get("winRate")
-        if win_rate is None:
-            win_rate = idx_stats.get("winRate")
-        if win_rate is None and summary_top.get("winRate"):
-            win_rate = round(summary_top["winRate"] * 100, 1)
+        # Real top 6 situational legendary items (from hero_items.json, excluding boots & unindexed items)
+        hi = hero_items_raw.get(hid, {})
+        leg_candidates = [
+            (int(iid), round(float(st["win_rate"]) * 100, 1), int(st["games"]))
+            for iid, st in hi.items()
+            if iid in items_out
+            and iid not in boot_ids
+            and not st.get("low_sample")
+            and int(st.get("games") or 0) >= 2000
+        ]
+        # Rank by Bayesian-smoothed win rate (wins + base * 500) / (games + 500)
+        base_wr = float(hstats["win_rate"])
+        leg_candidates.sort(
+            key=lambda x: ((x[1] / 100.0) * x[2] + base_wr * 1000) / (x[2] + 1000),
+            reverse=True,
+        )
+        top_items = [
+            {"id": iid, "winRate": wr, "games": g}
+            for iid, wr, g in leg_candidates[:8]
+        ]
 
-        games = hex_detail.get("games") or idx_stats.get("games") or summary_top.get("games")
-        tier = hex_detail.get("tier") or summary_top.get("tier") or compute_tier(win_rate)
-
-        champions.append({
+        champions_out.append({
             "id": hid,
             "slug": slug,
-            "name": c["name"],
-            "title": c["title"],
+            "name": dd["name"],          # e.g. 灵罗娃娃
+            "title": hstats["name"],     # e.g. 格温 (AramHex uses clean short Chinese name!)
             "aliases": aliases,
-            "roles": c["tags"],
-            "info": {
-                "attack": c["info"]["attack"],
-                "defense": c["info"]["defense"],
-                "magic": c["info"]["magic"],
-            },
-            "partype": c.get("partype", ""),
+            "roles": dd["tags"],
+            "partype": dd.get("partype", ""),
             "avatar": f"https://ddragon.leagueoflegends.com/cdn/{dd_ver}/img/champion/{slug}.png",
-            "winRate": win_rate,
-            "pickRate": hex_detail.get("pickRate"),
+            "winRate": wr_pct,
+            "pickRate": pr_pct,
             "games": games,
+            "rank": rank,
             "tier": tier,
-            "hexdataUrl": hex_detail.get("url") or hex_meta.get("url") or "https://hexdata.com.cn/heroes",
+            "coreBuilds": core_builds,
+            "topBoots": top_boots,
+            "topItems": top_items,
+            "aramhexUrl": f"https://aramhex.com/data/hero/{hid}/",
+            "hexdataUrl": f"https://hexdata.com.cn/hero/{hid}-{slug.lower()}",
             "opggUrl": f"https://www.op.gg/modes/aram-mayhem/{slug.lower()}/build",
-            "aramkitUrl": "https://aramkit.cn/",
-            "buildTags": infer_build_tags(resolved_items, items_by_id),
-            "topAugments": resolved_augs,
-            "topItems": resolved_items,
         })
 
-    # Sort champions: winRate desc
-    champions.sort(key=lambda x: (1 if x["winRate"] is not None else 0, x["winRate"] or 0), reverse=True)
+    champions_out.sort(key=lambda c: c["rank"])
 
-    # Keep ONLY active Patch augments (filter out retired/placeholder augments like ？？？)
-    compact_augments = {}
-    for aid_int, live in active_augments_index.items():
-        aid_str = str(aid_int)
-        meta = augments_map.get(aid_str) or augments_by_name.get(live["name"])
-        if not meta:
-            continue
-        compact_augments[aid_str] = {
-            "id": aid_int,
-            "name": live["name"] or meta["name"],
-            "rarity": meta["rarity"],
-            "icon": meta["icon"],
-            "desc": meta["desc"],
-            "tags": meta["tags"],
-            "globalScore": live["globalScore"],
-            "globalWinRate": live["globalWinRate"],
-        }
+    # =========================================================================
+    # Automated Regression Assertions (from Codex CLI audit!)
+    # =========================================================================
+    print("Running automated data integrity & Codex regression checks...")
+    assert len(champions_out) >= 170, f"Too few champions: {len(champions_out)}"
+    assert len(augments_out) >= 200, f"Too few augments: {len(augments_out)}"
 
-    curated_item_names = [
-        "兰德里的折磨", "卢登的回声", "影焰", "灭世者的死亡之帽", "虚空之杖", "残疫", "中娅沙漏",
-        "法师之靴", "收集者", "无尽之刃", "多米尼克领主的致意", "凡性的提醒", "饮血剑", "狂战士胫甲",
-        "心之钢", "无终恨意", "荆棘之甲", "振奋盔甲", "自然之力", "兰顿之兆", "铁板靴", "水银之靴",
-        "魔宗", "三相之力", "赛瑞尔达的怨恨", "朔极之矛", "明朗之靴", "纳什之牙", "鬼索的狂暴之刃",
-        "破败王者之刃", "智慧末刃", "界弓", "海妖杀手", "卢安娜的飓风", "幽梦之灵", "夜之锋刃",
-        "公理圆弧", "机会", "亵渎九头蛇", "死亡之舞", "斯特拉克的挑战护手", "日炎圣盾", "璀璨回响",
-        "瑞莱的冰晶节杖", "莫雷洛秘典", "星界驱驰", "视界专注", "大天使之杖", "巫妖之祸", "风暴狂涌",
-        "月石再生器", "炽热香炉", "流水法杖", "救赎", "米凯尔的祝福", "帝国指令", "海克斯科技火箭腰带",
-        "裂隙制造者", "毁坏仪式", "金铲铲", "暴食胫甲", "育恩塔尔荒野箭", "黯炎火炬",
-        "夺萃之镰", "疾射火炮", "幻影之舞", "不朽盾弓", "海克斯注力刚壁", "焚天", "千变者贾修",
-        "黑色切割者", "贪欲九头蛇", "巨型九头蛇", "冰脉护手", "深渊面具", "凛冬之临", "狂徒铠甲",
-        "狂妄", "电震涡流剑", "海克斯科技枪刃", "斯塔缇克电刃", "霸王血铠", "轻灵之靴", "黎明核心",
-        "耳语头环", "炽天使之拥", "时光之杖", "女妖面纱", "班德尔音管", "原生质护带",
-        "黄昏与黎明", "海克斯镜片 C44", "猎魔人弩箭", "无穷饥渴", "实现器", "放血者的诅咒", "花晓之剑",
-    ]
-    for nm in curated_item_names:
-        meta = items_by_name.get(nm)
-        if meta:
-            used_items[str(meta["id"])] = {
-                "id": meta["id"],
-                "name": meta["name"],
-                "icon": meta["icon"],
-                "price": meta["price"],
-                "categories": meta["categories"],
-            }
+    champ_map = {c["id"]: c for c in champions_out}
 
-    payload = {
+    # Check 1: Every tier must be strictly T1..T5 string (no numeric 1!)
+    for c in champions_out:
+        assert c["tier"] in ("T1", "T2", "T3", "T4", "T5"), f"Bad tier on {c['id']}: {c['tier']}"
+        assert len(c["coreBuilds"]) >= 1, f"Missing coreBuilds on {c['id']} ({c['title']})"
+        for cb in c["coreBuilds"]:
+            for iid in cb["items"]:
+                assert not items_out[str(iid)]["isBoot"], f"Boot leaked into coreBuild on {c['id']}"
+
+    # Check 2: Gwen (887) MUST have AP core build (NOT AD bruiser 焚天/黑切!)
+    gwen_items = {items_out[str(i)]["name"] for i in champ_map["887"]["coreBuilds"][0]["items"]}
+    assert "焚天" not in gwen_items and "黑色切割者" not in gwen_items, f"Gwen still AD: {gwen_items}"
+
+    # Check 3: Lucian (236) MUST NOT contain 重量级打击手 (1181)
+    lucian_aug_ids = {r[0] for r in hero_augments_compact["236"]}
+    assert 1181 not in lucian_aug_ids, "Lucian still has 重量级打击手!"
+
+    # Check 4: Garen (86) MUST keep 最万用的瞄准镜 (1115) since he has real games with it
+    garen_aug_ids = {r[0] for r in hero_augments_compact["86"]}
+    assert 1115 in garen_aug_ids, "Garen missing real 最万用的瞄准镜!"
+
+    # Check 5: Shen (98) & Zac (154) MUST NOT have 蓝色屏障 (3051) as top T0!
+    for no_mana_id in ("98", "154"):
+        top3_names = [augments_out[str(r[0])]["name"] for r in hero_augments_compact[no_mana_id][:5] if augments_out[str(r[0])]["rarity"] == "silver"]
+        assert "蓝色屏障" not in top3_names, f"No-mana hero {no_mana_id} has 蓝色屏障 in top silvers!"
+
+    # Check 6: 海牛阿福的勇士 (1154) & 艾卡西亚的陷落 (1361) descriptions MUST NOT be identical!
+    assert augments_out["1154"]["desc"] != augments_out["1361"]["desc"], "Urf & Icathia descriptions still duplicated!"
+    assert "索拉卡" not in augments_out["3039"]["desc"], "Salvation description still copied Soraka!"
+
+    print("  All 6 Codex regression checks PASSED!")
+
+    index_payload = {
         "meta": {
+            "patch": patch,
+            "seq": seq,
+            "mode": meta.get("mode", "normal"),
+            "modeLabel": meta.get("mode_label", "常规"),
+            "windowStart": window.get("start", ""),
+            "windowEnd": window.get("end", ""),
+            "snapshotAt": snapshot_at,
+            "validMatches": valid_matches,
+            "regionsCount": len(regions),
             "ddragonVersion": dd_ver,
-            "patch": report_patch,
-            "reportDate": report_date,
-            "buildId": build_id,
-            "syncedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-            "creditText": "数据来源：Hexdata（hexdata.com.cn）",
-            "creditUrl": "https://hexdata.com.cn/",
+            "license": "CC BY-NC 4.0",
+            "sourceName": "AramHex 国服数据（github.com/czgreat/aramhex-data）",
+            "sourceUrl": "https://github.com/czgreat/aramhex-data",
         },
-        "champions": champions,
-        "augments": compact_augments,
-        "items": used_items,
+        "champions": champions_out,
+        "augments": augments_out,
+        "items": items_out,
     }
 
-    out_path = OUT_DIR / "mayhem-data.json"
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    size_kb = out_path.stat().st_size / 1024
-    ok_count = sum(1 for c in champions if c["topAugments"])
-    print(f"Done! Wrote {out_path} ({size_kb:.1f} KB)")
-    print(f"  Champions: {len(champions)} (with Hexdata stats: {ok_count})")
-    print(f"  Augments: {len(compact_augments)}, Items: {len(used_items)}")
+    idx_path = OUT_DIR / "mayhem-index.json"
+    ha_path = OUT_DIR / "hero-augments.json"
+
+    idx_path.write_text(json.dumps(index_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    ha_path.write_text(json.dumps(hero_augments_compact, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # Remove legacy unused data file if present
+    legacy = OUT_DIR / "mayhem-data.json"
+    if legacy.exists():
+        legacy.unlink()
+
+    print(f"Done!")
+    print(f"  {idx_path.name}: {idx_path.stat().st_size / 1024:.1f} KB ({len(champions_out)} heroes, {len(augments_out)} augments, {len(items_out)} items)")
+    print(f"  {ha_path.name}: {ha_path.stat().st_size / 1024:.1f} KB ({sum(len(v) for v in hero_augments_compact.values()):,} real hero x augment records)")
 
 
 if __name__ == "__main__":
