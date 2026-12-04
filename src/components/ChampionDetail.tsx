@@ -10,6 +10,7 @@ import {
   NotebookPen,
   X,
   TrendingUp,
+  ShieldCheck,
 } from 'lucide-react'
 import type {
   AugmentInfo,
@@ -273,30 +274,41 @@ export function ChampionDetail({
       </div>
 
       <main className="mx-auto max-w-lg space-y-4 px-4 pt-4">
-        {/* Playstyle Segmented Switcher */}
+        {/* Playstyle Switcher: Safe Standard vs Augment Combos */}
         <section>
           {playstyles.length > 1 && (
-            <div className="mb-3 flex gap-1.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-1">
+            <div className="mb-3 flex gap-1.5 overflow-x-auto rounded-2xl border border-white/[0.07] bg-white/[0.03] p-1 no-scrollbar">
               {playstyles.map((ps, idx) => {
                 const active = idx === activeIdx
+                const isStd = ps.kind === 'standard'
                 return (
                   <button
                     key={ps.id}
                     onClick={() => setActiveIdx(idx)}
-                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition active:scale-[0.98] ${
+                    className={`flex shrink-0 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition active:scale-[0.98] ${
+                      playstyles.length === 2 ? 'flex-1' : ''
+                    } ${
                       active
-                        ? 'bg-gradient-to-r from-[#E6C57A] to-[#C89B3C] text-zinc-950 shadow-md shadow-amber-500/15'
+                        ? isStd
+                          ? 'bg-emerald-400 text-zinc-950 shadow-md shadow-emerald-500/20'
+                          : 'bg-gradient-to-r from-[#E6C57A] to-[#C89B3C] text-zinc-950 shadow-md shadow-amber-500/15'
                         : 'text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     <span
                       className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                        active ? 'bg-black/20 text-zinc-950' : BADGE_STYLE[ps.badge]
+                        active
+                          ? 'bg-black/20 text-zinc-950'
+                          : isStd
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : 'bg-fuchsia-500/20 text-fuchsia-300'
                       }`}
                     >
-                      {ps.badge}
+                      {isStd ? '常规' : '套路'}
                     </span>
-                    <span className="truncate">{ps.label.replace(/（.*?）/g, '')}</span>
+                    <span className="whitespace-nowrap">
+                      {ps.label.replace(/^常规\s*/, '').replace(/（.*?）/g, '')}
+                    </span>
                   </button>
                 )
               })}
@@ -307,10 +319,23 @@ export function ChampionDetail({
           <div className="glass-card space-y-4 rounded-3xl p-4">
             {/* Title + Trigger Signal */}
             <div>
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Flame className="h-4 w-4 shrink-0 text-[#E6C57A]" />
+                  {activeStyle.kind === 'standard' ? (
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+                  ) : (
+                    <Flame className="h-4 w-4 shrink-0 text-[#E6C57A]" />
+                  )}
                   <h2 className="text-[15px] font-bold text-white">{activeStyle.label}</h2>
+                  <span
+                    className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold ${
+                      activeStyle.kind === 'standard'
+                        ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
+                        : BADGE_STYLE[activeStyle.badge]
+                    }`}
+                  >
+                    {activeStyle.kind === 'standard' ? '稳健不出错' : `套路 · ${activeStyle.badge}`}
+                  </span>
                 </div>
                 {activeStyle.skillOrder && (
                   <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-[10px] font-medium text-zinc-200">
@@ -319,8 +344,20 @@ export function ChampionDetail({
                 )}
               </div>
 
-              <div className="mt-2.5 rounded-2xl border border-[#E6C57A]/20 bg-[#E6C57A]/[0.06] px-3 py-2.5 text-xs leading-relaxed text-zinc-200">
-                <span className="font-semibold text-[#E6C57A]">选套时机：</span>
+              <div
+                className={`mt-2.5 rounded-2xl border px-3 py-2.5 text-xs leading-relaxed text-zinc-200 ${
+                  activeStyle.kind === 'standard'
+                    ? 'border-emerald-400/25 bg-emerald-500/[0.07]'
+                    : 'border-[#E6C57A]/20 bg-[#E6C57A]/[0.06]'
+                }`}
+              >
+                <span
+                  className={`font-semibold ${
+                    activeStyle.kind === 'standard' ? 'text-emerald-300' : 'text-[#E6C57A]'
+                  }`}
+                >
+                  {activeStyle.kind === 'standard' ? '常规兜底：' : '变阵时机：'}
+                </span>
                 {activeStyle.whenToPick}
               </div>
             </div>

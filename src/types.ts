@@ -82,6 +82,8 @@ export type PlaystyleBadge = 'AP' | 'AD' | '暴击' | '特效' | '穿甲' | '坦
 export interface PlaystyleGuide {
   id: string
   label: string
+  /** 'standard' = works with any augments (safe default); 'combo' = pivot when hitting specific augments */
+  kind: 'standard' | 'combo'
   badge: PlaystyleBadge
   /** Short 1-line trigger condition: when should you pivot to this build? */
   whenToPick: string
