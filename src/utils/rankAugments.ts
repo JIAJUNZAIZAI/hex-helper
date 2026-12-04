@@ -6,12 +6,15 @@ import type {
 } from '../types'
 
 /**
- * Convert real China-server hero x augment records (pre-sorted by Bayesian-smoothed lift, k=300)
- * into clean display entries grouped by rarity.
+ * Convert real China-server hero x augment records into clean display entries grouped by rarity.
  *
- * ZERO guessed eligibility hiding: every augment that actually appeared on this hero in
- * 35.86M China-server matches is included honestly with its real win rate, lift vs baseline,
- * and sample size!
+ * Default priority (#1, #2, #3...) is ordered by REAL PICK VOLUME (`games` descending),
+ * with `lowSample` (<300 games) always sunk to the bottom!
+ * This prevents survivorship / win-more bias and tiny-sample outliers (e.g. 12 games 91.7%)
+ * from drowning out a champion's true core augments (e.g. Karthus 尤里卡 88万场 / 终极刷新 58.9万场).
+ *
+ * Real hero win rate & lift vs baseline are displayed right alongside so players can
+ * spot both mainstream picks and high-winrate winners at a glance.
  */
 export function buildHeroAugmentStats(
   tuples: HeroAugmentTuple[] | undefined,
@@ -40,8 +43,16 @@ export function buildHeroAugmentStats(
     })
   }
 
-  // Tuples are already sorted by Bayesian-smoothed lift descending, then games descending.
-  // Keep reliable samples first when lifts tie; small samples clearly badged 'low'.
+  // Default priority: reliable samples first, strictly by pick volume (games descending),
+  // tie-broken by Bayesian lift descending.
+  filtered.sort((a, b) => {
+    const aLow = a.lowSample ? 1 : 0
+    const bLow = b.lowSample ? 1 : 0
+    if (aLow !== bLow) return aLow - bLow
+    if (b.games !== a.games) return b.games - a.games
+    return b.lift - a.lift
+  })
+
   return filtered.map((item, idx) => {
     let tier: HeroAugmentStat['tier'] = 'T2'
     if (item.lowSample) {

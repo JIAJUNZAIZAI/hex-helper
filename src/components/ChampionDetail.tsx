@@ -135,7 +135,7 @@ export function ChampionDetail({
   const [selectedRarity, setSelectedRarity] = useState<Rarity>('prismatic')
   const [rarityFilter, setRarityFilter] = useState('')
   const [showAllInRarity, setShowAllInRarity] = useState(false)
-  const [rankSortBySynergy, setRankSortBySynergy] = useState(false)
+  const [rankSortMode, setRankSortMode] = useState<'games' | 'winrate' | 'synergy'>('games')
 
   // Already-picked augments (1..3 slots) for follow-up synergy lookup!
   const [pickedIds, setPickedIds] = useState<number[]>([])
@@ -183,7 +183,7 @@ export function ChampionDetail({
     setPickedIds((prev) => {
       if (prev.includes(augId)) {
         const next = prev.filter((id) => id !== augId)
-        if (next.length === 0) setRankSortBySynergy(false)
+        if (next.length === 0 && rankSortMode === 'synergy') setRankSortMode('games')
         return next
       }
       if (prev.length >= MAX_PICKED_SLOTS) return [...prev.slice(1), augId]
@@ -195,7 +195,7 @@ export function ChampionDetail({
 
   const clearPicked = () => {
     setPickedIds([])
-    setRankSortBySynergy(false)
+    if (rankSortMode === 'synergy') setRankSortMode('games')
     setShowAllSynergies(false)
   }
 
@@ -290,10 +290,21 @@ export function ChampionDetail({
     }))
   }, [pickQuery, allAugmentList, statByAugId, synergyEvalAll])
 
-  // Active 彩 / 金 / 银 list with optional inline filter & synergy-first sort
+  // Active 彩 / 金 / 银 list: default sorted by real pick volume (games desc),
+  // with optional win-rate or synergy-first sorting (low-sample ALWAYS sunk to bottom!)
   const activeRarityList = useMemo(() => {
     const base = statsByRarity[selectedRarity]
-    if (!rankSortBySynergy || pickedIds.length === 0) return base
+    if (rankSortMode === 'games') return base
+    if (rankSortMode === 'winrate') {
+      return [...base].sort((a, b) => {
+        const aLow = a.lowSample ? 1 : 0
+        const bLow = b.lowSample ? 1 : 0
+        if (aLow !== bLow) return aLow - bLow
+        if (b.lift !== a.lift) return b.lift - a.lift
+        return b.games - a.games
+      })
+    }
+    if (pickedIds.length === 0) return base
     return [...base].sort((a, b) => {
       const synA = synergyEvalAll.synergyByAugId.get(a.augment.id)
       const synB = synergyEvalAll.synergyByAugId.get(b.augment.id)
@@ -302,7 +313,7 @@ export function ChampionDetail({
       if (scoreB !== scoreA) return scoreB - scoreA
       return a.rank - b.rank
     })
-  }, [statsByRarity, selectedRarity, rankSortBySynergy, pickedIds.length, synergyEvalAll])
+  }, [statsByRarity, selectedRarity, rankSortMode, pickedIds.length, synergyEvalAll])
 
   const displayedRarityList = useMemo(() => {
     if (!rarityFilter.trim()) {
@@ -1134,7 +1145,7 @@ export function ChampionDetail({
               <Sparkles className="h-4 w-4 text-[#E6C57A]" />
               <h2 className="text-sm font-bold text-white">国服实测海克斯排行</h2>
             </div>
-            <span className="text-[10px] text-zinc-400">点右侧 + 放进已选查联动</span>
+            <span className="text-[10px] text-zinc-400">按选取场次优先 · 右侧看胜率</span>
           </div>
 
           {/* 彩 / 金 / 银 Segmented Tabs */}
@@ -1169,21 +1180,21 @@ export function ChampionDetail({
             })}
           </div>
 
-          {/* Quick filter + optional synergy-first sort toggle when 1+ augment picked */}
-          <div className="flex items-center gap-2">
+          {/* Quick filter + compact sort switcher (按场次 | 按胜率 | 联动置顶) */}
+          <div className="flex items-center gap-1.5">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
               <input
                 type="text"
                 value={rarityFilter}
                 onChange={(e) => setRarityFilter(e.target.value)}
-                placeholder={`在${displayAlias}真实出现的 ${activeRarityList.length} 个${RARITY_CFG[selectedRarity].label}海克斯里快筛...`}
-                className="w-full rounded-xl border border-white/[0.07] bg-black/35 py-2 pl-8 pr-8 text-xs text-zinc-100 placeholder-zinc-500 focus:border-[#E6C57A]/50 focus:outline-none"
+                placeholder={`快筛 ${activeRarityList.length} 个${RARITY_CFG[selectedRarity].label}海克斯...`}
+                className="w-full rounded-xl border border-white/[0.07] bg-black/35 py-2 pl-8 pr-7 text-xs text-zinc-100 placeholder-zinc-500 focus:border-[#E6C57A]/50 focus:outline-none"
               />
               {rarityFilter && (
                 <button
                   onClick={() => setRarityFilter('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500"
                   aria-label="清空"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -1191,19 +1202,41 @@ export function ChampionDetail({
               )}
             </div>
 
-            {pickedIds.length > 0 && (
+            <div className="flex shrink-0 items-center rounded-xl border border-white/[0.08] bg-black/35 p-0.5 text-[11px] font-semibold">
               <button
-                onClick={() => setRankSortBySynergy((prev) => !prev)}
-                className={`flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition active:scale-95 ${
-                  rankSortBySynergy
-                    ? 'border-[#E6C57A]/60 bg-[#E6C57A]/20 text-[#E6C57A]'
-                    : 'border-white/[0.08] bg-black/35 text-zinc-400'
+                onClick={() => setRankSortMode('games')}
+                className={`rounded-lg px-2 py-1.5 transition ${
+                  rankSortMode === 'games'
+                    ? 'bg-[#E6C57A] text-zinc-950'
+                    : 'text-zinc-400'
                 }`}
               >
-                <Link2 className="h-3 w-3" />
-                <span>联动置顶</span>
+                场次
               </button>
-            )}
+              <button
+                onClick={() => setRankSortMode('winrate')}
+                className={`rounded-lg px-2 py-1.5 transition ${
+                  rankSortMode === 'winrate'
+                    ? 'bg-emerald-400 text-zinc-950'
+                    : 'text-zinc-400'
+                }`}
+              >
+                胜率
+              </button>
+              {pickedIds.length > 0 && (
+                <button
+                  onClick={() => setRankSortMode('synergy')}
+                  className={`flex items-center gap-0.5 rounded-lg px-2 py-1.5 transition ${
+                    rankSortMode === 'synergy'
+                      ? 'bg-fuchsia-400 text-zinc-950'
+                      : 'text-zinc-400'
+                  }`}
+                >
+                  <Link2 className="h-3 w-3" />
+                  <span>联动</span>
+                </button>
+              )}
+            </div>
           </div>
 
           {heroAugmentsLoading ? (
@@ -1213,12 +1246,13 @@ export function ChampionDetail({
             </div>
           ) : (
             <div className="space-y-1.5">
-              {displayedRarityList.map((item) => {
+              {displayedRarityList.map((item, idx) => {
                 const rCfg = RARITY_CFG[item.augment.rarity]
                 const tCfg = TIER_BADGE[item.tier]
                 const isPicked = pickedIds.includes(item.augment.id)
                 const synergy = synergyEvalAll.synergyByAugId.get(item.augment.id)
                 const conflict = synergyEvalAll.conflictByAugId.get(item.augment.id)
+                const displayRank = rankSortMode === 'games' ? item.rank : idx + 1
                 return (
                   <div
                     key={item.augment.id}
@@ -1229,7 +1263,7 @@ export function ChampionDetail({
                         ? 'border-rose-500/30 bg-rose-500/[0.05] opacity-80'
                         : synergy?.kind === 'core'
                         ? 'border-[#E6C57A]/35 bg-[#E6C57A]/[0.06]'
-                        : item.tier === 'T0'
+                        : displayRank <= 3 && !item.lowSample
                         ? 'border-[#E6C57A]/20 bg-[#E6C57A]/[0.04]'
                         : item.tier === 'low'
                         ? 'border-white/[0.04] bg-black/25 opacity-75'
@@ -1242,12 +1276,12 @@ export function ChampionDetail({
                     >
                       <span
                         className={`w-6 shrink-0 text-center text-xs font-bold tabular-nums ${
-                          item.rank <= 3 && !item.lowSample
+                          displayRank <= 3 && !item.lowSample
                             ? 'text-[#E6C57A]'
                             : 'text-zinc-500'
                         }`}
                       >
-                        #{item.rank}
+                        #{displayRank}
                       </span>
 
                       <div
@@ -1265,13 +1299,13 @@ export function ChampionDetail({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1">
-                          <span
-                            className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] leading-none ${tCfg.cls}`}
-                          >
-                            {tCfg.label}
-                          </span>
                           <span className="truncate text-[13px] font-semibold text-zinc-100">
                             {item.augment.name}
+                          </span>
+                          <span
+                            className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] leading-none ${tCfg.cls}`}
+                          >
+                            {tCfg.label}
                           </span>
                           {synergy && (
                             <span
@@ -1298,17 +1332,9 @@ export function ChampionDetail({
                           ) : conflict ? (
                             <span className="truncate text-rose-300">{conflict.reason}</span>
                           ) : (
-                            <>
-                              <span>{formatGames(item.games)}</span>
-                              <span
-                                className={
-                                  item.lift >= 0 ? 'font-semibold text-emerald-400' : 'text-rose-400'
-                                }
-                              >
-                                相对基准 {item.lift >= 0 ? '+' : ''}
-                                {item.lift.toFixed(1)}%
-                              </span>
-                            </>
+                            <span className="font-medium text-zinc-300">
+                              选取 {formatGames(item.games)}
+                            </span>
                           )}
                         </div>
                       </div>
@@ -1322,12 +1348,26 @@ export function ChampionDetail({
                               ? 'text-emerald-400'
                               : item.lift >= 0
                               ? 'text-amber-300'
-                              : 'text-zinc-400'
+                              : item.lift <= -1.5
+                              ? 'text-rose-400'
+                              : 'text-zinc-300'
                           }`}
                         >
                           {item.winRate.toFixed(1)}%
                         </div>
-                        <div className="text-[9px] text-zinc-500">本英雄胜率</div>
+                        <div
+                          className={`text-[10px] ${
+                            item.lowSample
+                              ? 'text-zinc-500'
+                              : item.lift >= 0
+                              ? 'text-emerald-400/85'
+                              : 'text-rose-400/85'
+                          }`}
+                        >
+                          {item.lowSample
+                            ? '小样本'
+                            : `${item.lift >= 0 ? '+' : ''}${item.lift.toFixed(1)}%`}
+                        </div>
                       </div>
                     </button>
 

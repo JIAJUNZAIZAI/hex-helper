@@ -817,12 +817,14 @@ export function computeFollowUpSynergies(
     // - Low sample gets penalized so unreliable picks never sit at #1
     const coreCount = coreMatches.length
     const themeCount = matchedSources.length - coreCount
-    const lowPenalty = stat.lowSample ? -80 : 0
+    const lowPenalty = stat.lowSample ? -90 : 0
+    const popBonus = stat.lowSample ? 0 : Math.log10(Math.max(10, stat.games)) * 5
     const score =
       coreCount * 100 +
       themeCount * 28 +
       (matchedSources.length >= 2 ? 30 : 0) +
-      stat.lift * 4.5 +
+      popBonus +
+      stat.lift * 3.5 +
       lowPenalty
 
     const primaryMatch = coreMatches[0] || matchedSources[0]
