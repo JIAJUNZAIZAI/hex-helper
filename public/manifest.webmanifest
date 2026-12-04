@@ -1,0 +1,17 @@
+{
+  "name": "家俊崽崽海斗助手",
+  "short_name": "家俊海斗助手",
+  "description": "手机端秒查英雄联盟海克斯大乱斗多流派套路、现役海克斯与出装",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07080C",
+  "theme_color": "#07080C",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

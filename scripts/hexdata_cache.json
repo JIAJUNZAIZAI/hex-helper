@@ -1,0 +1,7333 @@
+{
+  "157": {
+    "url": "https://hexdata.com.cn/hero/157-yasuo",
+    "winRate": 58.4,
+    "pickRate": 12.5,
+    "games": 4914391,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 3048,
+        "name": "弹跳蜜蜂",
+        "rarity": "prismatic",
+        "hexScore": 98.2,
+        "winRate": 71.8,
+        "games": 359019
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "rarity": "gold",
+        "hexScore": 91.1,
+        "winRate": 66.1,
+        "games": 890556
+      },
+      {
+        "id": 1058,
+        "name": "秘术冲拳",
+        "rarity": "prismatic",
+        "hexScore": 89.0,
+        "winRate": 64.9,
+        "games": 1145274
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 85.6,
+        "winRate": 63.4,
+        "games": 18203
+      },
+      {
+        "id": 1325,
+        "name": "玻璃大炮",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 88.9,
+        "games": 9
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1084,
+        "name": "穿针引线",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1353,
+        "name": "坦克引擎",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 90.0,
+        "winRate": 62.4,
+        "games": 3334897
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 85.9,
+        "winRate": 63.3,
+        "games": 129941
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 84.2,
+        "winRate": 62.6,
+        "games": 378251
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 81.5,
+        "winRate": 60.9,
+        "games": 2501678
+      },
+      {
+        "rawId": 3065,
+        "name": "振奋盔甲",
+        "hexScore": 80.6,
+        "winRate": 61.4,
+        "games": 383923
+      },
+      {
+        "rawId": 3032,
+        "name": "育恩塔尔荒野箭",
+        "hexScore": 76.0,
+        "winRate": 60.0,
+        "games": 2182816
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 75.6,
+        "winRate": 60.8,
+        "games": 6441
+      },
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 71.6,
+        "winRate": 70.7,
+        "games": 150
+      }
+    ]
+  },
+  "4": {
+    "url": "https://hexdata.com.cn/hero/4-twistedfate",
+    "winRate": 57.2,
+    "pickRate": 13.2,
+    "games": 5190479,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 2062,
+        "name": "回响施放",
+        "rarity": "prismatic",
+        "hexScore": 95.6,
+        "winRate": 68.3,
+        "games": 1080827
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 71.4,
+        "games": 14
+      },
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 6
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 83.3,
+        "games": 6
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 80.0,
+        "games": 5
+      },
+      {
+        "id": 1026,
+        "name": "唯快不破",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1138,
+        "name": "渴血",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "rarity": "prismatic",
+        "hexScore": 79.9,
+        "winRate": 60.4,
+        "games": 897217
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 82.4,
+        "winRate": 60.1,
+        "games": 106282
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 79.8,
+        "winRate": 59.3,
+        "games": 374234
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 78.7,
+        "winRate": 59.0,
+        "games": 559175
+      },
+      {
+        "rawId": 6655,
+        "name": "卢登的回声",
+        "hexScore": 78.0,
+        "winRate": 58.1,
+        "games": 3894336
+      },
+      {
+        "rawId": 2503,
+        "name": "黯炎火炬",
+        "hexScore": 76.4,
+        "winRate": 58.5,
+        "games": 815577
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 73.1,
+        "winRate": 58.0,
+        "games": 55145
+      },
+      {
+        "rawId": 3158,
+        "name": "明朗之靴",
+        "hexScore": 67.8,
+        "winRate": 57.3,
+        "games": 163502
+      },
+      {
+        "rawId": 4628,
+        "name": "视界专注",
+        "hexScore": 66.1,
+        "winRate": 57.1,
+        "games": 192046
+      }
+    ]
+  },
+  "5": {
+    "url": "https://hexdata.com.cn/hero/5-xinzhao",
+    "winRate": 55.7,
+    "pickRate": 9.7,
+    "games": 3836048,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "rarity": "prismatic",
+        "hexScore": 91.4,
+        "winRate": 63.6,
+        "games": 214795
+      },
+      {
+        "id": 1054,
+        "name": "物法皆修",
+        "rarity": "prismatic",
+        "hexScore": 88.4,
+        "winRate": 61.9,
+        "games": 506430
+      },
+      {
+        "id": 3116,
+        "name": "将他们放倒倒倒",
+        "rarity": "gold",
+        "hexScore": 86.6,
+        "winRate": 61.1,
+        "games": 339277
+      },
+      {
+        "id": 1029,
+        "name": "虚幻武器",
+        "rarity": "gold",
+        "hexScore": 84.2,
+        "winRate": 60.1,
+        "games": 435425
+      },
+      {
+        "id": 1390,
+        "name": "超凡邪恶",
+        "rarity": "gold",
+        "hexScore": 83.0,
+        "winRate": 59.7,
+        "games": 98479
+      },
+      {
+        "id": 3016,
+        "name": "伤不过三",
+        "rarity": "prismatic",
+        "hexScore": 82.9,
+        "winRate": 59.7,
+        "games": 136246
+      },
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "rarity": "silver",
+        "hexScore": 82.6,
+        "winRate": 59.6,
+        "games": 128311
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "rarity": "gold",
+        "hexScore": 81.8,
+        "winRate": 59.3,
+        "games": 366828
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 92.1,
+        "winRate": 64.0,
+        "games": 102972
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 86.3,
+        "winRate": 61.5,
+        "games": 10150
+      },
+      {
+        "rawId": 124011,
+        "name": "花晓之剑",
+        "hexScore": 83.7,
+        "winRate": 62.0,
+        "games": 2718
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 81.7,
+        "winRate": 59.3,
+        "games": 41806
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 81.1,
+        "winRate": 59.0,
+        "games": 194003
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 77.8,
+        "winRate": 58.4,
+        "games": 16288
+      },
+      {
+        "rawId": 3087,
+        "name": "斯塔缇克电刃",
+        "hexScore": 77.5,
+        "winRate": 56.7,
+        "games": 3042437
+      },
+      {
+        "rawId": 2510,
+        "name": "黄昏与黎明",
+        "hexScore": 77.2,
+        "winRate": 56.6,
+        "games": 3120473
+      }
+    ]
+  },
+  "10": {
+    "url": "https://hexdata.com.cn/hero/10-kayle",
+    "winRate": 55.3,
+    "pickRate": 6.2,
+    "games": 2462159,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 1029,
+        "name": "虚幻武器",
+        "rarity": "gold",
+        "hexScore": 89.5,
+        "winRate": 62.1,
+        "games": 144419
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 85.8,
+        "winRate": 60.8,
+        "games": 6771
+      },
+      {
+        "id": 1095,
+        "name": "风语者的祝福",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1413,
+        "name": "和我一起困在这里",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1015,
+        "name": "死亡之环",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1118,
+        "name": "会心治疗",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1194,
+        "name": "精怪魔法",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1353,
+        "name": "坦克引擎",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 92.2,
+        "winRate": 64.3,
+        "games": 80124
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 86.7,
+        "winRate": 61.4,
+        "games": 99243
+      },
+      {
+        "rawId": 3089,
+        "name": "灭世者的死亡之帽",
+        "hexScore": 85.4,
+        "winRate": 60.2,
+        "games": 670923
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 84.8,
+        "winRate": 61.4,
+        "games": 7480
+      },
+      {
+        "rawId": 3003,
+        "name": "炽天使之拥",
+        "hexScore": 84.3,
+        "winRate": 60.9,
+        "games": 10955
+      },
+      {
+        "rawId": 3135,
+        "name": "虚空之杖",
+        "hexScore": 83.3,
+        "winRate": 60.1,
+        "games": 119960
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 82.2,
+        "winRate": 59.9,
+        "games": 17932
+      },
+      {
+        "rawId": 124011,
+        "name": "花晓之剑",
+        "hexScore": 81.7,
+        "winRate": 60.3,
+        "games": 6604
+      }
+    ]
+  },
+  "11": {
+    "url": "https://hexdata.com.cn/hero/11-masteryi",
+    "winRate": 54.7,
+    "pickRate": 11.7,
+    "games": 4618918,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 2141,
+        "name": "终极九头蛇",
+        "rarity": "prismatic",
+        "hexScore": 94.9,
+        "winRate": 65.1,
+        "games": 242295
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "rarity": "prismatic",
+        "hexScore": 88.0,
+        "winRate": 60.8,
+        "games": 236289
+      },
+      {
+        "id": 1058,
+        "name": "秘术冲拳",
+        "rarity": "prismatic",
+        "hexScore": 86.7,
+        "winRate": 60.1,
+        "games": 958788
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 86.6,
+        "winRate": 60.5,
+        "games": 7294
+      },
+      {
+        "id": 1332,
+        "name": "不祥契约",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1413,
+        "name": "和我一起困在这里",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 1015,
+        "name": "死亡之环",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 96.6,
+        "winRate": 66.8,
+        "games": 231448
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 93.9,
+        "winRate": 64.8,
+        "games": 69984
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 83.4,
+        "winRate": 59.9,
+        "games": 8261
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 82.6,
+        "winRate": 58.7,
+        "games": 981919
+      },
+      {
+        "rawId": 3004,
+        "name": "魔宗",
+        "hexScore": 82.1,
+        "winRate": 59.0,
+        "games": 26217
+      },
+      {
+        "rawId": 3004,
+        "name": "魔切",
+        "hexScore": 81.6,
+        "winRate": 58.8,
+        "games": 25947
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 81.6,
+        "winRate": 59.2,
+        "games": 9988
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 81.3,
+        "winRate": 60.2,
+        "games": 2938
+      }
+    ]
+  },
+  "40": {
+    "url": "https://hexdata.com.cn/hero/40-janna",
+    "winRate": 54.0,
+    "pickRate": 1.9,
+    "games": 753353,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 1095,
+        "name": "风语者的祝福",
+        "rarity": "prismatic",
+        "hexScore": 89.2,
+        "winRate": 60.6,
+        "games": 51999
+      },
+      {
+        "id": 1005,
+        "name": "喂呜喂呜",
+        "rarity": "gold",
+        "hexScore": 85.1,
+        "winRate": 58.7,
+        "games": 50970
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "rarity": "prismatic",
+        "hexScore": 83.3,
+        "winRate": 58.1,
+        "games": 65931
+      },
+      {
+        "id": 1373,
+        "name": "缩小引擎",
+        "rarity": "gold",
+        "hexScore": 82.5,
+        "winRate": 57.8,
+        "games": 97528
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 81.8,
+        "winRate": 57.6,
+        "games": 101184
+      },
+      {
+        "id": 3039,
+        "name": "拯救",
+        "rarity": "gold",
+        "hexScore": 80.7,
+        "winRate": 57.3,
+        "games": 34260
+      },
+      {
+        "id": 3051,
+        "name": "蓝色屏障",
+        "rarity": "silver",
+        "hexScore": 80.1,
+        "winRate": 57.2,
+        "games": 14057
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 6616,
+        "name": "流水法杖",
+        "hexScore": 87.2,
+        "winRate": 58.9,
+        "games": 108024
+      },
+      {
+        "rawId": 6621,
+        "name": "黎明核心",
+        "hexScore": 83.0,
+        "winRate": 57.0,
+        "games": 244192
+      },
+      {
+        "rawId": 2526,
+        "name": "歌之权冠",
+        "hexScore": 82.7,
+        "winRate": 56.4,
+        "games": 411512
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 82.2,
+        "winRate": 57.5,
+        "games": 13361
+      },
+      {
+        "rawId": 6617,
+        "name": "月石再生器",
+        "hexScore": 79.7,
+        "winRate": 55.6,
+        "games": 444550
+      },
+      {
+        "rawId": 3504,
+        "name": "炽热香炉",
+        "hexScore": 76.5,
+        "winRate": 55.4,
+        "games": 294497
+      },
+      {
+        "rawId": 124011,
+        "name": "花晓之剑",
+        "hexScore": 74.9,
+        "winRate": 55.4,
+        "games": 59648
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 74.4,
+        "winRate": 55.7,
+        "games": 6700
+      }
+    ]
+  },
+  "25": {
+    "url": "https://hexdata.com.cn/hero/25-morgana",
+    "winRate": 53.9,
+    "pickRate": 10.7,
+    "games": 4203738,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "rarity": "prismatic",
+        "hexScore": 86.5,
+        "winRate": 59.2,
+        "games": 370678
+      },
+      {
+        "id": 1034,
+        "name": "防护面纱",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1095,
+        "name": "风语者的祝福",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 2009,
+        "name": "狂热者",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1037,
+        "name": "急救用具",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1314,
+        "name": "强力护盾",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1015,
+        "name": "死亡之环",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 78.9,
+        "winRate": 55.6,
+        "games": 463436
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 76.8,
+        "winRate": 55.2,
+        "games": 44050
+      },
+      {
+        "rawId": 3504,
+        "name": "炽热香炉",
+        "hexScore": 76.6,
+        "winRate": 56.0,
+        "games": 3442
+      },
+      {
+        "rawId": 6616,
+        "name": "流水法杖",
+        "hexScore": 73.9,
+        "winRate": 55.6,
+        "games": 2373
+      },
+      {
+        "rawId": 4005,
+        "name": "帝国指令",
+        "hexScore": 73.2,
+        "winRate": 54.5,
+        "games": 44015
+      },
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 73.2,
+        "winRate": 56.7,
+        "games": 967
+      },
+      {
+        "rawId": 2503,
+        "name": "黯炎火炬",
+        "hexScore": 73.1,
+        "winRate": 54.1,
+        "games": 3388811
+      },
+      {
+        "rawId": 6617,
+        "name": "月石再生器",
+        "hexScore": 72.0,
+        "winRate": 55.0,
+        "games": 3277
+      }
+    ]
+  },
+  "17": {
+    "url": "https://hexdata.com.cn/hero/17-teemo",
+    "winRate": 53.7,
+    "pickRate": 15.0,
+    "games": 5931130,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 1029,
+        "name": "虚幻武器",
+        "rarity": "gold",
+        "hexScore": 89.9,
+        "winRate": 60.8,
+        "games": 837143
+      },
+      {
+        "id": 3086,
+        "name": "小蜜蜂！！！",
+        "rarity": "gold",
+        "hexScore": 89.1,
+        "winRate": 60.3,
+        "games": 698620
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "rarity": "prismatic",
+        "hexScore": 85.8,
+        "winRate": 58.8,
+        "games": 698461
+      },
+      {
+        "id": 1194,
+        "name": "精怪魔法",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 33
+      },
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 80.0,
+        "games": 5
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 80.0,
+        "games": 5
+      },
+      {
+        "id": 1020,
+        "name": "黎明使者的坚决",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1353,
+        "name": "坦克引擎",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 85.8,
+        "winRate": 65.1,
+        "games": 873
+      },
+      {
+        "rawId": 2510,
+        "name": "黄昏与黎明",
+        "hexScore": 77.6,
+        "winRate": 55.9,
+        "games": 175205
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 75.6,
+        "winRate": 55.5,
+        "games": 101722
+      },
+      {
+        "rawId": 3087,
+        "name": "斯塔缇克电刃",
+        "hexScore": 75.4,
+        "winRate": 55.3,
+        "games": 1351096
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 70.7,
+        "winRate": 54.7,
+        "games": 177273
+      },
+      {
+        "rawId": 3118,
+        "name": "残疫",
+        "hexScore": 67.3,
+        "winRate": 53.9,
+        "games": 5114530
+      },
+      {
+        "rawId": 124011,
+        "name": "花晓之剑",
+        "hexScore": 65.9,
+        "winRate": 56.4,
+        "games": 479
+      },
+      {
+        "rawId": 6653,
+        "name": "兰德里的折磨",
+        "hexScore": 64.7,
+        "winRate": 53.9,
+        "games": 4515440
+      }
+    ]
+  },
+  "26": {
+    "url": "https://hexdata.com.cn/hero/26-zilean",
+    "winRate": 53.1,
+    "pickRate": 4.5,
+    "games": 1769642,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 3051,
+        "name": "蓝色屏障",
+        "rarity": "silver",
+        "hexScore": 88.8,
+        "winRate": 59.6,
+        "games": 72592
+      },
+      {
+        "id": 2087,
+        "name": "大法师",
+        "rarity": "prismatic",
+        "hexScore": 88.6,
+        "winRate": 59.4,
+        "games": 506724
+      },
+      {
+        "id": 2009,
+        "name": "狂热者",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 64.3,
+        "games": 14
+      },
+      {
+        "id": 1034,
+        "name": "防护面纱",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 61.5,
+        "games": 13
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 1138,
+        "name": "渴血",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 3264,
+        "name": "秘术卫士",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 2026,
+        "name": "杀意翻涌",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 4
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 2526,
+        "name": "耳语头环",
+        "hexScore": 88.8,
+        "winRate": 59.1,
+        "games": 17758
+      },
+      {
+        "rawId": 2526,
+        "name": "歌之权冠",
+        "hexScore": 88.4,
+        "winRate": 59.2,
+        "games": 11590
+      },
+      {
+        "rawId": 3119,
+        "name": "末日寒冬",
+        "hexScore": 88.2,
+        "winRate": 58.6,
+        "games": 60217
+      },
+      {
+        "rawId": 6657,
+        "name": "时光之杖",
+        "hexScore": 87.6,
+        "winRate": 57.9,
+        "games": 359381
+      },
+      {
+        "rawId": 3119,
+        "name": "凛冬之临",
+        "hexScore": 87.2,
+        "winRate": 58.1,
+        "games": 61489
+      },
+      {
+        "rawId": 3110,
+        "name": "冰霜之心",
+        "hexScore": 86.2,
+        "winRate": 57.8,
+        "games": 22081
+      },
+      {
+        "rawId": 3004,
+        "name": "魔切",
+        "hexScore": 83.3,
+        "winRate": 56.6,
+        "games": 25632
+      },
+      {
+        "rawId": 3004,
+        "name": "魔宗",
+        "hexScore": 81.7,
+        "winRate": 56.3,
+        "games": 13932
+      }
+    ]
+  },
+  "3": {
+    "url": "https://hexdata.com.cn/hero/3-galio",
+    "winRate": 52.7,
+    "pickRate": 5.4,
+    "games": 2119144,
+    "tier": "T1",
+    "topAugments": [
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "rarity": "prismatic",
+        "hexScore": 85.3,
+        "winRate": 57.6,
+        "games": 118088
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1375,
+        "name": "吞噬灵魂",
+        "rarity": "gold",
+        "hexScore": 84.7,
+        "winRate": 57.4,
+        "games": 85461
+      },
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 84.4,
+        "winRate": 57.3,
+        "games": 147728
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "rarity": "prismatic",
+        "hexScore": 83.8,
+        "winRate": 57.0,
+        "games": 119441
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 82.5,
+        "winRate": 56.8,
+        "games": 10008
+      },
+      {
+        "id": 3094,
+        "name": "巫妖大脑",
+        "rarity": "silver",
+        "hexScore": 82.4,
+        "winRate": 56.6,
+        "games": 125668
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 86.9,
+        "winRate": 58.2,
+        "games": 142001
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 84.8,
+        "winRate": 57.6,
+        "games": 19871
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 83.4,
+        "winRate": 57.7,
+        "games": 7163
+      },
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 83.0,
+        "winRate": 58.7,
+        "games": 2801
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 82.4,
+        "winRate": 56.7,
+        "games": 49521
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 82.1,
+        "winRate": 56.6,
+        "games": 23996
+      },
+      {
+        "rawId": 8020,
+        "name": "深渊面具",
+        "hexScore": 81.8,
+        "winRate": 56.5,
+        "games": 25610
+      },
+      {
+        "rawId": 4401,
+        "name": "自然之力",
+        "hexScore": 79.9,
+        "winRate": 55.9,
+        "games": 54478
+      }
+    ]
+  },
+  "12": {
+    "url": "https://hexdata.com.cn/hero/12-alistar",
+    "winRate": 52.4,
+    "pickRate": 5.3,
+    "games": 2094936,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 89.2,
+        "winRate": 59.1,
+        "games": 106195
+      },
+      {
+        "id": 1375,
+        "name": "吞噬灵魂",
+        "rarity": "gold",
+        "hexScore": 89.1,
+        "winRate": 59.0,
+        "games": 107246
+      },
+      {
+        "id": 2102,
+        "name": "高压锅",
+        "rarity": "gold",
+        "hexScore": 86.6,
+        "winRate": 57.8,
+        "games": 82379
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "rarity": "silver",
+        "hexScore": 83.5,
+        "winRate": 56.6,
+        "games": 77521
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "rarity": "prismatic",
+        "hexScore": 82.7,
+        "winRate": 56.3,
+        "games": 133746
+      },
+      {
+        "id": 1319,
+        "name": "升级：献祭",
+        "rarity": "silver",
+        "hexScore": 81.8,
+        "winRate": 56.0,
+        "games": 102318
+      },
+      {
+        "id": 1015,
+        "name": "死亡之环",
+        "rarity": "prismatic",
+        "hexScore": 81.7,
+        "winRate": 56.0,
+        "games": 42125
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 80.0,
+        "winRate": 55.5,
+        "games": 111341
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 91.2,
+        "winRate": 59.8,
+        "games": 101263
+      },
+      {
+        "rawId": 3050,
+        "name": "基克的聚合",
+        "hexScore": 86.0,
+        "winRate": 57.3,
+        "games": 30276
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 84.8,
+        "winRate": 56.8,
+        "games": 29076
+      },
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 84.7,
+        "winRate": 57.1,
+        "games": 12344
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 83.6,
+        "winRate": 56.5,
+        "games": 17188
+      },
+      {
+        "rawId": 8020,
+        "name": "深渊面具",
+        "hexScore": 80.6,
+        "winRate": 55.4,
+        "games": 25376
+      },
+      {
+        "rawId": 3190,
+        "name": "钢铁烈阳之匣",
+        "hexScore": 78.7,
+        "winRate": 55.5,
+        "games": 5900
+      },
+      {
+        "rawId": 2525,
+        "name": "原生质护带",
+        "hexScore": 78.6,
+        "winRate": 55.1,
+        "games": 11964
+      }
+    ]
+  },
+  "13": {
+    "url": "https://hexdata.com.cn/hero/13-ryze",
+    "winRate": 52.2,
+    "pickRate": 10.5,
+    "games": 4156680,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 3051,
+        "name": "蓝色屏障",
+        "rarity": "silver",
+        "hexScore": 89.9,
+        "winRate": 59.3,
+        "games": 503573
+      },
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "rarity": "prismatic",
+        "hexScore": 86.0,
+        "winRate": 57.4,
+        "games": 1084068
+      },
+      {
+        "id": 1056,
+        "name": "由心及物",
+        "rarity": "silver",
+        "hexScore": 85.9,
+        "winRate": 57.4,
+        "games": 1013757
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 85.1,
+        "winRate": 57.1,
+        "games": 33170
+      },
+      {
+        "id": 1311,
+        "name": "溢流",
+        "rarity": "gold",
+        "hexScore": 85.0,
+        "winRate": 57.0,
+        "games": 1055276
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 21
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 73.7,
+        "games": 19
+      },
+      {
+        "id": 1115,
+        "name": "最万用的瞄准镜",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 70.6,
+        "games": 17
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3003,
+        "name": "炽天使之拥",
+        "hexScore": 83.4,
+        "winRate": 52.8,
+        "games": 3937499
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 81.9,
+        "winRate": 56.0,
+        "games": 49988
+      },
+      {
+        "rawId": 2526,
+        "name": "歌之权冠",
+        "hexScore": 81.1,
+        "winRate": 55.9,
+        "games": 16329
+      },
+      {
+        "rawId": 3119,
+        "name": "末日寒冬",
+        "hexScore": 81.0,
+        "winRate": 55.4,
+        "games": 923568
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 76.2,
+        "winRate": 54.3,
+        "games": 1088010
+      },
+      {
+        "rawId": 6657,
+        "name": "时光之杖",
+        "hexScore": 75.8,
+        "winRate": 52.6,
+        "games": 3917847
+      },
+      {
+        "rawId": 3089,
+        "name": "灭世者的死亡之帽",
+        "hexScore": 75.6,
+        "winRate": 53.7,
+        "games": 2432199
+      },
+      {
+        "rawId": 4633,
+        "name": "裂隙制造者",
+        "hexScore": 74.7,
+        "winRate": 54.1,
+        "games": 1031365
+      }
+    ]
+  },
+  "36": {
+    "url": "https://hexdata.com.cn/hero/36-drmundo",
+    "winRate": 52.0,
+    "pickRate": 8.9,
+    "games": 3526265,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1015,
+        "name": "死亡之环",
+        "rarity": "prismatic",
+        "hexScore": 95.8,
+        "winRate": 63.2,
+        "games": 662617
+      },
+      {
+        "id": 1152,
+        "name": "钢化你心",
+        "rarity": "gold",
+        "hexScore": 86.1,
+        "winRate": 57.2,
+        "games": 433688
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "rarity": "prismatic",
+        "hexScore": 85.6,
+        "winRate": 57.0,
+        "games": 810278
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "rarity": "gold",
+        "hexScore": 85.1,
+        "winRate": 56.8,
+        "games": 55762
+      },
+      {
+        "id": 1095,
+        "name": "风语者的祝福",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 70.4,
+        "games": 27
+      },
+      {
+        "id": 1088,
+        "name": "终极刷新",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 15
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 4
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 2525,
+        "name": "原生质护带",
+        "hexScore": 92.8,
+        "winRate": 61.3,
+        "games": 37597
+      },
+      {
+        "rawId": 8020,
+        "name": "深渊面具",
+        "hexScore": 87.1,
+        "winRate": 58.3,
+        "games": 14898
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 84.6,
+        "winRate": 57.0,
+        "games": 25528
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 84.3,
+        "winRate": 56.7,
+        "games": 141862
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 81.3,
+        "winRate": 56.2,
+        "games": 10264
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 81.1,
+        "winRate": 53.5,
+        "games": 2876650
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 80.9,
+        "winRate": 55.7,
+        "games": 85353
+      },
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 80.8,
+        "winRate": 55.6,
+        "games": 237519
+      }
+    ]
+  },
+  "16": {
+    "url": "https://hexdata.com.cn/hero/16-soraka",
+    "winRate": 51.0,
+    "pickRate": 3.3,
+    "games": 1312425,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1095,
+        "name": "风语者的祝福",
+        "rarity": "prismatic",
+        "hexScore": 91.6,
+        "winRate": 59.1,
+        "games": 118698
+      },
+      {
+        "id": 1022,
+        "name": "灵巧",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1025,
+        "name": "俯冲轰炸",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1347,
+        "name": "吵闹鬼",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 81.7,
+        "winRate": 54.6,
+        "games": 234371
+      },
+      {
+        "id": 3163,
+        "name": "迷人蝴蝶",
+        "rarity": "gold",
+        "hexScore": 78.8,
+        "winRate": 53.8,
+        "games": 221947
+      },
+      {
+        "id": 3051,
+        "name": "蓝色屏障",
+        "rarity": "silver",
+        "hexScore": 77.2,
+        "winRate": 53.5,
+        "games": 43047
+      },
+      {
+        "id": 1005,
+        "name": "喂呜喂呜",
+        "rarity": "gold",
+        "hexScore": 76.4,
+        "winRate": 53.3,
+        "games": 120710
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 87.1,
+        "winRate": 56.4,
+        "games": 12729
+      },
+      {
+        "rawId": 6616,
+        "name": "流水法杖",
+        "hexScore": 86.6,
+        "winRate": 55.6,
+        "games": 153186
+      },
+      {
+        "rawId": 6621,
+        "name": "黎明核心",
+        "hexScore": 77.9,
+        "winRate": 52.7,
+        "games": 464903
+      },
+      {
+        "rawId": 2526,
+        "name": "歌之权冠",
+        "hexScore": 77.1,
+        "winRate": 52.0,
+        "games": 916106
+      },
+      {
+        "rawId": 3504,
+        "name": "炽热香炉",
+        "hexScore": 74.6,
+        "winRate": 52.2,
+        "games": 369203
+      },
+      {
+        "rawId": 6617,
+        "name": "月石再生器",
+        "hexScore": 72.7,
+        "winRate": 51.4,
+        "games": 1058662
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 69.8,
+        "winRate": 51.6,
+        "games": 20083
+      },
+      {
+        "rawId": 6665,
+        "name": "千变者贾修",
+        "hexScore": 68.7,
+        "winRate": 51.5,
+        "games": 93296
+      }
+    ]
+  },
+  "23": {
+    "url": "https://hexdata.com.cn/hero/23-tryndamere",
+    "winRate": 50.8,
+    "pickRate": 7.5,
+    "games": 2973635,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 3131,
+        "name": "屹立不倒",
+        "rarity": "gold",
+        "hexScore": 92.3,
+        "winRate": 59.3,
+        "games": 410624
+      },
+      {
+        "id": 2141,
+        "name": "终极九头蛇",
+        "rarity": "prismatic",
+        "hexScore": 92.1,
+        "winRate": 59.1,
+        "games": 176595
+      },
+      {
+        "id": 1154,
+        "name": "海牛阿福的勇士",
+        "rarity": "prismatic",
+        "hexScore": 88.6,
+        "winRate": 57.1,
+        "games": 66548
+      },
+      {
+        "id": 1115,
+        "name": "最万用的瞄准镜",
+        "rarity": "prismatic",
+        "hexScore": 88.4,
+        "winRate": 57.0,
+        "games": 320220
+      },
+      {
+        "id": 1225,
+        "name": "双刀流",
+        "rarity": "prismatic",
+        "hexScore": 88.1,
+        "winRate": 56.9,
+        "games": 243710
+      },
+      {
+        "id": 3048,
+        "name": "弹跳蜜蜂",
+        "rarity": "prismatic",
+        "hexScore": 86.1,
+        "winRate": 56.0,
+        "games": 79400
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 85.4,
+        "winRate": 56.2,
+        "games": 6441
+      },
+      {
+        "id": 3081,
+        "name": "命运之武器",
+        "rarity": "gold",
+        "hexScore": 84.5,
+        "winRate": 55.3,
+        "games": 125606
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 96.3,
+        "winRate": 62.8,
+        "games": 57009
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 94.1,
+        "winRate": 60.8,
+        "games": 165802
+      },
+      {
+        "rawId": 2523,
+        "name": "海克斯镜片 C44",
+        "hexScore": 93.3,
+        "winRate": 61.8,
+        "games": 7277
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 91.0,
+        "winRate": 59.9,
+        "games": 8543
+      },
+      {
+        "rawId": 6696,
+        "name": "公理圆弧",
+        "hexScore": 85.3,
+        "winRate": 56.0,
+        "games": 105363
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 84.8,
+        "winRate": 56.3,
+        "games": 12060
+      },
+      {
+        "rawId": 6698,
+        "name": "亵渎九头蛇",
+        "hexScore": 84.3,
+        "winRate": 55.7,
+        "games": 57260
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 83.4,
+        "winRate": 55.3,
+        "games": 207095
+      }
+    ]
+  },
+  "38": {
+    "url": "https://hexdata.com.cn/hero/38-kassadin",
+    "winRate": 50.7,
+    "pickRate": 3.0,
+    "games": 1183399,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 3051,
+        "name": "蓝色屏障",
+        "rarity": "silver",
+        "hexScore": 97.2,
+        "winRate": 63.1,
+        "games": 111588
+      },
+      {
+        "id": 1056,
+        "name": "由心及物",
+        "rarity": "silver",
+        "hexScore": 87.5,
+        "winRate": 56.5,
+        "games": 138386
+      },
+      {
+        "id": 1413,
+        "name": "和我一起困在这里",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 4
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1344,
+        "name": "最终形态",
+        "rarity": "prismatic",
+        "hexScore": 84.6,
+        "winRate": 55.3,
+        "games": 161232
+      },
+      {
+        "id": 3116,
+        "name": "将他们放倒倒倒",
+        "rarity": "gold",
+        "hexScore": 80.5,
+        "winRate": 54.0,
+        "games": 66650
+      },
+      {
+        "id": 3039,
+        "name": "拯救",
+        "rarity": "gold",
+        "hexScore": 79.8,
+        "winRate": 53.9,
+        "games": 15113
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 86.8,
+        "winRate": 57.0,
+        "games": 12432
+      },
+      {
+        "rawId": 3119,
+        "name": "凛冬之临",
+        "hexScore": 82.7,
+        "winRate": 54.9,
+        "games": 59962
+      },
+      {
+        "rawId": 2526,
+        "name": "耳语头环",
+        "hexScore": 82.1,
+        "winRate": 56.8,
+        "games": 2323
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 80.9,
+        "winRate": 54.4,
+        "games": 80361
+      },
+      {
+        "rawId": 3004,
+        "name": "魔切",
+        "hexScore": 78.7,
+        "winRate": 53.7,
+        "games": 143704
+      },
+      {
+        "rawId": 3003,
+        "name": "炽天使之拥",
+        "hexScore": 78.3,
+        "winRate": 51.9,
+        "games": 974610
+      },
+      {
+        "rawId": 3089,
+        "name": "灭世者的死亡之帽",
+        "hexScore": 74.8,
+        "winRate": 52.5,
+        "games": 561093
+      },
+      {
+        "rawId": 3031,
+        "name": "无尽之刃",
+        "hexScore": 74.7,
+        "winRate": 53.4,
+        "games": 6074
+      }
+    ]
+  },
+  "27": {
+    "url": "https://hexdata.com.cn/hero/27-singed",
+    "winRate": 50.6,
+    "pickRate": 6.2,
+    "games": 2456884,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1115,
+        "name": "最万用的瞄准镜",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1318,
+        "name": "升级：中娅",
+        "rarity": "silver",
+        "hexScore": 84.1,
+        "winRate": 55.0,
+        "games": 53935
+      },
+      {
+        "id": 1028,
+        "name": "侵蚀",
+        "rarity": "silver",
+        "hexScore": 84.0,
+        "winRate": 54.9,
+        "games": 82860
+      },
+      {
+        "id": 1375,
+        "name": "吞噬灵魂",
+        "rarity": "gold",
+        "hexScore": 83.8,
+        "winRate": 54.9,
+        "games": 34912
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "rarity": "silver",
+        "hexScore": 82.7,
+        "winRate": 54.5,
+        "games": 83914
+      },
+      {
+        "id": 1062,
+        "name": "全能龙魂",
+        "rarity": "prismatic",
+        "hexScore": 82.2,
+        "winRate": 54.4,
+        "games": 31578
+      },
+      {
+        "id": 1332,
+        "name": "不祥契约",
+        "rarity": "prismatic",
+        "hexScore": 81.3,
+        "winRate": 54.1,
+        "games": 129831
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 85.6,
+        "winRate": 57.6,
+        "games": 2856
+      },
+      {
+        "rawId": 2065,
+        "name": "舒瑞娅的战歌",
+        "hexScore": 83.1,
+        "winRate": 56.0,
+        "games": 3419
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 81.5,
+        "winRate": 53.9,
+        "games": 283823
+      },
+      {
+        "rawId": 8010,
+        "name": "放血者的诅咒",
+        "hexScore": 81.1,
+        "winRate": 53.9,
+        "games": 94646
+      },
+      {
+        "rawId": 3020,
+        "name": "法师之靴",
+        "hexScore": 80.0,
+        "winRate": 53.6,
+        "games": 38405
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 79.7,
+        "winRate": 55.2,
+        "games": 2261
+      },
+      {
+        "rawId": 2525,
+        "name": "原生质护带",
+        "hexScore": 79.1,
+        "winRate": 54.2,
+        "games": 4536
+      },
+      {
+        "rawId": 4629,
+        "name": "星界驱驰",
+        "hexScore": 78.8,
+        "winRate": 53.3,
+        "games": 24207
+      }
+    ]
+  },
+  "14": {
+    "url": "https://hexdata.com.cn/hero/14-sion",
+    "winRate": 50.3,
+    "pickRate": 4.7,
+    "games": 1841432,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1152,
+        "name": "钢化你心",
+        "rarity": "gold",
+        "hexScore": 92.1,
+        "winRate": 58.6,
+        "games": 192145
+      },
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 91.3,
+        "winRate": 58.1,
+        "games": 173808
+      },
+      {
+        "id": 2102,
+        "name": "高压锅",
+        "rarity": "gold",
+        "hexScore": 88.7,
+        "winRate": 56.7,
+        "games": 105785
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 1319,
+        "name": "升级：献祭",
+        "rarity": "silver",
+        "hexScore": 84.8,
+        "winRate": 54.9,
+        "games": 115808
+      },
+      {
+        "id": 2127,
+        "name": "大师铸就",
+        "rarity": "silver",
+        "hexScore": 84.3,
+        "winRate": 54.8,
+        "games": 48431
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "rarity": "prismatic",
+        "hexScore": 83.3,
+        "winRate": 54.4,
+        "games": 414654
+      },
+      {
+        "id": 1181,
+        "name": "重量级打击手",
+        "rarity": "silver",
+        "hexScore": 83.3,
+        "winRate": 54.4,
+        "games": 234325
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 93.1,
+        "winRate": 59.1,
+        "games": 167983
+      },
+      {
+        "rawId": 8020,
+        "name": "深渊面具",
+        "hexScore": 84.1,
+        "winRate": 55.3,
+        "games": 9806
+      },
+      {
+        "rawId": 3181,
+        "name": "破舰者",
+        "hexScore": 82.6,
+        "winRate": 54.3,
+        "games": 22424
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 79.1,
+        "winRate": 53.2,
+        "games": 30410
+      },
+      {
+        "rawId": 3068,
+        "name": "日炎圣盾",
+        "hexScore": 77.5,
+        "winRate": 52.8,
+        "games": 102271
+      },
+      {
+        "rawId": 3084,
+        "name": "心之钢",
+        "hexScore": 77.4,
+        "winRate": 51.0,
+        "games": 1614717
+      },
+      {
+        "rawId": 2525,
+        "name": "原生质护带",
+        "hexScore": 76.4,
+        "winRate": 53.3,
+        "games": 4128
+      },
+      {
+        "rawId": 3742,
+        "name": "亡者的板甲",
+        "hexScore": 76.3,
+        "winRate": 52.6,
+        "games": 19237
+      }
+    ]
+  },
+  "24": {
+    "url": "https://hexdata.com.cn/hero/24-jax",
+    "winRate": 50.2,
+    "pickRate": 5.9,
+    "games": 2324137,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "rarity": "gold",
+        "hexScore": 90.9,
+        "winRate": 57.8,
+        "games": 226611
+      },
+      {
+        "id": 3116,
+        "name": "将他们放倒倒倒",
+        "rarity": "gold",
+        "hexScore": 87.8,
+        "winRate": 56.2,
+        "games": 156161
+      },
+      {
+        "id": 1058,
+        "name": "秘术冲拳",
+        "rarity": "prismatic",
+        "hexScore": 85.4,
+        "winRate": 55.1,
+        "games": 331229
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2141,
+        "name": "终极九头蛇",
+        "rarity": "prismatic",
+        "hexScore": 83.2,
+        "winRate": 54.3,
+        "games": 175452
+      },
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "rarity": "silver",
+        "hexScore": 82.9,
+        "winRate": 54.2,
+        "games": 97447
+      },
+      {
+        "id": 1349,
+        "name": "终极唤醒",
+        "rarity": "prismatic",
+        "hexScore": 82.5,
+        "winRate": 54.1,
+        "games": 112907
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 82.1,
+        "winRate": 53.9,
+        "games": 79376
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 91.7,
+        "winRate": 58.6,
+        "games": 68398
+      },
+      {
+        "rawId": 6657,
+        "name": "时光之杖",
+        "hexScore": 87.2,
+        "winRate": 56.8,
+        "games": 10121
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 86.9,
+        "winRate": 55.9,
+        "games": 163885
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 82.9,
+        "winRate": 54.4,
+        "games": 224796
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 82.9,
+        "winRate": 55.2,
+        "games": 7460
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 82.4,
+        "winRate": 54.2,
+        "games": 241808
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 82.4,
+        "winRate": 54.8,
+        "games": 10663
+      },
+      {
+        "rawId": 3004,
+        "name": "魔宗",
+        "hexScore": 82.4,
+        "winRate": 55.2,
+        "games": 6098
+      }
+    ]
+  },
+  "1": {
+    "url": "https://hexdata.com.cn/hero/1-annie",
+    "winRate": 50.1,
+    "pickRate": 2.1,
+    "games": 836618,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "rarity": "prismatic",
+        "hexScore": 85.5,
+        "winRate": 55.0,
+        "games": 75008
+      },
+      {
+        "id": 1331,
+        "name": "至高天诺言",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 4
+      },
+      {
+        "id": 2026,
+        "name": "杀意翻涌",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2009,
+        "name": "狂热者",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3051,
+        "name": "蓝色屏障",
+        "rarity": "silver",
+        "hexScore": 83.8,
+        "winRate": 54.4,
+        "games": 17314
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 81.7,
+        "winRate": 53.7,
+        "games": 33267
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 85.2,
+        "winRate": 55.1,
+        "games": 43509
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 83.7,
+        "winRate": 54.5,
+        "games": 60617
+      },
+      {
+        "rawId": 3003,
+        "name": "炽天使之拥",
+        "hexScore": 81.4,
+        "winRate": 53.7,
+        "games": 47435
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 81.3,
+        "winRate": 54.6,
+        "games": 5265
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 81.2,
+        "winRate": 54.4,
+        "games": 6759
+      },
+      {
+        "rawId": 2503,
+        "name": "黯炎火炬",
+        "hexScore": 79.5,
+        "winRate": 53.1,
+        "games": 94194
+      },
+      {
+        "rawId": 6617,
+        "name": "月石再生器",
+        "hexScore": 77.7,
+        "winRate": 55.6,
+        "games": 1124
+      },
+      {
+        "rawId": 3504,
+        "name": "炽热香炉",
+        "hexScore": 76.5,
+        "winRate": 56.1,
+        "games": 788
+      }
+    ]
+  },
+  "21": {
+    "url": "https://hexdata.com.cn/hero/21-missfortune",
+    "winRate": 50.0,
+    "pickRate": 14.9,
+    "games": 5874147,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "rarity": "prismatic",
+        "hexScore": 83.3,
+        "winRate": 54.1,
+        "games": 158312
+      },
+      {
+        "id": 1105,
+        "name": "家园卫士",
+        "rarity": "silver",
+        "hexScore": 81.6,
+        "winRate": 53.6,
+        "games": 361434
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 81.0,
+        "winRate": 53.4,
+        "games": 30805
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "rarity": "prismatic",
+        "hexScore": 80.4,
+        "winRate": 53.2,
+        "games": 612482
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 80.2,
+        "winRate": 53.2,
+        "games": 310705
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 88.7,
+        "winRate": 55.9,
+        "games": 32596
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 88.1,
+        "winRate": 55.5,
+        "games": 126900
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 80.3,
+        "winRate": 52.7,
+        "games": 56393
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 78.8,
+        "winRate": 52.3,
+        "games": 57618
+      },
+      {
+        "rawId": 2503,
+        "name": "黯炎火炬",
+        "hexScore": 77.6,
+        "winRate": 51.1,
+        "games": 3973358
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 74.4,
+        "winRate": 51.3,
+        "games": 132726
+      },
+      {
+        "rawId": 2065,
+        "name": "舒瑞娅的战歌",
+        "hexScore": 74.4,
+        "winRate": 53.3,
+        "games": 1202
+      },
+      {
+        "rawId": 6653,
+        "name": "兰德里的折磨",
+        "hexScore": 73.8,
+        "winRate": 50.8,
+        "games": 3730121
+      }
+    ]
+  },
+  "41": {
+    "url": "https://hexdata.com.cn/hero/41-gangplank",
+    "winRate": 49.4,
+    "pickRate": 11.2,
+    "games": 4429777,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 3048,
+        "name": "弹跳蜜蜂",
+        "rarity": "prismatic",
+        "hexScore": 95.7,
+        "winRate": 60.5,
+        "games": 105376
+      },
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "rarity": "prismatic",
+        "hexScore": 91.8,
+        "winRate": 57.5,
+        "games": 673283
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 87.2,
+        "winRate": 55.1,
+        "games": 28812
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 24
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 78.6,
+        "games": 14
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 83.3,
+        "games": 6
+      },
+      {
+        "id": 1034,
+        "name": "防护面纱",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1026,
+        "name": "唯快不破",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 88.1,
+        "winRate": 55.4,
+        "games": 32642
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 86.3,
+        "winRate": 54.5,
+        "games": 94256
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 85.4,
+        "winRate": 54.1,
+        "games": 104127
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 85.1,
+        "winRate": 53.9,
+        "games": 464003
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 83.3,
+        "winRate": 53.2,
+        "games": 436437
+      },
+      {
+        "rawId": 3508,
+        "name": "夺萃之镰",
+        "hexScore": 83.0,
+        "winRate": 52.2,
+        "games": 2248648
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 81.1,
+        "winRate": 52.7,
+        "games": 28086
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 80.0,
+        "winRate": 52.3,
+        "games": 217245
+      }
+    ]
+  },
+  "19": {
+    "url": "https://hexdata.com.cn/hero/19-warwick",
+    "winRate": 49.3,
+    "pickRate": 2.1,
+    "games": 824422,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 2141,
+        "name": "终极九头蛇",
+        "rarity": "prismatic",
+        "hexScore": 88.8,
+        "winRate": 55.8,
+        "games": 60837
+      },
+      {
+        "id": 3049,
+        "name": "装甲冲击",
+        "rarity": "gold",
+        "hexScore": 88.6,
+        "winRate": 55.7,
+        "games": 42718
+      },
+      {
+        "id": 2083,
+        "name": "牙仙子",
+        "rarity": "gold",
+        "hexScore": 86.7,
+        "winRate": 54.9,
+        "games": 12978
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "rarity": "prismatic",
+        "hexScore": 85.0,
+        "winRate": 54.1,
+        "games": 36470
+      },
+      {
+        "id": 1332,
+        "name": "不祥契约",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3048,
+        "name": "弹跳蜜蜂",
+        "rarity": "prismatic",
+        "hexScore": 84.6,
+        "winRate": 53.9,
+        "games": 20187
+      },
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 83.5,
+        "winRate": 53.6,
+        "games": 12834
+      },
+      {
+        "id": 1087,
+        "name": "台风",
+        "rarity": "silver",
+        "hexScore": 82.9,
+        "winRate": 53.4,
+        "games": 14665
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 91.5,
+        "winRate": 57.3,
+        "games": 57266
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 90.2,
+        "winRate": 56.8,
+        "games": 18554
+      },
+      {
+        "rawId": 6662,
+        "name": "冰脉护手",
+        "hexScore": 89.9,
+        "winRate": 57.0,
+        "games": 11935
+      },
+      {
+        "rawId": 3742,
+        "name": "亡者的板甲",
+        "hexScore": 89.9,
+        "winRate": 57.9,
+        "games": 6046
+      },
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 84.7,
+        "winRate": 54.4,
+        "games": 12831
+      },
+      {
+        "rawId": 3110,
+        "name": "冰霜之心",
+        "hexScore": 84.3,
+        "winRate": 54.2,
+        "games": 12588
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 81.1,
+        "winRate": 53.4,
+        "games": 8246
+      },
+      {
+        "rawId": 3087,
+        "name": "斯塔缇克电刃",
+        "hexScore": 79.7,
+        "winRate": 52.6,
+        "games": 17327
+      }
+    ]
+  },
+  "8": {
+    "url": "https://hexdata.com.cn/hero/8-vladimir",
+    "winRate": 48.9,
+    "pickRate": 7.1,
+    "games": 2784128,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "rarity": "prismatic",
+        "hexScore": 90.5,
+        "winRate": 56.3,
+        "games": 273006
+      },
+      {
+        "id": 1156,
+        "name": "沃格勒特的巫师帽",
+        "rarity": "prismatic",
+        "hexScore": 88.4,
+        "winRate": 55.1,
+        "games": 187484
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 87.4,
+        "winRate": 54.9,
+        "games": 11404
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 86.8,
+        "winRate": 54.4,
+        "games": 201756
+      },
+      {
+        "id": 3094,
+        "name": "巫妖大脑",
+        "rarity": "silver",
+        "hexScore": 86.3,
+        "winRate": 54.2,
+        "games": 307989
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 57.1,
+        "games": 28
+      },
+      {
+        "id": 1095,
+        "name": "风语者的祝福",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 71.4,
+        "games": 7
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 90.0,
+        "winRate": 56.2,
+        "games": 178197
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 85.6,
+        "winRate": 54.3,
+        "games": 43075
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 85.4,
+        "winRate": 54.4,
+        "games": 16274
+      },
+      {
+        "rawId": 2501,
+        "name": "霸王血铠",
+        "hexScore": 84.7,
+        "winRate": 53.8,
+        "games": 174138
+      },
+      {
+        "rawId": 6655,
+        "name": "卢登的回声",
+        "hexScore": 81.7,
+        "winRate": 53.2,
+        "games": 11863
+      },
+      {
+        "rawId": 3161,
+        "name": "朔极之矛",
+        "hexScore": 80.6,
+        "winRate": 52.7,
+        "games": 16554
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 79.9,
+        "winRate": 52.5,
+        "games": 17286
+      },
+      {
+        "rawId": 3135,
+        "name": "虚空之杖",
+        "hexScore": 79.7,
+        "winRate": 52.1,
+        "games": 437270
+      }
+    ]
+  },
+  "35": {
+    "url": "https://hexdata.com.cn/hero/35-shaco",
+    "winRate": 48.5,
+    "pickRate": 10.5,
+    "games": 4150950,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1030,
+        "name": "尤里卡",
+        "rarity": "prismatic",
+        "hexScore": 93.3,
+        "winRate": 57.7,
+        "games": 357051
+      },
+      {
+        "id": 1136,
+        "name": "扇巴掌",
+        "rarity": "silver",
+        "hexScore": 91.5,
+        "winRate": 56.5,
+        "games": 59125
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "rarity": "prismatic",
+        "hexScore": 90.7,
+        "winRate": 56.0,
+        "games": 316848
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 90.3,
+        "winRate": 55.8,
+        "games": 20317
+      },
+      {
+        "id": 1323,
+        "name": "残忍",
+        "rarity": "prismatic",
+        "hexScore": 88.8,
+        "winRate": 54.9,
+        "games": 48404
+      },
+      {
+        "id": 2018,
+        "name": "纯粹主义者 - 术师",
+        "rarity": "silver",
+        "hexScore": 87.3,
+        "winRate": 54.2,
+        "games": 195091
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 86.4,
+        "winRate": 53.8,
+        "games": 187823
+      },
+      {
+        "id": 1180,
+        "name": "超强大脑",
+        "rarity": "gold",
+        "hexScore": 86.3,
+        "winRate": 53.8,
+        "games": 24561
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 2503,
+        "name": "黯炎火炬",
+        "hexScore": 92.2,
+        "winRate": 55.7,
+        "games": 1289336
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 92.1,
+        "winRate": 56.7,
+        "games": 88191
+      },
+      {
+        "rawId": 4005,
+        "name": "帝国指令",
+        "hexScore": 91.0,
+        "winRate": 56.0,
+        "games": 145051
+      },
+      {
+        "rawId": 6653,
+        "name": "兰德里的折磨",
+        "hexScore": 89.8,
+        "winRate": 54.4,
+        "games": 1323547
+      },
+      {
+        "rawId": 3115,
+        "name": "纳什之牙",
+        "hexScore": 87.8,
+        "winRate": 54.3,
+        "games": 63555
+      },
+      {
+        "rawId": 3100,
+        "name": "巫妖之祸",
+        "hexScore": 87.2,
+        "winRate": 54.0,
+        "games": 62674
+      },
+      {
+        "rawId": 3089,
+        "name": "灭世者的死亡之帽",
+        "hexScore": 87.1,
+        "winRate": 53.6,
+        "games": 867516
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 86.9,
+        "winRate": 54.0,
+        "games": 18672
+      }
+    ]
+  },
+  "32": {
+    "url": "https://hexdata.com.cn/hero/32-amumu",
+    "winRate": 48.1,
+    "pickRate": 3.9,
+    "games": 1541968,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 88.1,
+        "winRate": 54.2,
+        "games": 108282
+      },
+      {
+        "id": 2098,
+        "name": "吃过路兵",
+        "rarity": "prismatic",
+        "hexScore": 85.6,
+        "winRate": 53.3,
+        "games": 11858
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3116,
+        "name": "将他们放倒倒倒",
+        "rarity": "gold",
+        "hexScore": 81.4,
+        "winRate": 51.7,
+        "games": 50129
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "rarity": "silver",
+        "hexScore": 81.1,
+        "winRate": 51.6,
+        "games": 53468
+      },
+      {
+        "id": 2076,
+        "name": "保持坚定",
+        "rarity": "silver",
+        "hexScore": 81.0,
+        "winRate": 51.5,
+        "games": 130105
+      },
+      {
+        "id": 2102,
+        "name": "高压锅",
+        "rarity": "gold",
+        "hexScore": 80.8,
+        "winRate": 51.5,
+        "games": 76676
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 89.3,
+        "winRate": 55.1,
+        "games": 104191
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 87.7,
+        "winRate": 55.2,
+        "games": 8609
+      },
+      {
+        "rawId": 3050,
+        "name": "基克的聚合",
+        "hexScore": 86.9,
+        "winRate": 54.5,
+        "games": 12083
+      },
+      {
+        "rawId": 6662,
+        "name": "冰脉护手",
+        "hexScore": 80.5,
+        "winRate": 52.0,
+        "games": 14251
+      },
+      {
+        "rawId": 4633,
+        "name": "裂隙制造者",
+        "hexScore": 79.3,
+        "winRate": 51.4,
+        "games": 118469
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 78.9,
+        "winRate": 51.4,
+        "games": 26168
+      },
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 78.9,
+        "winRate": 54.2,
+        "games": 1200
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 77.9,
+        "winRate": 50.5,
+        "games": 625044
+      }
+    ]
+  },
+  "2": {
+    "url": "https://hexdata.com.cn/hero/2-olaf",
+    "winRate": 48.1,
+    "pickRate": 1.7,
+    "games": 674137,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 2141,
+        "name": "终极九头蛇",
+        "rarity": "prismatic",
+        "hexScore": 90.7,
+        "winRate": 55.6,
+        "games": 58598
+      },
+      {
+        "id": 3116,
+        "name": "将他们放倒倒倒",
+        "rarity": "gold",
+        "hexScore": 87.4,
+        "winRate": 53.9,
+        "games": 36869
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "rarity": "gold",
+        "hexScore": 86.8,
+        "winRate": 53.6,
+        "games": 56448
+      },
+      {
+        "id": 1047,
+        "name": "关键暴击",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3018,
+        "name": "大腕",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1413,
+        "name": "和我一起困在这里",
+        "rarity": "prismatic",
+        "hexScore": 84.7,
+        "winRate": 52.8,
+        "games": 18786
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 84.0,
+        "winRate": 53.7,
+        "games": 1782
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 92.9,
+        "winRate": 57.3,
+        "games": 55052
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 89.6,
+        "winRate": 55.9,
+        "games": 12615
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 85.4,
+        "winRate": 56.1,
+        "games": 2334
+      },
+      {
+        "rawId": 2512,
+        "name": "猎魔人弩箭",
+        "hexScore": 83.1,
+        "winRate": 52.6,
+        "games": 20626
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 83.0,
+        "winRate": 52.6,
+        "games": 21955
+      },
+      {
+        "rawId": 6696,
+        "name": "公理圆弧",
+        "hexScore": 81.8,
+        "winRate": 53.5,
+        "games": 3431
+      },
+      {
+        "rawId": 3031,
+        "name": "无尽之刃",
+        "hexScore": 80.7,
+        "winRate": 51.9,
+        "games": 18784
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 80.2,
+        "winRate": 51.5,
+        "games": 111275
+      }
+    ]
+  },
+  "15": {
+    "url": "https://hexdata.com.cn/hero/15-sivir",
+    "winRate": 48.0,
+    "pickRate": 4.6,
+    "games": 1812990,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1154,
+        "name": "海牛阿福的勇士",
+        "rarity": "prismatic",
+        "hexScore": 90.8,
+        "winRate": 55.6,
+        "games": 48649
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 87.8,
+        "winRate": 54.4,
+        "games": 8411
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 86.9,
+        "winRate": 53.5,
+        "games": 32819
+      },
+      {
+        "id": 3081,
+        "name": "命运之武器",
+        "rarity": "gold",
+        "hexScore": 85.3,
+        "winRate": 52.9,
+        "games": 110963
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 4
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 1025,
+        "name": "俯冲轰炸",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 95.6,
+        "winRate": 59.3,
+        "games": 43780
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 85.6,
+        "winRate": 53.4,
+        "games": 30209
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 84.2,
+        "winRate": 52.8,
+        "games": 23327
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 80.5,
+        "winRate": 51.6,
+        "games": 42781
+      },
+      {
+        "rawId": 2523,
+        "name": "海克斯镜片 C44",
+        "hexScore": 79.9,
+        "winRate": 51.5,
+        "games": 17885
+      },
+      {
+        "rawId": 3156,
+        "name": "玛莫提乌斯之噬",
+        "hexScore": 78.0,
+        "winRate": 51.1,
+        "games": 12313
+      },
+      {
+        "rawId": 3031,
+        "name": "无尽之刃",
+        "hexScore": 77.2,
+        "winRate": 49.4,
+        "games": 1352905
+      },
+      {
+        "rawId": 3073,
+        "name": "海克斯注力刚壁",
+        "hexScore": 76.8,
+        "winRate": 51.9,
+        "games": 2629
+      }
+    ]
+  },
+  "29": {
+    "url": "https://hexdata.com.cn/hero/29-twitch",
+    "winRate": 47.4,
+    "pickRate": 7.8,
+    "games": 3083382,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "rarity": "prismatic",
+        "hexScore": 91.1,
+        "winRate": 55.1,
+        "games": 132756
+      },
+      {
+        "id": 1154,
+        "name": "海牛阿福的勇士",
+        "rarity": "prismatic",
+        "hexScore": 90.9,
+        "winRate": 55.0,
+        "games": 94342
+      },
+      {
+        "id": 3081,
+        "name": "命运之武器",
+        "rarity": "gold",
+        "hexScore": 89.2,
+        "winRate": 54.0,
+        "games": 249534
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 86.0,
+        "winRate": 52.9,
+        "games": 9097
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "rarity": "prismatic",
+        "hexScore": 85.5,
+        "winRate": 52.4,
+        "games": 83252
+      },
+      {
+        "id": 1225,
+        "name": "双刀流",
+        "rarity": "prismatic",
+        "hexScore": 85.0,
+        "winRate": 52.2,
+        "games": 549596
+      },
+      {
+        "id": 1206,
+        "name": "魔法转物理",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 52.1,
+        "games": 112040
+      },
+      {
+        "id": 3132,
+        "name": "王冠之重",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 52.1,
+        "games": 48739
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 96.1,
+        "winRate": 59.6,
+        "games": 82669
+      },
+      {
+        "rawId": 6696,
+        "name": "公理圆弧",
+        "hexScore": 94.4,
+        "winRate": 58.3,
+        "games": 46471
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 93.6,
+        "winRate": 57.8,
+        "games": 30008
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 92.3,
+        "winRate": 56.9,
+        "games": 26734
+      },
+      {
+        "rawId": 3814,
+        "name": "夜之锋刃",
+        "hexScore": 89.9,
+        "winRate": 55.4,
+        "games": 27245
+      },
+      {
+        "rawId": 126697,
+        "name": "狂妄",
+        "hexScore": 88.4,
+        "winRate": 54.6,
+        "games": 32232
+      },
+      {
+        "rawId": 6694,
+        "name": "赛瑞尔达的怨恨",
+        "hexScore": 87.0,
+        "winRate": 54.9,
+        "games": 6376
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 86.5,
+        "winRate": 56.2,
+        "games": 2665
+      }
+    ]
+  },
+  "9": {
+    "url": "https://hexdata.com.cn/hero/9-fiddlesticks",
+    "winRate": 47.3,
+    "pickRate": 3.5,
+    "games": 1380199,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "rarity": "prismatic",
+        "hexScore": 81.6,
+        "winRate": 50.8,
+        "games": 92011
+      },
+      {
+        "id": 1195,
+        "name": "巨人杀手",
+        "rarity": "prismatic",
+        "hexScore": 81.5,
+        "winRate": 50.8,
+        "games": 21637
+      },
+      {
+        "id": 1156,
+        "name": "沃格勒特的巫师帽",
+        "rarity": "prismatic",
+        "hexScore": 79.9,
+        "winRate": 50.4,
+        "games": 94055
+      },
+      {
+        "id": 3039,
+        "name": "拯救",
+        "rarity": "gold",
+        "hexScore": 79.9,
+        "winRate": 50.5,
+        "games": 14192
+      },
+      {
+        "id": 1105,
+        "name": "家园卫士",
+        "rarity": "silver",
+        "hexScore": 79.5,
+        "winRate": 50.4,
+        "games": 13260
+      },
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "rarity": "silver",
+        "hexScore": 79.1,
+        "winRate": 50.2,
+        "games": 45287
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "rarity": "prismatic",
+        "hexScore": 78.5,
+        "winRate": 50.0,
+        "games": 33453
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 81.9,
+        "winRate": 50.9,
+        "games": 88694
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 77.1,
+        "winRate": 50.9,
+        "games": 2747
+      },
+      {
+        "rawId": 2522,
+        "name": "实现器",
+        "hexScore": 75.9,
+        "winRate": 50.8,
+        "games": 2164
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 74.4,
+        "winRate": 49.2,
+        "games": 27412
+      },
+      {
+        "rawId": 4646,
+        "name": "风暴狂涌",
+        "hexScore": 74.2,
+        "winRate": 49.0,
+        "games": 256163
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 73.8,
+        "winRate": 49.4,
+        "games": 8267
+      },
+      {
+        "rawId": 4629,
+        "name": "星界驱驰",
+        "hexScore": 73.0,
+        "winRate": 49.7,
+        "games": 2947
+      },
+      {
+        "rawId": 4005,
+        "name": "帝国指令",
+        "hexScore": 72.4,
+        "winRate": 49.7,
+        "games": 2481
+      }
+    ]
+  },
+  "18": {
+    "url": "https://hexdata.com.cn/hero/18-tristana",
+    "winRate": 47.2,
+    "pickRate": 6.7,
+    "games": 2653868,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "rarity": "prismatic",
+        "hexScore": 91.5,
+        "winRate": 55.2,
+        "games": 256693
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 88.0,
+        "winRate": 53.8,
+        "games": 6380
+      },
+      {
+        "id": 1225,
+        "name": "双刀流",
+        "rarity": "prismatic",
+        "hexScore": 85.4,
+        "winRate": 52.1,
+        "games": 504860
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1011,
+        "name": "你摸不到",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3134,
+        "name": "孤勇者",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3131,
+        "name": "屹立不倒",
+        "rarity": "gold",
+        "hexScore": 84.7,
+        "winRate": 51.8,
+        "games": 262458
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 94.8,
+        "winRate": 58.2,
+        "games": 56313
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 92.9,
+        "winRate": 56.8,
+        "games": 66413
+      },
+      {
+        "rawId": 126697,
+        "name": "狂妄",
+        "hexScore": 86.5,
+        "winRate": 53.3,
+        "games": 46121
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 84.7,
+        "winRate": 52.6,
+        "games": 35867
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 81.0,
+        "winRate": 51.3,
+        "games": 67782
+      },
+      {
+        "rawId": 2523,
+        "name": "海克斯镜片 C44",
+        "hexScore": 80.7,
+        "winRate": 51.2,
+        "games": 57148
+      },
+      {
+        "rawId": 3072,
+        "name": "饮血剑",
+        "hexScore": 79.8,
+        "winRate": 50.7,
+        "games": 530263
+      },
+      {
+        "rawId": 3156,
+        "name": "玛莫提乌斯之噬",
+        "hexScore": 79.8,
+        "winRate": 51.1,
+        "games": 19287
+      }
+    ]
+  },
+  "31": {
+    "url": "https://hexdata.com.cn/hero/31-chogath",
+    "winRate": 46.9,
+    "pickRate": 7.2,
+    "games": 2842203,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 92.8,
+        "winRate": 55.8,
+        "games": 161266
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "rarity": "silver",
+        "hexScore": 83.4,
+        "winRate": 51.1,
+        "games": 86208
+      },
+      {
+        "id": 1062,
+        "name": "全能龙魂",
+        "rarity": "prismatic",
+        "hexScore": 81.9,
+        "winRate": 50.6,
+        "games": 34562
+      },
+      {
+        "id": 1152,
+        "name": "钢化你心",
+        "rarity": "gold",
+        "hexScore": 81.8,
+        "winRate": 50.6,
+        "games": 240576
+      },
+      {
+        "id": 1319,
+        "name": "升级：献祭",
+        "rarity": "silver",
+        "hexScore": 81.0,
+        "winRate": 50.4,
+        "games": 110671
+      },
+      {
+        "id": 1353,
+        "name": "坦克引擎",
+        "rarity": "gold",
+        "hexScore": 80.5,
+        "winRate": 50.2,
+        "games": 491287
+      },
+      {
+        "id": 3129,
+        "name": "吸元秘术",
+        "rarity": "gold",
+        "hexScore": 78.9,
+        "winRate": 49.8,
+        "games": 95867
+      },
+      {
+        "id": 3094,
+        "name": "巫妖大脑",
+        "rarity": "silver",
+        "hexScore": 78.4,
+        "winRate": 49.7,
+        "games": 153095
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 94.3,
+        "winRate": 56.5,
+        "games": 154003
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 82.6,
+        "winRate": 51.2,
+        "games": 8202
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 81.2,
+        "winRate": 50.2,
+        "games": 37656
+      },
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 81.1,
+        "winRate": 52.1,
+        "games": 2220
+      },
+      {
+        "rawId": 3068,
+        "name": "日炎圣盾",
+        "hexScore": 79.4,
+        "winRate": 49.7,
+        "games": 88734
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 75.9,
+        "winRate": 48.0,
+        "games": 1997498
+      },
+      {
+        "rawId": 3742,
+        "name": "亡者的板甲",
+        "hexScore": 75.4,
+        "winRate": 48.8,
+        "games": 28415
+      },
+      {
+        "rawId": 2525,
+        "name": "原生质护带",
+        "hexScore": 74.0,
+        "winRate": 48.8,
+        "games": 9872
+      }
+    ]
+  },
+  "28": {
+    "url": "https://hexdata.com.cn/hero/28-evelynn",
+    "winRate": 46.3,
+    "pickRate": 1.0,
+    "games": 398022,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 88.5,
+        "winRate": 54.3,
+        "games": 1931
+      },
+      {
+        "id": 1156,
+        "name": "沃格勒特的巫师帽",
+        "rarity": "prismatic",
+        "hexScore": 86.2,
+        "winRate": 51.6,
+        "games": 37145
+      },
+      {
+        "id": 1329,
+        "name": "史上最大雪球",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 51.1,
+        "games": 23390
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1047,
+        "name": "关键暴击",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1416,
+        "name": "海克斯科技龙魂",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 3116,
+        "name": "将他们放倒倒倒",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1013,
+        "name": "星界躯体",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 87.3,
+        "winRate": 52.6,
+        "games": 34977
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 83.0,
+        "winRate": 51.8,
+        "games": 6666
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 83.0,
+        "winRate": 51.8,
+        "games": 6516
+      },
+      {
+        "rawId": 3089,
+        "name": "灭世者的死亡之帽",
+        "hexScore": 81.4,
+        "winRate": 48.9,
+        "games": 256187
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 80.8,
+        "winRate": 50.4,
+        "games": 23045
+      },
+      {
+        "rawId": 3135,
+        "name": "虚空之杖",
+        "hexScore": 78.6,
+        "winRate": 49.1,
+        "games": 170057
+      },
+      {
+        "rawId": 3004,
+        "name": "魔切",
+        "hexScore": 77.0,
+        "winRate": 50.7,
+        "games": 2592
+      },
+      {
+        "rawId": 3146,
+        "name": "海克斯科技枪刃",
+        "hexScore": 76.4,
+        "winRate": 49.9,
+        "games": 5336
+      }
+    ]
+  },
+  "30": {
+    "url": "https://hexdata.com.cn/hero/30-karthus",
+    "winRate": 46.3,
+    "pickRate": 12.7,
+    "games": 4991053,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 56.1,
+        "games": 57
+      },
+      {
+        "id": 3018,
+        "name": "大腕",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 33
+      },
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 74.1,
+        "games": 27
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 70.8,
+        "games": 24
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 77.3,
+        "games": 22
+      },
+      {
+        "id": 1115,
+        "name": "最万用的瞄准镜",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 76.2,
+        "games": 21
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 70.0,
+        "games": 20
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 76.5,
+        "games": 17
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3031,
+        "name": "无尽之刃",
+        "hexScore": 79.3,
+        "winRate": 49.2,
+        "games": 48588
+      },
+      {
+        "rawId": 3003,
+        "name": "大天使之杖",
+        "hexScore": 78.9,
+        "winRate": 49.1,
+        "games": 50855
+      },
+      {
+        "rawId": 3004,
+        "name": "魔宗",
+        "hexScore": 76.8,
+        "winRate": 48.7,
+        "games": 16455
+      },
+      {
+        "rawId": 2522,
+        "name": "实现器",
+        "hexScore": 75.0,
+        "winRate": 48.3,
+        "games": 15419
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 73.7,
+        "winRate": 48.0,
+        "games": 40200
+      },
+      {
+        "rawId": 6653,
+        "name": "兰德里的折磨",
+        "hexScore": 73.1,
+        "winRate": 47.5,
+        "games": 2527111
+      },
+      {
+        "rawId": 4646,
+        "name": "风暴狂涌",
+        "hexScore": 73.0,
+        "winRate": 47.7,
+        "games": 1352755
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 71.5,
+        "winRate": 47.9,
+        "games": 6818
+      }
+    ]
+  },
+  "33": {
+    "url": "https://hexdata.com.cn/hero/33-rammus",
+    "winRate": 46.2,
+    "pickRate": 1.6,
+    "games": 628411,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 86.0,
+        "winRate": 51.3,
+        "games": 59653
+      },
+      {
+        "id": 3049,
+        "name": "装甲冲击",
+        "rarity": "gold",
+        "hexScore": 85.8,
+        "winRate": 51.2,
+        "games": 125104
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "rarity": "silver",
+        "hexScore": 82.4,
+        "winRate": 50.0,
+        "games": 27402
+      },
+      {
+        "id": 2127,
+        "name": "大师铸就",
+        "rarity": "silver",
+        "hexScore": 82.1,
+        "winRate": 49.9,
+        "games": 17761
+      },
+      {
+        "id": 1062,
+        "name": "全能龙魂",
+        "rarity": "prismatic",
+        "hexScore": 79.8,
+        "winRate": 49.4,
+        "games": 10043
+      },
+      {
+        "id": 2139,
+        "name": "豪猪",
+        "rarity": "gold",
+        "hexScore": 79.5,
+        "winRate": 49.1,
+        "games": 50316
+      },
+      {
+        "id": 3129,
+        "name": "吸元秘术",
+        "rarity": "gold",
+        "hexScore": 75.8,
+        "winRate": 48.4,
+        "games": 17639
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3742,
+        "name": "亡者的板甲",
+        "hexScore": 88.6,
+        "winRate": 53.4,
+        "games": 14940
+      },
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 87.8,
+        "winRate": 52.5,
+        "games": 56554
+      },
+      {
+        "rawId": 6662,
+        "name": "冰脉护手",
+        "hexScore": 85.3,
+        "winRate": 52.0,
+        "games": 11779
+      },
+      {
+        "rawId": 3110,
+        "name": "冰霜之心",
+        "hexScore": 80.1,
+        "winRate": 49.8,
+        "games": 44773
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 78.6,
+        "winRate": 50.4,
+        "games": 4335
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 78.2,
+        "winRate": 49.9,
+        "games": 7431
+      },
+      {
+        "rawId": 6665,
+        "name": "千变者贾修",
+        "hexScore": 77.4,
+        "winRate": 48.5,
+        "games": 309392
+      },
+      {
+        "rawId": 2525,
+        "name": "原生质护带",
+        "hexScore": 76.0,
+        "winRate": 49.2,
+        "games": 9691
+      }
+    ]
+  },
+  "6": {
+    "url": "https://hexdata.com.cn/hero/6-urgot",
+    "winRate": 46.1,
+    "pickRate": 3.2,
+    "games": 1260877,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "rarity": "prismatic",
+        "hexScore": 92.1,
+        "winRate": 54.5,
+        "games": 151921
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "rarity": "prismatic",
+        "hexScore": 89.1,
+        "winRate": 52.8,
+        "games": 100593
+      },
+      {
+        "id": 1092,
+        "name": "易损",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3018,
+        "name": "大腕",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1181,
+        "name": "重量级打击手",
+        "rarity": "silver",
+        "hexScore": 84.8,
+        "winRate": 50.8,
+        "games": 177062
+      },
+      {
+        "id": 2107,
+        "name": "濒死悟道",
+        "rarity": "prismatic",
+        "hexScore": 83.5,
+        "winRate": 50.4,
+        "games": 16015
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "rarity": "prismatic",
+        "hexScore": 82.8,
+        "winRate": 50.6,
+        "games": 4832
+      },
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "rarity": "prismatic",
+        "hexScore": 82.3,
+        "winRate": 49.9,
+        "games": 46796
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 82.8,
+        "winRate": 50.4,
+        "games": 41803
+      },
+      {
+        "rawId": 2501,
+        "name": "霸王血铠",
+        "hexScore": 82.7,
+        "winRate": 49.7,
+        "games": 427722
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 82.7,
+        "winRate": 50.8,
+        "games": 9257
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 80.7,
+        "winRate": 49.1,
+        "games": 506056
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 79.8,
+        "winRate": 49.5,
+        "games": 66296
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 78.9,
+        "winRate": 49.2,
+        "games": 96636
+      },
+      {
+        "rawId": 3181,
+        "name": "破舰者",
+        "hexScore": 74.7,
+        "winRate": 48.9,
+        "games": 5035
+      },
+      {
+        "rawId": 4401,
+        "name": "自然之力",
+        "hexScore": 73.3,
+        "winRate": 48.2,
+        "games": 39191
+      }
+    ]
+  },
+  "20": {
+    "url": "https://hexdata.com.cn/hero/20-nunu",
+    "winRate": 45.9,
+    "pickRate": 2.2,
+    "games": 854617,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "rarity": "prismatic",
+        "hexScore": 91.6,
+        "winRate": 54.1,
+        "games": 17267
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "rarity": "silver",
+        "hexScore": 85.2,
+        "winRate": 50.9,
+        "games": 16459
+      },
+      {
+        "id": 1325,
+        "name": "玻璃大炮",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "rarity": "prismatic",
+        "hexScore": 84.6,
+        "winRate": 50.6,
+        "games": 21995
+      },
+      {
+        "id": 1319,
+        "name": "升级：献祭",
+        "rarity": "silver",
+        "hexScore": 84.6,
+        "winRate": 50.7,
+        "games": 13167
+      },
+      {
+        "id": 2102,
+        "name": "高压锅",
+        "rarity": "gold",
+        "hexScore": 84.3,
+        "winRate": 50.5,
+        "games": 15911
+      },
+      {
+        "id": 1156,
+        "name": "沃格勒特的巫师帽",
+        "rarity": "prismatic",
+        "hexScore": 83.4,
+        "winRate": 50.1,
+        "games": 56384
+      },
+      {
+        "id": 1152,
+        "name": "钢化你心",
+        "rarity": "gold",
+        "hexScore": 82.2,
+        "winRate": 49.7,
+        "games": 31404
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 92.2,
+        "winRate": 54.8,
+        "games": 17166
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 85.0,
+        "winRate": 50.8,
+        "games": 53364
+      },
+      {
+        "rawId": 2502,
+        "name": "无终恨意",
+        "hexScore": 84.5,
+        "winRate": 50.5,
+        "games": 82972
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 82.5,
+        "winRate": 52.3,
+        "games": 2058
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 81.6,
+        "winRate": 49.5,
+        "games": 111800
+      },
+      {
+        "rawId": 4633,
+        "name": "裂隙制造者",
+        "hexScore": 81.5,
+        "winRate": 49.6,
+        "games": 36905
+      },
+      {
+        "rawId": 6664,
+        "name": "璀璨回响",
+        "hexScore": 80.7,
+        "winRate": 49.5,
+        "games": 19910
+      },
+      {
+        "rawId": 2525,
+        "name": "原生质护带",
+        "hexScore": 80.2,
+        "winRate": 50.7,
+        "games": 2960
+      }
+    ]
+  },
+  "22": {
+    "url": "https://hexdata.com.cn/hero/22-ashe",
+    "winRate": 44.8,
+    "pickRate": 16.0,
+    "games": 6327768,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 2087,
+        "name": "大法师",
+        "rarity": "prismatic",
+        "hexScore": 100.0,
+        "winRate": 61.4,
+        "games": 768110
+      },
+      {
+        "id": 2018,
+        "name": "纯粹主义者 - 术师",
+        "rarity": "silver",
+        "hexScore": 85.3,
+        "winRate": 49.6,
+        "games": 438532
+      },
+      {
+        "id": 1151,
+        "name": "面包和奶酪",
+        "rarity": "gold",
+        "hexScore": 85.3,
+        "winRate": 49.7,
+        "games": 67923
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 57.1,
+        "games": 21
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 69.2,
+        "games": 13
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 2526,
+        "name": "耳语头环",
+        "hexScore": 100.0,
+        "winRate": 74.6,
+        "games": 1355
+      },
+      {
+        "rawId": 6657,
+        "name": "时光之杖",
+        "hexScore": 99.3,
+        "winRate": 64.2,
+        "games": 4064
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 90.8,
+        "winRate": 52.8,
+        "games": 22666
+      },
+      {
+        "rawId": 6616,
+        "name": "流水法杖",
+        "hexScore": 89.8,
+        "winRate": 58.0,
+        "games": 1414
+      },
+      {
+        "rawId": 3100,
+        "name": "巫妖之祸",
+        "hexScore": 88.0,
+        "winRate": 51.2,
+        "games": 137247
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 87.7,
+        "winRate": 51.1,
+        "games": 32263
+      },
+      {
+        "rawId": 3003,
+        "name": "炽天使之拥",
+        "hexScore": 87.0,
+        "winRate": 50.7,
+        "games": 189968
+      },
+      {
+        "rawId": 3003,
+        "name": "大天使之杖",
+        "hexScore": 86.7,
+        "winRate": 50.6,
+        "games": 120752
+      }
+    ]
+  },
+  "34": {
+    "url": "https://hexdata.com.cn/hero/34-anivia",
+    "winRate": 44.6,
+    "pickRate": 2.0,
+    "games": 798089,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 60.0,
+        "games": 5
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1025,
+        "name": "俯冲轰炸",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3018,
+        "name": "大腕",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3121,
+        "name": "水果化",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1194,
+        "name": "精怪魔法",
+        "rarity": "prismatic",
+        "hexScore": 84.0,
+        "winRate": 49.0,
+        "games": 132275
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 78.8,
+        "winRate": 47.2,
+        "games": 14695
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 78.1,
+        "winRate": 47.1,
+        "games": 9924
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 76.2,
+        "winRate": 46.5,
+        "games": 17732
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 75.9,
+        "winRate": 46.3,
+        "games": 75334
+      },
+      {
+        "rawId": 2504,
+        "name": "败魔",
+        "hexScore": 75.8,
+        "winRate": 46.7,
+        "games": 8147
+      },
+      {
+        "rawId": 2065,
+        "name": "舒瑞娅的战歌",
+        "hexScore": 70.8,
+        "winRate": 50.5,
+        "games": 323
+      },
+      {
+        "rawId": 3004,
+        "name": "魔切",
+        "hexScore": 70.7,
+        "winRate": 45.7,
+        "games": 9848
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 69.9,
+        "winRate": 52.1,
+        "games": 217
+      }
+    ]
+  },
+  "7": {
+    "url": "https://hexdata.com.cn/hero/7-leblanc",
+    "winRate": 43.6,
+    "pickRate": 3.0,
+    "games": 1185097,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 4
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 4
+      },
+      {
+        "id": 1018,
+        "name": "巨像的勇气",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 1020,
+        "name": "黎明使者的坚决",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "rarity": "prismatic",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 1029,
+        "name": "虚幻武器",
+        "rarity": "gold",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1305,
+        "name": "练腿日",
+        "rarity": "silver",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 84.2,
+        "winRate": 48.5,
+        "games": 17276
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 82.4,
+        "winRate": 47.6,
+        "games": 110150
+      },
+      {
+        "rawId": 4629,
+        "name": "星界驱驰",
+        "hexScore": 78.6,
+        "winRate": 47.4,
+        "games": 5114
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 77.2,
+        "winRate": 46.3,
+        "games": 134803
+      },
+      {
+        "rawId": 3146,
+        "name": "海克斯科技枪刃",
+        "hexScore": 75.1,
+        "winRate": 46.0,
+        "games": 16985
+      },
+      {
+        "rawId": 2504,
+        "name": "败魔",
+        "hexScore": 73.6,
+        "winRate": 46.2,
+        "games": 4984
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 73.0,
+        "winRate": 45.7,
+        "games": 18234
+      },
+      {
+        "rawId": 3003,
+        "name": "炽天使之拥",
+        "hexScore": 72.9,
+        "winRate": 45.6,
+        "games": 36737
+      }
+    ]
+  },
+  "51": {
+    "url": "https://hexdata.com.cn/hero/51-caitlyn",
+    "winRate": 50.3,
+    "pickRate": 14.8,
+    "games": 5836413,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "hexScore": 99.8,
+        "winRate": 65.4,
+        "games": 858909
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 88.0,
+        "winRate": 56.4,
+        "games": 18427
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "hexScore": 84.9,
+        "winRate": 61.5,
+        "games": 13
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "hexScore": 84.9,
+        "winRate": 83.3,
+        "games": 12
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 4
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 4
+      },
+      {
+        "id": 1194,
+        "name": "精怪魔法",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1018,
+        "name": "巨像的勇气",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 96.1,
+        "winRate": 61.4,
+        "games": 192086
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 93.1,
+        "winRate": 59.2,
+        "games": 98536
+      },
+      {
+        "rawId": 126697,
+        "name": "狂妄",
+        "hexScore": 85.2,
+        "winRate": 54.7,
+        "games": 750689
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 82.3,
+        "winRate": 53.9,
+        "games": 258204
+      },
+      {
+        "rawId": 3146,
+        "name": "海克斯科技枪刃",
+        "hexScore": 75.9,
+        "winRate": 53.1,
+        "games": 3689
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 75.7,
+        "winRate": 52.2,
+        "games": 710761
+      },
+      {
+        "rawId": 2501,
+        "name": "霸王血铠",
+        "hexScore": 75.4,
+        "winRate": 53.1,
+        "games": 3024
+      },
+      {
+        "rawId": 3053,
+        "name": "斯特拉克的挑战护手",
+        "hexScore": 74.4,
+        "winRate": 53.4,
+        "games": 1826
+      }
+    ]
+  },
+  "53": {
+    "url": "https://hexdata.com.cn/hero/53-blitzcrank",
+    "winRate": 47.1,
+    "pickRate": 7.1,
+    "games": 2801967,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1115,
+        "name": "最万用的瞄准镜",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1225,
+        "name": "双刀流",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3018,
+        "name": "大腕",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "hexScore": 82.5,
+        "winRate": 51.0,
+        "games": 77080
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "hexScore": 79.5,
+        "winRate": 50.1,
+        "games": 222726
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 2524,
+        "name": "班德尔音管",
+        "hexScore": 91.2,
+        "winRate": 55.0,
+        "games": 18152
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 88.6,
+        "winRate": 53.3,
+        "games": 42207
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 86.3,
+        "winRate": 52.2,
+        "games": 47811
+      },
+      {
+        "rawId": 2065,
+        "name": "舒瑞娅的战歌",
+        "hexScore": 85.9,
+        "winRate": 53.0,
+        "games": 6351
+      },
+      {
+        "rawId": 3190,
+        "name": "钢铁烈阳之匣",
+        "hexScore": 85.6,
+        "winRate": 52.0,
+        "games": 18886
+      },
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 84.6,
+        "winRate": 51.5,
+        "games": 74479
+      },
+      {
+        "rawId": 3050,
+        "name": "基克的聚合",
+        "hexScore": 83.8,
+        "winRate": 51.3,
+        "games": 23768
+      },
+      {
+        "rawId": 3742,
+        "name": "亡者的板甲",
+        "hexScore": 82.7,
+        "winRate": 50.9,
+        "games": 32604
+      }
+    ]
+  },
+  "54": {
+    "url": "https://hexdata.com.cn/hero/54-malphite",
+    "winRate": 47.8,
+    "pickRate": 10.7,
+    "games": 4208887,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 3049,
+        "name": "装甲冲击",
+        "hexScore": 94.4,
+        "winRate": 57.8,
+        "games": 363415
+      },
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "hexScore": 92.6,
+        "winRate": 56.5,
+        "games": 119452
+      },
+      {
+        "id": 1319,
+        "name": "升级：献祭",
+        "hexScore": 85.9,
+        "winRate": 52.9,
+        "games": 83342
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1325,
+        "name": "玻璃大炮",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "hexScore": 83.1,
+        "winRate": 51.9,
+        "games": 73497
+      },
+      {
+        "id": 2102,
+        "name": "高压锅",
+        "hexScore": 81.8,
+        "winRate": 51.5,
+        "games": 79882
+      },
+      {
+        "id": 1152,
+        "name": "钢化你心",
+        "hexScore": 81.4,
+        "winRate": 51.4,
+        "games": 164098
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3742,
+        "name": "亡者的板甲",
+        "hexScore": 97.3,
+        "winRate": 60.4,
+        "games": 46588
+      },
+      {
+        "rawId": 6662,
+        "name": "冰脉护手",
+        "hexScore": 94.5,
+        "winRate": 57.8,
+        "games": 130414
+      },
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 93.6,
+        "winRate": 57.2,
+        "games": 116043
+      },
+      {
+        "rawId": 3110,
+        "name": "冰霜之心",
+        "hexScore": 91.8,
+        "winRate": 55.9,
+        "games": 177206
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 88.7,
+        "winRate": 55.0,
+        "games": 9565
+      },
+      {
+        "rawId": 6665,
+        "name": "千变者贾修",
+        "hexScore": 88.5,
+        "winRate": 53.9,
+        "games": 429965
+      },
+      {
+        "rawId": 6694,
+        "name": "赛瑞尔达的怨恨",
+        "hexScore": 86.9,
+        "winRate": 60.0,
+        "games": 961
+      },
+      {
+        "rawId": 3143,
+        "name": "兰顿之兆",
+        "hexScore": 86.6,
+        "winRate": 53.1,
+        "games": 263677
+      }
+    ]
+  },
+  "55": {
+    "url": "https://hexdata.com.cn/hero/55-katarina",
+    "winRate": 49.9,
+    "pickRate": 7.8,
+    "games": 3089232,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 3016,
+        "name": "伤不过三",
+        "hexScore": 94.0,
+        "winRate": 59.6,
+        "games": 177133
+      },
+      {
+        "id": 1310,
+        "name": "小丑学院",
+        "hexScore": 90.0,
+        "winRate": 57.0,
+        "games": 194460
+      },
+      {
+        "id": 1029,
+        "name": "虚幻武器",
+        "hexScore": 88.6,
+        "winRate": 56.3,
+        "games": 587804
+      },
+      {
+        "id": 2141,
+        "name": "终极九头蛇",
+        "hexScore": 86.9,
+        "winRate": 55.4,
+        "games": 182423
+      },
+      {
+        "id": 1087,
+        "name": "台风",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1353,
+        "name": "坦克引擎",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3018,
+        "name": "大腕",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "hexScore": 83.5,
+        "winRate": 54.1,
+        "games": 282007
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 89.0,
+        "winRate": 56.8,
+        "games": 173317
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 88.2,
+        "winRate": 56.5,
+        "games": 77215
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 86.8,
+        "winRate": 55.7,
+        "games": 234767
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 86.1,
+        "winRate": 54.9,
+        "games": 783512
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 83.9,
+        "winRate": 55.6,
+        "games": 5732
+      },
+      {
+        "rawId": 6631,
+        "name": "挺进破坏者",
+        "hexScore": 83.0,
+        "winRate": 54.4,
+        "games": 69218
+      },
+      {
+        "rawId": 3087,
+        "name": "斯塔缇克电刃",
+        "hexScore": 81.7,
+        "winRate": 53.9,
+        "games": 112971
+      },
+      {
+        "rawId": 3302,
+        "name": "界弓",
+        "hexScore": 81.0,
+        "winRate": 52.1,
+        "games": 2102882
+      }
+    ]
+  },
+  "63": {
+    "url": "https://hexdata.com.cn/hero/63-brand",
+    "winRate": 49.5,
+    "pickRate": 11.9,
+    "games": 4701143,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "hexScore": 85.6,
+        "winRate": 54.5,
+        "games": 1274286
+      },
+      {
+        "id": 1081,
+        "name": "踢踏舞",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 3018,
+        "name": "大腕",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1092,
+        "name": "易损",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1301,
+        "name": "神圣干预",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 79.5,
+        "winRate": 52.0,
+        "games": 741659
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 74.7,
+        "winRate": 51.1,
+        "games": 27210
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 73.1,
+        "winRate": 63.0,
+        "games": 154
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 71.7,
+        "winRate": 50.6,
+        "games": 30473
+      },
+      {
+        "rawId": 4633,
+        "name": "裂隙制造者",
+        "hexScore": 71.6,
+        "winRate": 50.6,
+        "games": 140244
+      },
+      {
+        "rawId": 2503,
+        "name": "黯炎火炬",
+        "hexScore": 69.9,
+        "winRate": 49.9,
+        "games": 3788019
+      },
+      {
+        "rawId": 8010,
+        "name": "放血者的诅咒",
+        "hexScore": 69.8,
+        "winRate": 50.3,
+        "games": 658926
+      },
+      {
+        "rawId": 2504,
+        "name": "败魔",
+        "hexScore": 68.5,
+        "winRate": 50.2,
+        "games": 28174
+      }
+    ]
+  },
+  "64": {
+    "url": "https://hexdata.com.cn/hero/64-leesin",
+    "winRate": 45.5,
+    "pickRate": 7.3,
+    "games": 2880206,
+    "tier": "T5",
+    "topAugments": [
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 88.7,
+        "winRate": 52.0,
+        "games": 15989
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "hexScore": 88.1,
+        "winRate": 51.5,
+        "games": 210078
+      },
+      {
+        "id": 1324,
+        "name": "蛋白粉奶昔",
+        "hexScore": 84.9,
+        "winRate": 58.8,
+        "games": 17
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "hexScore": 84.9,
+        "winRate": 60.0,
+        "games": 10
+      },
+      {
+        "id": 1325,
+        "name": "玻璃大炮",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 9
+      },
+      {
+        "id": 1225,
+        "name": "双刀流",
+        "hexScore": 84.9,
+        "winRate": 87.5,
+        "games": 8
+      },
+      {
+        "id": 1095,
+        "name": "风语者的祝福",
+        "hexScore": 84.9,
+        "winRate": 62.5,
+        "games": 8
+      },
+      {
+        "id": 1413,
+        "name": "和我一起困在这里",
+        "hexScore": 84.9,
+        "winRate": 62.5,
+        "games": 8
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 85.7,
+        "winRate": 50.4,
+        "games": 92853
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 85.0,
+        "winRate": 50.0,
+        "games": 293302
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 79.9,
+        "winRate": 48.2,
+        "games": 845994
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 78.8,
+        "winRate": 48.2,
+        "games": 370423
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 78.7,
+        "winRate": 48.6,
+        "games": 9742
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 78.2,
+        "winRate": 48.2,
+        "games": 26211
+      },
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 77.3,
+        "winRate": 48.0,
+        "games": 22148
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 76.0,
+        "winRate": 47.6,
+        "games": 233709
+      }
+    ]
+  },
+  "67": {
+    "url": "https://hexdata.com.cn/hero/67-vayne",
+    "winRate": 50.6,
+    "pickRate": 9.8,
+    "games": 3882638,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1225,
+        "name": "双刀流",
+        "hexScore": 86.9,
+        "winRate": 56.2,
+        "games": 920863
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 85.7,
+        "winRate": 56.1,
+        "games": 7072
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 4
+      },
+      {
+        "id": 1018,
+        "name": "巨像的勇气",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1020,
+        "name": "黎明使者的坚决",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1029,
+        "name": "虚幻武器",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 91.0,
+        "winRate": 59.1,
+        "games": 70574
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 87.4,
+        "winRate": 57.3,
+        "games": 47418
+      },
+      {
+        "rawId": 6696,
+        "name": "公理圆弧",
+        "hexScore": 85.0,
+        "winRate": 57.5,
+        "games": 4799
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 83.6,
+        "winRate": 55.7,
+        "games": 58966
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 82.4,
+        "winRate": 55.3,
+        "games": 50329
+      },
+      {
+        "rawId": 2523,
+        "name": "海克斯镜片 C44",
+        "hexScore": 82.3,
+        "winRate": 55.3,
+        "games": 53383
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 82.2,
+        "winRate": 56.5,
+        "games": 3862
+      },
+      {
+        "rawId": 3036,
+        "name": "多米尼克领主的致意",
+        "hexScore": 80.9,
+        "winRate": 54.6,
+        "games": 551691
+      }
+    ]
+  },
+  "75": {
+    "url": "https://hexdata.com.cn/hero/75-nasus",
+    "winRate": 49.5,
+    "pickRate": 5.0,
+    "games": 1954050,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 3049,
+        "name": "装甲冲击",
+        "hexScore": 92.9,
+        "winRate": 58.4,
+        "games": 175185
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "hexScore": 88.9,
+        "winRate": 56.0,
+        "games": 117070
+      },
+      {
+        "id": 3048,
+        "name": "弹跳蜜蜂",
+        "hexScore": 87.7,
+        "winRate": 55.4,
+        "games": 70507
+      },
+      {
+        "id": 2111,
+        "name": "邦！",
+        "hexScore": 87.3,
+        "winRate": 55.2,
+        "games": 283700
+      },
+      {
+        "id": 1325,
+        "name": "玻璃大炮",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "hexScore": 82.7,
+        "winRate": 53.4,
+        "games": 124191
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "hexScore": 82.2,
+        "winRate": 53.3,
+        "games": 104629
+      },
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "hexScore": 81.0,
+        "winRate": 52.9,
+        "games": 80370
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3742,
+        "name": "亡者的板甲",
+        "hexScore": 92.2,
+        "winRate": 58.2,
+        "games": 35700
+      },
+      {
+        "rawId": 6694,
+        "name": "赛瑞尔达的怨恨",
+        "hexScore": 86.0,
+        "winRate": 55.2,
+        "games": 12605
+      },
+      {
+        "rawId": 6696,
+        "name": "公理圆弧",
+        "hexScore": 85.1,
+        "winRate": 55.4,
+        "games": 6161
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 83.4,
+        "winRate": 53.9,
+        "games": 39509
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 83.0,
+        "winRate": 53.6,
+        "games": 116643
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 82.3,
+        "winRate": 54.6,
+        "games": 4401
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 82.3,
+        "winRate": 56.0,
+        "games": 1867
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 82.0,
+        "winRate": 53.2,
+        "games": 211887
+      }
+    ]
+  },
+  "81": {
+    "url": "https://hexdata.com.cn/hero/81-ezreal",
+    "winRate": 47.8,
+    "pickRate": 14.7,
+    "games": 5790268,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 3048,
+        "name": "弹跳蜜蜂",
+        "hexScore": 99.5,
+        "winRate": 62.6,
+        "games": 347673
+      },
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "hexScore": 96.1,
+        "winRate": 59.2,
+        "games": 634167
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 85.0,
+        "winRate": 52.6,
+        "games": 23754
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 3
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "hexScore": 84.0,
+        "winRate": 52.2,
+        "games": 282981
+      },
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "hexScore": 83.6,
+        "winRate": 52.1,
+        "games": 433350
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 94.5,
+        "winRate": 57.5,
+        "games": 88636
+      },
+      {
+        "rawId": 126697,
+        "name": "狂妄",
+        "hexScore": 91.9,
+        "winRate": 55.6,
+        "games": 198936
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 89.4,
+        "winRate": 54.1,
+        "games": 139345
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 82.7,
+        "winRate": 51.1,
+        "games": 785068
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 82.6,
+        "winRate": 51.0,
+        "games": 1005134
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 82.0,
+        "winRate": 51.1,
+        "games": 34498
+      },
+      {
+        "rawId": 3053,
+        "name": "斯特拉克的挑战护手",
+        "hexScore": 77.6,
+        "winRate": 53.0,
+        "games": 1002
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 77.3,
+        "winRate": 49.8,
+        "games": 153738
+      }
+    ]
+  },
+  "96": {
+    "url": "https://hexdata.com.cn/hero/96-kogmaw",
+    "winRate": 47.9,
+    "pickRate": 4.1,
+    "games": 1612760,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "hexScore": 85.6,
+        "winRate": 52.9,
+        "games": 53890
+      },
+      {
+        "id": 1116,
+        "name": "闪现向前",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 84.1,
+        "winRate": 52.7,
+        "games": 6471
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "hexScore": 83.9,
+        "winRate": 55.6,
+        "games": 9
+      },
+      {
+        "id": 3051,
+        "name": "蓝色屏障",
+        "hexScore": 83.0,
+        "winRate": 51.9,
+        "games": 24510
+      },
+      {
+        "id": 3081,
+        "name": "命运之武器",
+        "hexScore": 82.7,
+        "winRate": 51.8,
+        "games": 108191
+      },
+      {
+        "id": 1154,
+        "name": "海牛阿福的勇士",
+        "hexScore": 82.0,
+        "winRate": 51.6,
+        "games": 38671
+      },
+      {
+        "id": 3086,
+        "name": "小蜜蜂！！！",
+        "hexScore": 80.7,
+        "winRate": 51.2,
+        "games": 153913
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 89.7,
+        "winRate": 54.9,
+        "games": 34188
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 76.2,
+        "winRate": 50.4,
+        "games": 8601
+      },
+      {
+        "rawId": 4646,
+        "name": "风暴狂涌",
+        "hexScore": 75.3,
+        "winRate": 49.9,
+        "games": 77445
+      },
+      {
+        "rawId": 2510,
+        "name": "黄昏与黎明",
+        "hexScore": 73.6,
+        "winRate": 49.6,
+        "games": 146386
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 73.4,
+        "winRate": 49.6,
+        "games": 145810
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 73.3,
+        "winRate": 49.7,
+        "games": 17055
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 73.2,
+        "winRate": 49.6,
+        "games": 59464
+      },
+      {
+        "rawId": 2503,
+        "name": "黯炎火炬",
+        "hexScore": 71.7,
+        "winRate": 49.3,
+        "games": 193893
+      }
+    ]
+  },
+  "99": {
+    "url": "https://hexdata.com.cn/hero/99-lux",
+    "winRate": 48.4,
+    "pickRate": 6.6,
+    "games": 2595639,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 85.6,
+        "winRate": 53.5,
+        "games": 14874
+      },
+      {
+        "id": 1115,
+        "name": "最万用的瞄准镜",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1079,
+        "name": "战争交响乐",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 2009,
+        "name": "狂热者",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 1
+      },
+      {
+        "id": 3039,
+        "name": "拯救",
+        "hexScore": 79.7,
+        "winRate": 51.5,
+        "games": 20506
+      },
+      {
+        "id": 3086,
+        "name": "小蜜蜂！！！",
+        "hexScore": 79.4,
+        "winRate": 51.4,
+        "games": 285716
+      },
+      {
+        "id": 1156,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 78.3,
+        "winRate": 51.1,
+        "games": 196442
+      },
+      {
+        "id": 1388,
+        "name": "无限循环往复",
+        "hexScore": 77.1,
+        "winRate": 50.9,
+        "games": 265814
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 83.5,
+        "winRate": 52.0,
+        "games": 39084
+      },
+      {
+        "rawId": 2526,
+        "name": "歌之权冠",
+        "hexScore": 82.0,
+        "winRate": 51.6,
+        "games": 16227
+      },
+      {
+        "rawId": 6616,
+        "name": "流水法杖",
+        "hexScore": 81.7,
+        "winRate": 51.7,
+        "games": 10645
+      },
+      {
+        "rawId": 3504,
+        "name": "炽热香炉",
+        "hexScore": 81.3,
+        "winRate": 51.6,
+        "games": 10014
+      },
+      {
+        "rawId": 6617,
+        "name": "月石再生器",
+        "hexScore": 81.1,
+        "winRate": 51.4,
+        "games": 12899
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 80.6,
+        "winRate": 51.0,
+        "games": 180917
+      },
+      {
+        "rawId": 6621,
+        "name": "黎明核心",
+        "hexScore": 80.3,
+        "winRate": 51.2,
+        "games": 12537
+      },
+      {
+        "rawId": 124011,
+        "name": "花晓之剑",
+        "hexScore": 78.3,
+        "winRate": 51.4,
+        "games": 3833
+      }
+    ]
+  },
+  "110": {
+    "url": "https://hexdata.com.cn/hero/110-varus",
+    "winRate": 47.6,
+    "pickRate": 9.1,
+    "games": 3581466,
+    "tier": "T4",
+    "topAugments": [
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "hexScore": 96.7,
+        "winRate": 59.6,
+        "games": 288618
+      },
+      {
+        "id": 3086,
+        "name": "小蜜蜂！！！",
+        "hexScore": 89.1,
+        "winRate": 54.2,
+        "games": 393096
+      },
+      {
+        "id": 1194,
+        "name": "精怪魔法",
+        "hexScore": 84.9,
+        "winRate": 63.6,
+        "games": 11
+      },
+      {
+        "id": 1006,
+        "name": "利刃华尔兹",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "hexScore": 84.9,
+        "winRate": 80.0,
+        "games": 5
+      },
+      {
+        "id": 1001,
+        "name": "泰坦的坚决",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 2104,
+        "name": "灵魄炸弹",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 94.8,
+        "winRate": 57.7,
+        "games": 57039
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 90.8,
+        "winRate": 54.9,
+        "games": 111156
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 85.8,
+        "winRate": 52.4,
+        "games": 165268
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 80.8,
+        "winRate": 50.6,
+        "games": 288168
+      },
+      {
+        "rawId": 3008,
+        "name": "暴食胫甲",
+        "hexScore": 79.8,
+        "winRate": 50.3,
+        "games": 518956
+      },
+      {
+        "rawId": 3302,
+        "name": "界弓",
+        "hexScore": 77.2,
+        "winRate": 49.8,
+        "games": 361874
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 76.7,
+        "winRate": 49.7,
+        "games": 67388
+      },
+      {
+        "rawId": 3087,
+        "name": "斯塔缇克电刃",
+        "hexScore": 73.7,
+        "winRate": 49.1,
+        "games": 394473
+      }
+    ]
+  },
+  "145": {
+    "url": "https://hexdata.com.cn/hero/145-kaisa",
+    "winRate": 48.6,
+    "pickRate": 14.7,
+    "games": 5816824,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 3086,
+        "name": "小蜜蜂！！！",
+        "hexScore": 96.4,
+        "winRate": 60.2,
+        "games": 599723
+      },
+      {
+        "id": 1029,
+        "name": "虚幻武器",
+        "hexScore": 86.3,
+        "winRate": 53.9,
+        "games": 1051666
+      },
+      {
+        "id": 1004,
+        "name": "回归基本功",
+        "hexScore": 85.4,
+        "winRate": 53.5,
+        "games": 764064
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "hexScore": 84.9,
+        "winRate": 58.3,
+        "games": 24
+      },
+      {
+        "id": 2115,
+        "name": "软弹啪叽抓",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      },
+      {
+        "id": 1379,
+        "name": "升级：花晓之剑",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 2
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "hexScore": 83.3,
+        "winRate": 55.8,
+        "games": 43
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 83.2,
+        "winRate": 52.7,
+        "games": 27916
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 90.4,
+        "winRate": 55.5,
+        "games": 159862
+      },
+      {
+        "rawId": 2510,
+        "name": "黄昏与黎明",
+        "hexScore": 81.8,
+        "winRate": 51.4,
+        "games": 1858675
+      },
+      {
+        "rawId": 228002,
+        "name": "沃格勒特的巫师帽",
+        "hexScore": 76.4,
+        "winRate": 50.5,
+        "games": 416791
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 74.2,
+        "winRate": 50.2,
+        "games": 12671
+      },
+      {
+        "rawId": 3102,
+        "name": "女妖面纱",
+        "hexScore": 74.0,
+        "winRate": 50.1,
+        "games": 74193
+      },
+      {
+        "rawId": 4646,
+        "name": "风暴狂涌",
+        "hexScore": 73.3,
+        "winRate": 49.8,
+        "games": 986822
+      },
+      {
+        "rawId": 6655,
+        "name": "卢登的回声",
+        "hexScore": 72.3,
+        "winRate": 49.3,
+        "games": 3534614
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 71.9,
+        "winRate": 49.8,
+        "games": 12944
+      }
+    ]
+  },
+  "202": {
+    "url": "https://hexdata.com.cn/hero/202-jhin",
+    "winRate": 48.8,
+    "pickRate": 13.6,
+    "games": 5379479,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 3078,
+        "name": "鼓声暴起 低音轰鸣",
+        "hexScore": 88.4,
+        "winRate": 55.0,
+        "games": 422205
+      },
+      {
+        "id": 3039,
+        "name": "拯救",
+        "hexScore": 86.6,
+        "winRate": 54.2,
+        "games": 34986
+      },
+      {
+        "id": 3086,
+        "name": "小蜜蜂！！！",
+        "hexScore": 85.4,
+        "winRate": 53.7,
+        "games": 234586
+      },
+      {
+        "id": 1194,
+        "name": "精怪魔法",
+        "hexScore": 84.9,
+        "winRate": 68.8,
+        "games": 16
+      },
+      {
+        "id": 1332,
+        "name": "不祥契约",
+        "hexScore": 84.9,
+        "winRate": 73.3,
+        "games": 15
+      },
+      {
+        "id": 1045,
+        "name": "炼狱导管",
+        "hexScore": 84.9,
+        "winRate": 61.5,
+        "games": 13
+      },
+      {
+        "id": 1018,
+        "name": "巨像的勇气",
+        "hexScore": 84.9,
+        "winRate": 80.0,
+        "games": 10
+      },
+      {
+        "id": 1058,
+        "name": "秘术冲拳",
+        "hexScore": 84.9,
+        "winRate": 70.0,
+        "games": 10
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 90.9,
+        "winRate": 56.2,
+        "games": 174531
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 85.8,
+        "winRate": 53.8,
+        "games": 84310
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 84.1,
+        "winRate": 53.1,
+        "games": 252680
+      },
+      {
+        "rawId": 3004,
+        "name": "魔切",
+        "hexScore": 78.3,
+        "winRate": 51.4,
+        "games": 38723
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 78.2,
+        "winRate": 51.4,
+        "games": 43920
+      },
+      {
+        "rawId": 226668,
+        "name": "终极九头蛇",
+        "hexScore": 76.1,
+        "winRate": 50.9,
+        "games": 189372
+      },
+      {
+        "rawId": 6696,
+        "name": "公理圆弧",
+        "hexScore": 75.8,
+        "winRate": 50.7,
+        "games": 801895
+      },
+      {
+        "rawId": 3146,
+        "name": "海克斯科技枪刃",
+        "hexScore": 74.8,
+        "winRate": 51.1,
+        "games": 5954
+      }
+    ]
+  },
+  "236": {
+    "url": "https://hexdata.com.cn/hero/236-lucian",
+    "winRate": 52.0,
+    "pickRate": 15.1,
+    "games": 5963039,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1048,
+        "name": "珠光护手",
+        "hexScore": 89.0,
+        "winRate": 58.5,
+        "games": 1107376
+      },
+      {
+        "id": 1092,
+        "name": "易损",
+        "hexScore": 88.6,
+        "winRate": 58.3,
+        "games": 1196183
+      },
+      {
+        "id": 3123,
+        "name": "珠光手镯",
+        "hexScore": 87.9,
+        "winRate": 58.0,
+        "games": 1354149
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 86.4,
+        "winRate": 57.3,
+        "games": 17791
+      },
+      {
+        "id": 1134,
+        "name": "亮出你的剑",
+        "hexScore": 84.9,
+        "winRate": 56.7,
+        "games": 553128
+      },
+      {
+        "id": 1194,
+        "name": "精怪魔法",
+        "hexScore": 84.9,
+        "winRate": 75.0,
+        "games": 12
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "hexScore": 84.9,
+        "winRate": 85.7,
+        "games": 7
+      },
+      {
+        "id": 1332,
+        "name": "不祥契约",
+        "hexScore": 84.9,
+        "winRate": 85.7,
+        "games": 7
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 95.3,
+        "winRate": 63.2,
+        "games": 51061
+      },
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 91.3,
+        "winRate": 59.9,
+        "games": 598741
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 91.3,
+        "winRate": 60.2,
+        "games": 125263
+      },
+      {
+        "rawId": 3073,
+        "name": "海克斯注力刚壁",
+        "hexScore": 90.8,
+        "winRate": 60.0,
+        "games": 61184
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 90.0,
+        "winRate": 59.5,
+        "games": 71390
+      },
+      {
+        "rawId": 3814,
+        "name": "夜之锋刃",
+        "hexScore": 89.4,
+        "winRate": 59.1,
+        "games": 202713
+      },
+      {
+        "rawId": 6696,
+        "name": "公理圆弧",
+        "hexScore": 88.5,
+        "winRate": 57.2,
+        "games": 2714992
+      },
+      {
+        "rawId": 6694,
+        "name": "赛瑞尔达的怨恨",
+        "hexScore": 88.3,
+        "winRate": 58.6,
+        "games": 91117
+      }
+    ]
+  },
+  "875": {
+    "url": "https://hexdata.com.cn/hero/875-sett",
+    "winRate": 50.9,
+    "pickRate": 11.0,
+    "games": 4322728,
+    "tier": "T2",
+    "topAugments": [
+      {
+        "id": 1152,
+        "name": "钢化你心",
+        "hexScore": 89.8,
+        "winRate": 57.9,
+        "games": 345934
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "hexScore": 89.3,
+        "winRate": 57.6,
+        "games": 744779
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 87.9,
+        "winRate": 57.0,
+        "games": 17280
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "hexScore": 87.3,
+        "winRate": 56.6,
+        "games": 337331
+      },
+      {
+        "id": 3262,
+        "name": "史莱姆时间",
+        "hexScore": 86.7,
+        "winRate": 56.3,
+        "games": 74728
+      },
+      {
+        "id": 1361,
+        "name": "艾卡西亚的陷落",
+        "hexScore": 85.5,
+        "winRate": 55.8,
+        "games": 133472
+      },
+      {
+        "id": 1019,
+        "name": "全凭身法",
+        "hexScore": 84.9,
+        "winRate": 60.0,
+        "games": 5
+      },
+      {
+        "id": 1353,
+        "name": "坦克引擎",
+        "hexScore": 84.3,
+        "winRate": 55.4,
+        "games": 642609
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 88.1,
+        "winRate": 57.3,
+        "games": 72857
+      },
+      {
+        "rawId": 223069,
+        "name": "虚空献祭",
+        "hexScore": 86.8,
+        "winRate": 56.6,
+        "games": 128783
+      },
+      {
+        "rawId": 3109,
+        "name": "骑士之誓",
+        "hexScore": 86.1,
+        "winRate": 57.8,
+        "games": 4708
+      },
+      {
+        "rawId": 3083,
+        "name": "狂徒铠甲",
+        "hexScore": 83.3,
+        "winRate": 54.0,
+        "games": 2400508
+      },
+      {
+        "rawId": 2501,
+        "name": "霸王血铠",
+        "hexScore": 82.3,
+        "winRate": 53.3,
+        "games": 2910594
+      },
+      {
+        "rawId": 3084,
+        "name": "心之钢",
+        "hexScore": 79.6,
+        "winRate": 52.7,
+        "games": 3064447
+      },
+      {
+        "rawId": 3009,
+        "name": "轻灵之靴",
+        "hexScore": 79.4,
+        "winRate": 54.2,
+        "games": 67349
+      },
+      {
+        "rawId": 6664,
+        "name": "璀璨回响",
+        "hexScore": 78.7,
+        "winRate": 54.0,
+        "games": 66854
+      }
+    ]
+  },
+  "901": {
+    "url": "https://hexdata.com.cn/hero/901-smolder",
+    "winRate": 49.7,
+    "pickRate": 12.7,
+    "games": 5015805,
+    "tier": "T3",
+    "topAugments": [
+      {
+        "id": 1048,
+        "name": "珠光护手",
+        "hexScore": 89.2,
+        "winRate": 56.4,
+        "games": 923632
+      },
+      {
+        "id": 1389,
+        "name": "男爵之手",
+        "hexScore": 86.1,
+        "winRate": 54.9,
+        "games": 19997
+      },
+      {
+        "id": 1053,
+        "name": "科学狂人",
+        "hexScore": 85.6,
+        "winRate": 54.7,
+        "games": 180868
+      },
+      {
+        "id": 1204,
+        "name": "叠角龙",
+        "hexScore": 85.3,
+        "winRate": 54.6,
+        "games": 391138
+      },
+      {
+        "id": 1041,
+        "name": "歌利亚巨人",
+        "hexScore": 84.9,
+        "winRate": 77.8,
+        "games": 9
+      },
+      {
+        "id": 1054,
+        "name": "物法皆修",
+        "hexScore": 84.9,
+        "winRate": 66.7,
+        "games": 6
+      },
+      {
+        "id": 1030,
+        "name": "尤里卡",
+        "hexScore": 84.9,
+        "winRate": 80.0,
+        "games": 5
+      },
+      {
+        "id": 1333,
+        "name": "逃跑计划",
+        "hexScore": 84.9,
+        "winRate": 100.0,
+        "games": 3
+      }
+    ],
+    "topItems": [
+      {
+        "rawId": 2517,
+        "name": "无穷饥渴",
+        "hexScore": 88.0,
+        "winRate": 55.7,
+        "games": 489191
+      },
+      {
+        "rawId": 994403,
+        "name": "金铲铲",
+        "hexScore": 86.5,
+        "winRate": 55.2,
+        "games": 103754
+      },
+      {
+        "rawId": 6333,
+        "name": "死亡之舞",
+        "hexScore": 83.5,
+        "winRate": 54.1,
+        "games": 64550
+      },
+      {
+        "rawId": 3142,
+        "name": "幽梦之灵",
+        "hexScore": 81.3,
+        "winRate": 54.4,
+        "games": 4353
+      },
+      {
+        "rawId": 123430,
+        "name": "毁坏仪式",
+        "hexScore": 81.2,
+        "winRate": 54.2,
+        "games": 5234
+      },
+      {
+        "rawId": 3146,
+        "name": "海克斯科技枪刃",
+        "hexScore": 80.5,
+        "winRate": 53.3,
+        "games": 15030
+      },
+      {
+        "rawId": 3814,
+        "name": "夜之锋刃",
+        "hexScore": 79.9,
+        "winRate": 53.0,
+        "games": 94151
+      },
+      {
+        "rawId": 6699,
+        "name": "电震涡流剑",
+        "hexScore": 79.2,
+        "winRate": 53.0,
+        "games": 14851
+      }
+    ]
+  }
+}
