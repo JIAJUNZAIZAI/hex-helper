@@ -59,6 +59,7 @@ export interface Champion {
   coreBuilds: CoreBuildRoute[]
   topBoots: ItemStatEntry[]
   topItems: ItemStatEntry[]
+  destinyItems?: ItemStatEntry[]
   aramhexUrl: string
   hexdataUrl: string
   opggUrl: string

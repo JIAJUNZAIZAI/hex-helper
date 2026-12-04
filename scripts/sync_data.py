@@ -399,6 +399,7 @@ def main():
     core_builds_raw = get_data("core_builds.json")
     hero_items_raw = get_data("hero_items.json")
     item_holdings_raw = get_data("hero_item_holdings.json")
+    hero_augment_items_raw = get_data("hero_augment_items.json")
     item_metadata = get_data("item_metadata.json")
 
     patch = str(meta.get("patch") or latest.get("patch") or "")
@@ -610,6 +611,23 @@ def main():
             for iid, wr, g in leg_candidates[:8]
         ]
 
+        # Real top 3 items for 命运之武器 (3081) from hero_augment_items.json (Bayesian smoothed!)
+        destiny_raw = hero_augment_items_raw.get(hid, {}).get("3081", {}).get("items", [])
+        destiny_candidates = []
+        for dit in destiny_raw:
+            diid = str(dit.get("item") or "")
+            dg = int(dit.get("games") or 0)
+            dw = int(dit.get("wins") or 0)
+            if diid in items_out and diid not in boot_ids and dg >= 1000 and not dit.get("low_sample"):
+                d_wr = round((dw / dg) * 100, 1)
+                d_smooth = (dw + base_wr * 500) / (dg + 500)
+                destiny_candidates.append((int(diid), d_wr, dg, d_smooth))
+        destiny_candidates.sort(key=lambda x: x[3], reverse=True)
+        destiny_items = [
+            {"id": iid, "winRate": wr, "games": g}
+            for iid, wr, g, _ in destiny_candidates[:3]
+        ]
+
         champions_out.append({
             "id": hid,
             "slug": slug,
@@ -627,6 +645,7 @@ def main():
             "coreBuilds": core_builds,
             "topBoots": top_boots,
             "topItems": top_items,
+            "destinyItems": destiny_items,
             "aramhexUrl": f"https://aramhex.com/data/hero/{hid}/",
             "hexdataUrl": f"https://hexdata.com.cn/hero/{hid}-{slug.lower()}",
             "opggUrl": f"https://www.op.gg/modes/aram-mayhem/{slug.lower()}/build",
