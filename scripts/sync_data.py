@@ -4,9 +4,9 @@ Authoritative static dataset builder for 家俊崽崽海斗助手 (ARAM: Mayhem)
 
 Data Sources & Licenses:
 1. AramHex Data (https://github.com/czgreat/aramhex-data) — CC BY-NC 4.0:
-   - Real China-server (7 regions, ~35.86M valid matches) hero win rates,
+   - Real China-server (7 regions, see release metadata) hero win rates,
      all 173 heroes x all actually-rolled augments (wins/games/low_sample),
-     top-3 legendary core builds (excluding quest/distortion augments),
+     ordinary item holdings and selected three-item sequences,
      boots holdings, and situational legendary items.
 2. Riot Data Dragon (official) — champion roles, avatars, item fallback metadata.
 3. CommunityDragon (official game data) — augment icons, exact Arena zh_CN
@@ -314,21 +314,18 @@ def fetch_json(url: str, timeout: int = 25):
     return json.loads(fetch_bytes(url, timeout=timeout).decode("utf-8"))
 
 
-def fetch_verified_aramhex(path: str, expected_sha256: str = None):
-    url = f"{ARAMHEX_RAW}/{path}"
+def fetch_verified_aramhex(url: str, expected_sha256: str):
     raw = fetch_bytes(url, timeout=30)
-    if expected_sha256:
-        actual = hashlib.sha256(raw).hexdigest()
-        if actual != expected_sha256:
-            raise ValueError(f"SHA-256 mismatch for {path}: expected {expected_sha256}, got {actual}")
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError(f"SHA-256 mismatch for {url}")
     return json.loads(raw.decode("utf-8"))
 
 
-def cdragon_icon(path: str) -> str:
+def cdragon_icon(path: str, patch: str) -> str:
     if not path:
         return ""
     clean = path.lower().replace("/lol-game-data/assets/", "").lstrip("/")
-    return f"https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/{clean}"
+    return f"https://raw.communitydragon.org/{patch}/plugins/rcp-be-lol-game-data/global/default/{clean}"
 
 
 def render_arena_desc(a: dict) -> str:
@@ -381,6 +378,108 @@ def compute_tier(win_rate_pct: float, rank: int, total: int) -> str:
     return "T5"
 
 
+# Display limits, not claims about an optimal build.
+MAIN_ITEM_COUNT = 5
+OTHER_ITEM_COUNT = 8
+
+def ranked_items(rows, eligible_ids):
+    ranked = sorted(eligible_ids, key=lambda iid: (-rows[iid]["games"], int(iid)))
+    return [
+        {"id": int(iid), "games": rows[iid]["games"],
+         "winRate": round(100 * rows[iid]["wins"] / rows[iid]["games"], 1)}
+        for iid in ranked if rows[iid]["games"] > 0
+    ]
+
+
+def build_equipment(holdings, ordinary, sequences, items, total_games, clean_games):
+    assert 0 < clean_games <= total_games
+    for iid, st in ordinary.items():
+        held = holdings[iid]
+        assert 0 <= st["wins"] <= held["wins"] <= held["games"] <= total_games
+        assert st["wins"] <= st["games"] <= min(clean_games, held["games"])
+        assert items[iid]["category"] == "complete_equipment"
+    allowed = {iid for iid in ordinary if not items[iid]["isBoot"]}
+    main = ranked_items(holdings, allowed)[:MAIN_ITEM_COUNT]
+    main_ids = {row["id"] for row in main}
+
+    # Select a single observed order per set. Never pool wins or overwrite its denominator.
+    routes = []
+    seen = set()
+    for row in sorted(sequences, key=lambda r: (bool(r.get("estimated_games")), -r["games"], -r["win"], r["items"])):
+        ids = tuple(int(i) for i in row["items"])
+        key = frozenset(ids)
+        assert len(ids) == len(key) == 3 and row["ordered"]
+        assert all(items[str(i)]["category"] == "complete_equipment" and not items[str(i)]["isBoot"] for i in ids)
+        assert row["games"] > 0 and 0 <= row["win"] <= 1 and 0 <= row["pick"] <= 1
+        if key in seen:
+            continue
+        seen.add(key)
+        estimated = bool(row.get("estimated_games"))
+        routes.append({
+            "items": list(ids), "games": row["games"], "estimated": estimated,
+            "winRate": round(100 * row["win"], 1), "pickRate": round(100 * row["pick"], 2),
+            "commonItemCount": len(main_ids & key),
+            # Scale of this published sample, NOT the population pick probability.
+            "sampleShare": None if estimated else round(100 * row["games"] / total_games, 4),
+        })
+
+    excluded = main_ids.union(*(r["items"] for r in routes))
+    alternatives = [iid for iid in allowed if int(iid) not in excluded and not ordinary[iid]["low_sample"]]
+    boots = [iid for iid, st in holdings.items() if items.get(iid, {}).get("isBoot") and st["games"] >= 500]
+    return {
+        "equipmentGames": total_games, "cleanEquipmentGames": clean_games,
+        "mainItems": main, "coreBuilds": routes,
+        "topItems": ranked_items(ordinary, alternatives)[:OTHER_ITEM_COUNT],
+        "topBoots": ranked_items(holdings, boots)[:2],
+    }
+
+
+# Regression fixtures from the published seq 25 holdings, never used to generate builds.
+SEQ25_TOP_THREE = {
+    "19": [3153, 3084, 3065], "54": [3118, 4645, 4646], "36": [3084, 3083, 2502],
+    "5": [2510, 3087, 6333], "24": [6333, 2510, 3153], "106": [2510, 3087, 3084],
+    "55": [6672, 3153, 3302], "141": [126697, 6333, 2517], "11": [6676, 3153, 3031],
+    "21": [2503, 6653, 4645], "22": [3118, 4005, 4628], "887": [2510, 4633, 3115],
+    "30": [4645, 3118, 3089], "236": [3031, 6676, 3036], "16": [6617, 3083, 6621],
+}
+
+
+def validate_equipment(champ, holdings, ordinary, items, source_routes, seq):
+    hid = champ["id"]
+    main = champ["mainItems"]
+    # Independently reproduce rankings directly from each source cohort.
+    eligible = [i for i in ordinary if items[i]["category"] == "complete_equipment" and not items[i]["isBoot"]]
+    expected = sorted((i for i in eligible if holdings[i]["games"] > 0), key=lambda i: (-holdings[i]["games"], int(i)))
+    assert [r["id"] for r in main] == list(map(int, expected[:MAIN_ITEM_COUNT])), hid
+    assert main, f"No ordinary holdings for hero {hid}"
+    excluded = {r["id"] for r in main}
+    route_sets = [frozenset(r["items"]) for r in champ["coreBuilds"]]
+    assert len(route_sets) == len(set(route_sets)), hid
+    assert set(route_sets) == {frozenset(map(int, r["items"])) for r in source_routes}, hid
+    for route, group in zip(champ["coreBuilds"], route_sets):
+        candidates = [r for r in source_routes if frozenset(map(int, r["items"])) == group]
+        winner = min(candidates, key=lambda r: (bool(r.get("estimated_games")), -r["games"], -r["win"], r["items"]))
+        assert route["items"] == list(map(int, winner["items"])) and route["games"] == winner["games"], hid
+        assert route["winRate"] == round(100 * winner["win"], 1), hid
+        assert route["commonItemCount"] == len(group.intersection(r["id"] for r in main)), hid
+        expected_share = None if winner.get("estimated_games") else round(100 * winner["games"] / champ["equipmentGames"], 4)
+        assert route["sampleShare"] == expected_share, hid
+        excluded.update(group)
+    other = sorted((i for i in eligible if int(i) not in excluded and not ordinary[i]["low_sample"]),
+                   key=lambda i: (-ordinary[i]["games"], int(i)))
+    assert [r["id"] for r in champ["topItems"]] == list(map(int, other[:OTHER_ITEM_COUNT])), hid
+    for entries, source in [(main, holdings), (champ["topItems"], ordinary), (champ["topBoots"], holdings)]:
+        for row in entries:
+            st = source[str(row["id"])]
+            assert (row["games"], row["winRate"]) == (st["games"], round(100 * st["wins"] / st["games"], 1)), hid
+    if seq == 25 and hid in SEQ25_TOP_THREE:
+        assert [r["id"] for r in main[:3]] == SEQ25_TOP_THREE[hid], hid
+    if seq == 25 and hid == "19":
+        assert [r["id"] for r in main] == [3153, 3084, 3065, 6333, 6610]
+        route, = champ["coreBuilds"]
+        assert route["commonItemCount"] == 0 and route["games"] == 5044 and route["sampleShare"] < 1
+
+
 def main():
     print("[1/5] Fetching AramHex latest.json & verifying SHA-256 checksums...")
     latest = fetch_json(f"{ARAMHEX_RAW}/latest.json")
@@ -388,19 +487,33 @@ def main():
     files_manifest = latest.get("files", {})
     seq = latest.get("seq")
 
+    assert latest["mode"] == "normal" and isinstance(seq, int)
+    release = f"https://raw.githubusercontent.com/czgreat/aramhex-data/data-v{seq}/{base_path}"
+
     def get_data(rel_name: str):
-        sha = files_manifest.get(rel_name, {}).get("sha256")
-        return fetch_verified_aramhex(f"{base_path}/{rel_name}", sha)
+        sha = files_manifest[rel_name]["sha256"]
+        return fetch_verified_aramhex(f"{release}/{rel_name}", sha)
 
     meta = get_data("meta.json")
     heroes_stats = get_data("heroes.json")
     augments_active = get_data("augments.json")
     hero_augments_raw = get_data("hero_augments.json")
-    core_builds_raw = get_data("core_builds.json")
-    hero_items_raw = get_data("hero_items.json")
+    core_builds_raw = get_data("core_builds.json") if "core_builds.json" in files_manifest else {}
+    ordinary_items = get_data("hero_items.json")
+    equipment_heroes = get_data("equipment_heroes.json")
+    clean_heroes = get_data("equipment_recommendation_heroes.json")
     item_holdings_raw = get_data("hero_item_holdings.json")
     hero_augment_items_raw = get_data("hero_augment_items.json")
     item_metadata = get_data("item_metadata.json")
+
+    # The recommendation alias is byte-identical in seq 25. If its meaning changes,
+    # detect divergence before interpreting the two cohorts as the same table.
+    if files_manifest["hero_item_recommendations.json"]["sha256"] != files_manifest["hero_items.json"]["sha256"]:
+        assert get_data("hero_item_recommendations.json") == ordinary_items, "Review ordinary item cohort"
+    raw_completed = get_data("hero_items_raw.json")
+    for hid, rows in raw_completed.items():
+        assert all(st == item_holdings_raw[hid][iid] for iid, st in rows.items()), hid
+        assert ordinary_items[hid].keys() <= rows.keys(), hid
 
     patch = str(meta.get("patch") or latest.get("patch") or "")
     valid_matches = int(meta.get("matches", {}).get("valid") or 0)
@@ -410,15 +523,16 @@ def main():
     print(f"  AramHex Patch {patch} (seq={seq}): {valid_matches:,} valid matches, {len(heroes_stats)} heroes, {len(augments_active)} active augments")
 
     print("[2/5] Fetching Riot Data Dragon & CommunityDragon official metadata...")
-    dd_ver = fetch_json("https://ddragon.leagueoflegends.com/api/versions.json")[0]
+    versions = fetch_json("https://ddragon.leagueoflegends.com/api/versions.json")
+    dd_ver = next(v for v in versions if v.startswith(patch + "."))
     dd_champs = fetch_json(
         f"https://ddragon.leagueoflegends.com/cdn/{dd_ver}/data/zh_CN/champion.json"
     )["data"]
     cdragon_augs = fetch_json(
-        "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json"
+        f"https://raw.communitydragon.org/{patch}/plugins/rcp-be-lol-game-data/global/zh_cn/v1/cherry-augments.json"
     )
     arena_zh = fetch_json(
-        "https://raw.communitydragon.org/latest/cdragon/arena/zh_cn.json"
+        f"https://raw.communitydragon.org/{patch}/cdragon/arena/zh_cn.json"
     )["augments"]
 
     cd_aug_by_id = {str(a["id"]): a for a in cdragon_augs}
@@ -455,7 +569,7 @@ def main():
     K_PRIOR = 300.0
 
     for hid, hstats in heroes_stats.items():
-        base_wr = float(hstats.get("win_rate") or 0.5)
+        base_wr = float(hstats["win_rate"])
         ha = hero_augments_raw.get(hid, {})
         rows = []
         for aid, st in ha.items():
@@ -473,7 +587,7 @@ def main():
             # Bayesian smoothing recommended by aramhex-data AGENTS.md
             smoothed_wr = (w + base_wr * K_PRIOR) / (g + K_PRIOR)
             lift = smoothed_wr - base_wr
-            low_sample = 1 if (st.get("low_sample") or g < 300) else 0
+            low_sample = int(st["low_sample"] or g < meta["low_sample_threshold"])
 
             rows.append((
                 int(aid),
@@ -484,7 +598,7 @@ def main():
                 low_sample,
             ))
 
-            if g >= 1000 and lift > 0:
+            if not low_sample and lift > 0:
                 aug_hero_lifts.setdefault(aid, []).append((lift, g, hid, round(raw_wr * 100, 1)))
 
         # Sort each hero's augments by Bayesian-smoothed lift descending, then games descending
@@ -502,7 +616,7 @@ def main():
             raise ValueError(f"Unknown rarity for augment {aid} ({name}): {rarity}")
 
         cd = cd_aug_by_id.get(aid, {})
-        icon = cdragon_icon(cd.get("augmentSmallIconPath") or cd.get("augmentLargeIconPath") or "")
+        icon = cdragon_icon(cd.get("augmentSmallIconPath") or cd.get("augmentLargeIconPath") or "", patch)
 
         # Strict description resolution: Verified Kiwi override -> Exact Arena apiName -> Exact Arena name -> empty (honest!)
         desc = ""
@@ -550,7 +664,7 @@ def main():
     for hid, hstats in heroes_stats.items():
         slug, dd = dd_by_key.get(hid, (None, None))
         if not dd:
-            continue
+            raise ValueError(f"Missing Riot champion metadata for {hid}")
 
         wr_pct = round(float(hstats["win_rate"]) * 100, 1)
         pr_pct = round(float(hstats.get("pick_rate") or 0) * 100, 1)
@@ -564,64 +678,21 @@ def main():
             if candidate and candidate not in aliases:
                 aliases.append(candidate)
 
-        # Real top 3 legendary core builds (guaranteed shop-buyable & non-boot!)
-        core_builds = []
-        for cb in core_builds_raw.get(hid, [])[:3]:
-            item_ids = [int(x) for x in cb.get("items", []) if str(x) in items_out and str(x) not in boot_ids]
-            if len(item_ids) >= 2:
-                core_builds.append({
-                    "items": item_ids,
-                    "winRate": round(float(cb["win"]) * 100, 1),
-                    "pickRate": round(float(cb["pick"]) * 100, 1),
-                    "games": int(cb["games"]),
-                    "estimated": bool(cb.get("estimated_games")),
-                })
-
-        # Real top 2 boots (strictly from boot_ids so ZERO double boots in any build!)
-        holdings = item_holdings_raw.get(hid, {})
-        boot_candidates = [
-            (int(iid), round(float(st["win_rate"]) * 100, 1), int(st["games"]))
-            for iid, st in holdings.items()
-            if iid in boot_ids and int(st.get("games") or 0) >= 500
-        ]
-        boot_candidates.sort(key=lambda x: x[2], reverse=True)
-        top_boots = [
-            {"id": iid, "winRate": wr, "games": g}
-            for iid, wr, g in boot_candidates[:2]
-        ]
-
-        # Real top 6 situational legendary items (from hero_items.json, excluding boots & unindexed items)
-        hi = hero_items_raw.get(hid, {})
-        leg_candidates = [
-            (int(iid), round(float(st["win_rate"]) * 100, 1), int(st["games"]))
-            for iid, st in hi.items()
-            if iid in items_out
-            and iid not in boot_ids
-            and not st.get("low_sample")
-            and int(st.get("games") or 0) >= 2000
-        ]
-        # Rank by Bayesian-smoothed win rate (wins + base * 500) / (games + 500)
-        base_wr = float(hstats["win_rate"])
-        leg_candidates.sort(
-            key=lambda x: ((x[1] / 100.0) * x[2] + base_wr * 1000) / (x[2] + 1000),
-            reverse=True,
+        equipment = build_equipment(
+            item_holdings_raw[hid], ordinary_items[hid], core_builds_raw.get(hid, []),
+            items_out, equipment_heroes[hid]["games"], clean_heroes[hid]["games"],
         )
-        top_items = [
-            {"id": iid, "winRate": wr, "games": g}
-            for iid, wr, g in leg_candidates[:8]
-        ]
 
-        # Real top 3 items for 命运之武器 (3081) from hero_augment_items.json (Bayesian smoothed!)
+        # Real top 3 items for 命运之武器 (3081) from hero_augment_items.json
         destiny_raw = hero_augment_items_raw.get(hid, {}).get("3081", {}).get("items", [])
         destiny_candidates = []
         for dit in destiny_raw:
             diid = str(dit.get("item") or "")
             dg = int(dit.get("games") or 0)
             dw = int(dit.get("wins") or 0)
-            if diid in items_out and diid not in boot_ids and dg >= 1000 and not dit.get("low_sample"):
+            if diid in items_out and diid not in boot_ids and dg >= 1000:
                 d_wr = round((dw / dg) * 100, 1)
-                d_smooth = (dw + base_wr * 500) / (dg + 500)
-                destiny_candidates.append((int(diid), d_wr, dg, d_smooth))
+                destiny_candidates.append((int(diid), d_wr, dg, dw / dg))
         destiny_candidates.sort(key=lambda x: x[3], reverse=True)
         destiny_items = [
             {"id": iid, "winRate": wr, "games": g}
@@ -642,9 +713,7 @@ def main():
             "games": games,
             "rank": rank,
             "tier": tier,
-            "coreBuilds": core_builds,
-            "topBoots": top_boots,
-            "topItems": top_items,
+            **equipment,
             "destinyItems": destiny_items,
             "aramhexUrl": f"https://aramhex.com/data/hero/{hid}/",
             "hexdataUrl": f"https://hexdata.com.cn/hero/{hid}-{slug.lower()}",
@@ -660,47 +729,44 @@ def main():
     assert len(champions_out) >= 170, f"Too few champions: {len(champions_out)}"
     assert len(augments_out) >= 200, f"Too few augments: {len(augments_out)}"
 
-    champ_map = {c["id"]: c for c in champions_out}
-
-    # Check 1: Every tier must be strictly T1..T5 string (no numeric 1!)
+    roster = set(heroes_stats)
+    assert len(roster) == meta["heroes"] and (seq != 25 or len(roster) == 173)
+    assert {c["id"] for c in champions_out} == roster
+    assert all(set(t) == roster for t in (equipment_heroes, clean_heroes, ordinary_items,
+                                          raw_completed, item_holdings_raw, hero_augments_raw))
     for c in champions_out:
-        assert c["tier"] in ("T1", "T2", "T3", "T4", "T5"), f"Bad tier on {c['id']}: {c['tier']}"
-        assert len(c["coreBuilds"]) >= 1, f"Missing coreBuilds on {c['id']} ({c['title']})"
-        for cb in c["coreBuilds"]:
-            for iid in cb["items"]:
-                assert not items_out[str(iid)]["isBoot"], f"Boot leaked into coreBuild on {c['id']}"
+        assert c["tier"] in ("T1", "T2", "T3", "T4", "T5")
+        validate_equipment(c, item_holdings_raw[c["id"]], ordinary_items[c["id"]], items_out,
+                           core_builds_raw.get(c["id"], []), seq)
 
-    # Check 2: Gwen (887) MUST have AP core build (NOT AD bruiser 焚天/黑切!)
-    gwen_items = {items_out[str(i)]["name"] for i in champ_map["887"]["coreBuilds"][0]["items"]}
-    assert "焚天" not in gwen_items and "黑色切割者" not in gwen_items, f"Gwen still AD: {gwen_items}"
+    # Preserve the entire observed pool, including low samples, on future releases.
+    for hid, rows in hero_augments_compact.items():
+        observed = {int(aid) for aid, st in hero_augments_raw[hid].items()
+                    if aid in augments_active and st["games"] > 0}
+        assert {r[0] for r in rows} == observed, hid
+    if seq == 25:
+        assert 1181 not in {r[0] for r in hero_augments_compact["236"]}
+        assert 1115 in {r[0] for r in hero_augments_compact["86"]}
+        for hid in ("98", "154"):
+            silvers = [r for r in hero_augments_compact[hid] if augments_out[str(r[0])]["rarity"] == "silver"]
+            silvers.sort(key=lambda r: (r[4], -r[1], -r[3]))
+            assert 3051 not in {r[0] for r in silvers[:3]}
 
-    # Check 3: Lucian (236) MUST NOT contain 重量级打击手 (1181)
-    lucian_aug_ids = {r[0] for r in hero_augments_compact["236"]}
-    assert 1181 not in lucian_aug_ids, "Lucian still has 重量级打击手!"
-
-    # Check 4: Garen (86) MUST keep 最万用的瞄准镜 (1115) since he has real games with it
-    garen_aug_ids = {r[0] for r in hero_augments_compact["86"]}
-    assert 1115 in garen_aug_ids, "Garen missing real 最万用的瞄准镜!"
-
-    # Check 5: Shen (98) & Zac (154) MUST NOT have 蓝色屏障 (3051) as top T0!
-    for no_mana_id in ("98", "154"):
-        top3_names = [augments_out[str(r[0])]["name"] for r in hero_augments_compact[no_mana_id][:5] if augments_out[str(r[0])]["rarity"] == "silver"]
-        assert "蓝色屏障" not in top3_names, f"No-mana hero {no_mana_id} has 蓝色屏障 in top silvers!"
-
-    # Check 6: 海牛阿福的勇士 (1154) & 艾卡西亚的陷落 (1361) descriptions MUST NOT be identical!
+    # Description regressions: 海牛阿福的勇士 (1154) & 艾卡西亚的陷落 (1361) descriptions MUST NOT be identical!
     assert augments_out["1154"]["desc"] != augments_out["1361"]["desc"], "Urf & Icathia descriptions still duplicated!"
     assert "索拉卡" not in augments_out["3039"]["desc"], "Salvation description still copied Soraka!"
 
-    print("  All 6 Codex regression checks PASSED!")
+    print("  All hero equipment and augment regression checks passed.")
 
     index_payload = {
         "meta": {
             "patch": patch,
             "seq": seq,
+            "equipmentSchema": 2,
             "mode": meta.get("mode", "normal"),
             "modeLabel": meta.get("mode_label", "常规"),
             "windowStart": window.get("start", ""),
-            "windowEnd": window.get("end", ""),
+            "windowEnd": window.get("end_exclusive") or window.get("end", ""),
             "snapshotAt": snapshot_at,
             "validMatches": valid_matches,
             "regionsCount": len(regions),

@@ -132,7 +132,7 @@ export function AugmentDetailSheet({
         {augment.topHeroes.length > 0 && (
           <div className="relative mt-5 border-t border-white/[0.08] pt-4">
             <div className="mb-2.5 text-xs font-medium text-zinc-400">
-              国服实测收益最高的英雄（按相对基准胜率差排序）
+              持有者胜率高于英雄基准（按平滑胜率差排列）
             </div>
             <div className="flex flex-wrap gap-2">
               {augment.topHeroes.map((h) => {

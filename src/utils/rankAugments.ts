@@ -9,7 +9,7 @@ import type {
  * Convert real China-server hero x augment records into clean display entries grouped by rarity.
  *
  * Default priority (#1, #2, #3...) is ordered by REAL PICK VOLUME (`games` descending),
- * with `lowSample` (<300 games) always sunk to the bottom!
+ * with upstream low-sample records always sunk to the bottom!
  * This prevents survivorship / win-more bias and tiny-sample outliers (e.g. 12 games 91.7%)
  * from drowning out a champion's true core augments (e.g. Karthus 尤里卡 88万场 / 终极刷新 58.9万场).
  *
@@ -39,7 +39,7 @@ export function buildHeroAugmentStats(
       games,
       winRate: rawWrX10 / 10,
       lift: liftX10 / 10,
-      lowSample: lowFlag === 1 || games < 300,
+      lowSample: lowFlag === 1,
     })
   }
 

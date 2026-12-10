@@ -11,7 +11,6 @@ import {
   X,
   ChevronDown,
   ChevronUp,
-  ChevronRight,
   BarChart3,
   Plus,
   Check,
@@ -40,10 +39,13 @@ import {
 import { searchAugments } from '../utils/search'
 import { buildHeroAugmentStats, formatGames } from '../utils/rankAugments'
 
+import { EquipmentPanel } from './EquipmentPanel'
+
 interface Props {
   champion: Champion
   dataset: MayhemIndexDataset
   heroAugmentTuples: HeroAugmentTuple[] | undefined
+  heroAugmentsUnavailable: boolean
   heroAugmentsLoading: boolean
   isFavorite: boolean
   customNote: string
@@ -122,6 +124,7 @@ export function ChampionDetail({
   dataset,
   heroAugmentTuples,
   heroAugmentsLoading,
+  heroAugmentsUnavailable,
   isFavorite,
   customNote,
   onToggleFavorite,
@@ -158,7 +161,6 @@ export function ChampionDetail({
     return map
   }, [dataset.augments])
 
-  const allAugmentList = useMemo(() => Object.values(dataset.augments), [dataset.augments])
 
   // Real China-server hero x augment stats grouped by rarity
   const statsByRarity = useMemo(() => {
@@ -250,8 +252,8 @@ export function ChampionDetail({
       if (pid === DESTINY_WEAPON_ID && champion.destinyItems && champion.destinyItems.length > 0) {
         tips.push({
           id: pid,
-          title: '命运之武器 · 国服实测首件推荐',
-          note: '按本英雄携带「命运之武器」的真实对局胜率排序，第一件优先合出',
+          title: '命运之武器 · 首件装备参考',
+          note: '取本英雄携带该强化时的首条传说装备记录，按持有者胜率排列',
           items: champion.destinyItems.map((it) => {
             const info = dataset.items[String(it.id)]
             return {
@@ -281,14 +283,14 @@ export function ChampionDetail({
   // Top search: find augment to add to picked bar (or quick-check its synergy & rank!)
   const quickPickResults = useMemo(() => {
     if (!pickQuery.trim()) return []
-    const matched = searchAugments(allAugmentList, pickQuery).slice(0, 8)
+    const matched = searchAugments(Array.from(statByAugId.values(), s => s.augment), pickQuery).slice(0, 8)
     return matched.map((aug) => ({
       aug,
       stat: statByAugId.get(aug.id) || null,
       synergy: synergyEvalAll.synergyByAugId.get(aug.id) || null,
       conflict: synergyEvalAll.conflictByAugId.get(aug.id) || null,
     }))
-  }, [pickQuery, allAugmentList, statByAugId, synergyEvalAll])
+  }, [pickQuery, statByAugId, synergyEvalAll])
 
   // Active 彩 / 金 / 银 list: default sorted by real pick volume (games desc),
   // with optional win-rate or synergy-first sorting (low-sample ALWAYS sunk to bottom!)
@@ -300,12 +302,13 @@ export function ChampionDetail({
         const aLow = a.lowSample ? 1 : 0
         const bLow = b.lowSample ? 1 : 0
         if (aLow !== bLow) return aLow - bLow
-        if (b.lift !== a.lift) return b.lift - a.lift
+        if (b.winRate !== a.winRate) return b.winRate - a.winRate
         return b.games - a.games
       })
     }
     if (pickedIds.length === 0) return base
     return [...base].sort((a, b) => {
+      if (a.lowSample !== b.lowSample) return Number(a.lowSample) - Number(b.lowSample)
       const synA = synergyEvalAll.synergyByAugId.get(a.augment.id)
       const synB = synergyEvalAll.synergyByAugId.get(b.augment.id)
       const scoreA = synA ? synA.score + 1000 : synergyEvalAll.conflictByAugId.has(a.augment.id) ? -1000 : 0
@@ -868,158 +871,7 @@ export function ChampionDetail({
           )}
 
           {buildView === 'stats' || dualGuides.length === 0 ? (
-            <div className="glass-card space-y-4 rounded-3xl p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <BarChart3 className="h-4 w-4 text-emerald-400" />
-                  <h2 className="text-sm font-bold text-white">国服实测核心三件套</h2>
-                </div>
-                <span className="text-[10px] text-zinc-500">已排除海克斯任务装干扰</span>
-              </div>
-
-              {/* Real Top 3 Core 3-Item Routes */}
-              <div className="space-y-2.5">
-                {champion.coreBuilds.map((route, rIdx) => (
-                  <div
-                    key={rIdx}
-                    className="rounded-2xl border border-white/[0.07] bg-black/35 p-3"
-                  >
-                    <div className="mb-2.5 flex items-center justify-between text-xs tabular-nums">
-                      <span className="font-semibold text-zinc-200">
-                        {rIdx === 0 ? '👑 推荐路线 1' : `备选路线 ${rIdx + 1}`}
-                        {route.estimated && (
-                          <span className="ml-1.5 text-[10px] font-normal text-zinc-500">
-                            (外部估算)
-                          </span>
-                        )}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`font-bold ${
-                            route.winRate >= champion.winRate
-                              ? 'text-emerald-400'
-                              : 'text-amber-300'
-                          }`}
-                        >
-                          胜率 {route.winRate.toFixed(1)}%
-                        </span>
-                        <span className="text-[11px] text-zinc-400">
-                          选取 {route.pickRate.toFixed(1)}% · {formatGames(route.games)}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-1.5">
-                      {route.items.map((iid, idx) => {
-                        const info = dataset.items[String(iid)]
-                        return (
-                          <div key={`${iid}-${idx}`} className="flex flex-1 items-center gap-1.5">
-                            <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] p-1.5">
-                              {info?.icon && (
-                                <img
-                                  src={info.icon}
-                                  alt={info.name}
-                                  className="h-9 w-9 shrink-0 rounded-lg border border-white/10 object-cover"
-                                  loading="lazy"
-                                />
-                              )}
-                              <span className="line-clamp-2 text-[11px] font-medium leading-tight text-zinc-200">
-                                {(info?.name || String(iid)).replace(/灭世者的/, '')}
-                              </span>
-                            </div>
-                            {idx < route.items.length - 1 && (
-                              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-600" />
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Strictly Separated Boots Choice (NEVER double boots!) */}
-              {champion.topBoots.length > 0 && (
-                <div>
-                  <div className="mb-2 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-zinc-300">常用鞋子（二选一）</span>
-                    <span className="text-[10px] text-zinc-500">按对局持有场次排序</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {champion.topBoots.map((b) => {
-                      const info = dataset.items[String(b.id)]
-                      return (
-                        <div
-                          key={b.id}
-                          className="flex items-center gap-2.5 rounded-2xl border border-white/[0.06] bg-black/35 px-2.5 py-2"
-                        >
-                          {info?.icon && (
-                            <img
-                              src={info.icon}
-                              alt={info.name}
-                              className="h-8 w-8 shrink-0 rounded-lg border border-white/10"
-                              loading="lazy"
-                            />
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate text-xs font-semibold text-zinc-100">
-                              {info?.name || b.id}
-                            </div>
-                            <div className="text-[10px] text-zinc-400 tabular-nums">
-                              <span className="font-semibold text-emerald-400">
-                                {b.winRate.toFixed(1)}%
-                              </span>{' '}
-                              · {formatGames(b.games)}
-                            </div>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* High-Winrate Situational Legendary Items (4th~6th slots) */}
-              {champion.topItems.length > 0 && (
-                <div>
-                  <div className="mb-2 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-zinc-300">常用高胜后续成装（第 4~6 件参考）</span>
-                    <span className="text-[10px] text-zinc-500">非购买顺序</span>
-                  </div>
-                  <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                    {champion.topItems.map((it) => {
-                      const info = dataset.items[String(it.id)]
-                      return (
-                        <div
-                          key={it.id}
-                          className="flex shrink-0 items-center gap-2 rounded-2xl border border-white/[0.06] bg-black/35 px-2.5 py-1.5"
-                        >
-                          {info?.icon && (
-                            <img
-                              src={info.icon}
-                              alt={info.name}
-                              className="h-7 w-7 rounded-lg border border-white/10"
-                              loading="lazy"
-                            />
-                          )}
-                          <div>
-                            <div className="text-[11px] font-medium text-zinc-200">
-                              {(info?.name || String(it.id)).replace(/灭世者的/, '')}
-                            </div>
-                            <div className="text-[10px] tabular-nums">
-                              <span className="font-semibold text-emerald-400">
-                                {it.winRate.toFixed(1)}%
-                              </span>{' '}
-                              <span className="text-zinc-500">{formatGames(it.games)}</span>
-                            </div>
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
+            <EquipmentPanel champion={champion} items={dataset.items} />
           ) : (
             /* Optional Curated Multi-Build Editorial Guides (Clearly labeled!) */
             <div className="glass-card space-y-4 rounded-3xl p-4">
@@ -1145,7 +997,7 @@ export function ChampionDetail({
               <Sparkles className="h-4 w-4 text-[#E6C57A]" />
               <h2 className="text-sm font-bold text-white">国服实测海克斯排行</h2>
             </div>
-            <span className="text-[10px] text-zinc-400">按选取场次优先 · 右侧看胜率</span>
+            <span className="text-[10px] text-zinc-400">按{rankSortMode === 'games' ? '持有场次' : rankSortMode === 'winrate' ? '持有者胜率' : '联动匹配'}排序</span>
           </div>
 
           {/* 彩 / 金 / 银 Segmented Tabs */}
@@ -1239,20 +1091,22 @@ export function ChampionDetail({
             </div>
           </div>
 
-          {heroAugmentsLoading ? (
+          {heroAugmentsUnavailable ? (
+            <p role="status" className="py-4 text-center text-xs text-zinc-300">海克斯统计加载失败。<button className="underline" onClick={() => window.location.reload()}>重新加载</button></p>
+          ) : heroAugmentsLoading ? (
             <div className="flex items-center justify-center gap-2 py-8 text-xs text-zinc-400">
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#E6C57A] border-t-transparent" />
-              <span>正在加载国服 3,586 万场海克斯实测数据...</span>
+              <span>正在加载本英雄的海克斯统计...</span>
             </div>
           ) : (
             <div className="space-y-1.5">
-              {displayedRarityList.map((item, idx) => {
+              {displayedRarityList.map((item) => {
                 const rCfg = RARITY_CFG[item.augment.rarity]
                 const tCfg = TIER_BADGE[item.tier]
                 const isPicked = pickedIds.includes(item.augment.id)
                 const synergy = synergyEvalAll.synergyByAugId.get(item.augment.id)
                 const conflict = synergyEvalAll.conflictByAugId.get(item.augment.id)
-                const displayRank = rankSortMode === 'games' ? item.rank : idx + 1
+                const displayRank = rankSortMode === 'games' ? item.rank : activeRarityList.indexOf(item) + 1
                 return (
                   <div
                     key={item.augment.id}
@@ -1333,7 +1187,7 @@ export function ChampionDetail({
                             <span className="truncate text-rose-300">{conflict.reason}</span>
                           ) : (
                             <span className="font-medium text-zinc-300">
-                              选取 {formatGames(item.games)}
+                              持有 {formatGames(item.games)}
                             </span>
                           )}
                         </div>
@@ -1503,8 +1357,8 @@ export function ChampionDetail({
             </a>
           </div>
           <p className="text-center text-[10px] leading-relaxed text-zinc-500">
-            统计来源：{dataset.meta.sourceName}（{dataset.meta.license}）· Patch{' '}
-            {dataset.meta.patch} {dataset.meta.modeLabel} ·{' '}
+            统计来源：{dataset.meta.sourceName}（<a className="underline" href="https://creativecommons.org/licenses/by-nc/4.0/">{dataset.meta.license}</a>，本站整理排序）· Patch{' '}
+            {dataset.meta.patch} {dataset.meta.modeLabel} · seq {dataset.meta.seq} ·{' '}
             {(dataset.meta.validMatches / 10000).toFixed(0)} 万场有效对局（截至{' '}
             {dataset.meta.snapshotAt.slice(0, 10)}）
           </p>

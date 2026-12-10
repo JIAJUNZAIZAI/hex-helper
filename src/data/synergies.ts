@@ -743,11 +743,11 @@ export function computeFollowUpSynergies(
   const synergyByAugId = new Map<number, SynergyRecommendation>()
   const conflictByAugId = new Map<number, { sourceName: string; reason: string }>()
 
-  if (pickedIds.length === 0) {
+  const pickedSet = new Set(pickedIds.filter(id => statByAugId.has(id)))
+  if (pickedSet.size === 0) {
     return { recommendations, synergyByAugId, conflictByAugId }
   }
 
-  const pickedSet = new Set(pickedIds)
 
   // Evaluate EVERY augment that actually exists in this champion's real China-server pool!
   for (const [candId, stat] of statByAugId.entries()) {
@@ -755,7 +755,7 @@ export function computeFollowUpSynergies(
 
     // 1. Check conflicts against any picked augment first
     let conflictFound: { sourceName: string; reason: string } | null = null
-    for (const pid of pickedIds) {
+    for (const pid of pickedSet) {
       const cReason = getAugmentConflict(pid, candId)
       if (cReason) {
         conflictFound = {
@@ -774,7 +774,7 @@ export function computeFollowUpSynergies(
     const matchedSources: Array<{ id: number; name: string; kind: 'core' | 'theme'; reason: string }> = []
     const candTags = AUGMENT_TAGS[candId] || []
 
-    for (const pid of pickedIds) {
+    for (const pid of pickedSet) {
       const pName = augmentsDict[String(pid)]?.name || String(pid)
       const directReason = PAIR_MAP.get(pid)?.get(candId)
       if (directReason) {
@@ -844,6 +844,7 @@ export function computeFollowUpSynergies(
   }
 
   recommendations.sort((a, b) => {
+    if (a.stat.lowSample !== b.stat.lowSample) return Number(a.stat.lowSample) - Number(b.stat.lowSample)
     if (b.score !== a.score) return b.score - a.score
     return b.stat.lift - a.stat.lift
   })

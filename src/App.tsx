@@ -56,6 +56,7 @@ const NOTE_KEY = 'hexhelper_notes_v1'
 export default function App() {
   const [dataset, setDataset] = useState<MayhemIndexDataset | null>(null)
   const [heroAugments, setHeroAugments] = useState<HeroAugmentsMap | null>(null)
+  const [augmentLoadFailed, setAugmentLoadFailed] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const [tab, setTab] = useState<TabKey>('heroes')
@@ -84,16 +85,18 @@ export default function App() {
       })
       .catch((err) => setError(String(err)))
 
-    // Load full 25,129 real hero x augment records in parallel
+    // Load the independent augment table in parallel with the equipment index.
     fetch('./data/hero-augments.json')
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status))
+        return res.json()
+      })
       .then((raw) => {
-        if (raw && typeof raw === 'object') {
-          setHeroAugments(raw as HeroAugmentsMap)
-        }
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('英雄海克斯数据格式错误')
+        setHeroAugments(raw as HeroAugmentsMap)
       })
       .catch(() => {
-        // Keep empty gracefully if offline
+        setAugmentLoadFailed(true)
       })
   }, [])
 
@@ -215,7 +218,8 @@ export default function App() {
           champion={selectedHero}
           dataset={dataset}
           heroAugmentTuples={heroAugments?.[selectedHero.id]}
-          heroAugmentsLoading={heroAugments === null}
+          heroAugmentsLoading={heroAugments === null && !augmentLoadFailed}
+          heroAugmentsUnavailable={augmentLoadFailed}
           isFavorite={favorites.includes(selectedHero.id)}
           customNote={notes[selectedHero.id] || ''}
           onToggleFavorite={() => toggleFavorite(selectedHero.id)}

@@ -33,7 +33,9 @@ export interface CoreBuildRoute {
   winRate: number
   pickRate: number
   games: number
-  estimated?: boolean
+  commonItemCount: number
+  sampleShare: number | null
+  estimated: boolean
 }
 
 export interface ItemStatEntry {
@@ -56,6 +58,9 @@ export interface Champion {
   games: number
   rank: number
   tier: ChampionTier
+  equipmentGames: number
+  cleanEquipmentGames: number
+  mainItems: ItemStatEntry[]
   coreBuilds: CoreBuildRoute[]
   topBoots: ItemStatEntry[]
   topItems: ItemStatEntry[]
@@ -66,6 +71,7 @@ export interface Champion {
 }
 
 export interface DatasetMeta {
+  equipmentSchema: number
   patch: string
   seq: number | null
   mode: string
@@ -121,6 +127,7 @@ export function isValidIndexDataset(raw: unknown): raw is MayhemIndexDataset {
   return (
     typeof obj.meta === 'object' &&
     obj.meta !== null &&
+    (obj.meta as Partial<DatasetMeta>).equipmentSchema === 2 &&
     Array.isArray(obj.champions) &&
     typeof obj.augments === 'object' &&
     obj.augments !== null &&
